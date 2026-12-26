@@ -1,12 +1,44 @@
 ---
 interface Props {
   dark?: boolean;
-  variant?: 'pill' | 'minimal';
+  variant?: 'pill' | 'minimal' | 'tabs';
 }
 const { dark = false, variant = 'pill' } = Astro.props;
 ---
 
-{variant === 'minimal' ? (
+{variant === 'tabs' ? (
+  <div
+    class="edition-tabs inline-flex h-full items-stretch select-none"
+    role="group"
+    aria-label="Switch travel world and color theme"
+    data-theme-switcher
+  >
+    <button
+      type="button"
+      data-theme-btn="trekking"
+      aria-pressed="false"
+      class="edition-tab relative inline-flex cursor-pointer items-center justify-center px-3 text-[0.78rem] font-medium tracking-[0.02em] transition-colors"
+    >
+      Trek
+    </button>
+    <button
+      type="button"
+      data-theme-btn="ski"
+      aria-pressed="true"
+      class="edition-tab relative inline-flex cursor-pointer items-center justify-center px-3 text-[0.78rem] font-medium tracking-[0.02em] transition-colors"
+    >
+      Ski
+    </button>
+    <button
+      type="button"
+      data-theme-btn="city"
+      aria-pressed="false"
+      class="edition-tab relative inline-flex cursor-pointer items-center justify-center px-3 text-[0.78rem] font-medium tracking-[0.02em] transition-colors"
+    >
+      City
+    </button>
+  </div>
+) : variant === 'minimal' ? (
   <div
     class="mode-minimal inline-flex items-center gap-1 select-none"
     role="group"
