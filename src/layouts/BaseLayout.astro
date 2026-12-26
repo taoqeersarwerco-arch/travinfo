@@ -1,7 +1,8 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/karla';
+import '@fontsource-variable/karla/wght-italic.css';
 import Header from '@/components/ui/Header.astro';
 import Footer from '@/components/ui/Footer.astro';
 import '@/styles/global.css';
@@ -18,7 +19,7 @@ interface Props {
 
 const {
   title,
-  description = 'Independent Himalayan adventure field manual covering skiing destinations, honest cost breakdowns, gear checklists, comparisons, and seasonal conditions in India.',
+  description = 'Independent Himalayan travel field manual covering trekking, skiing, and mountain getaways — honest trade-offs, dated INR cost sheets, and interactive planning tools.',
   canonical = new URL(Astro.url.pathname, Astro.site).toString(),
   ogImage = '/images/migrated/gulmarg-gondola-lift-mountain-kashmir.webp',
   ogType = 'website',
@@ -33,7 +34,7 @@ const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true'
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="trekking">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,6 +44,18 @@ const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true'
     <meta name="description" content={description} />
     <meta name="robots" content={noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="google-site-verification" content="FWmRIN2CNL051s977FvisJSPncr7hIlhkl1fShOZpHk" />
+
+    <!-- Prevent theme flash before first paint -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('travinfo-travel-theme');
+          if (t === 'trekking' || t === 'ski' || t === 'city') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Open Graph / Twitter -->
     <meta property="og:locale" content="en_US" />
@@ -72,5 +85,9 @@ const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true'
       <slot />
     </main>
     <Footer />
+    <script>
+      import { initThemeEngine } from '@/utils/theme-engine';
+      initThemeEngine();
+    </script>
   </body>
 </html>

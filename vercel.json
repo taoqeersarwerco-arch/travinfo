@@ -62,6 +62,12 @@
       ]
     },
     {
+      "source": "/pagefind/pagefind-worker.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
+      ]
+    },
+    {
       "source": "/pagefind/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800" }
