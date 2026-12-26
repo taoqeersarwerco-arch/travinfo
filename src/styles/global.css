@@ -296,11 +296,17 @@
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 0;
   border-radius: inherit;
   opacity: 0;
   pointer-events: none;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--t-spot-color), transparent 52%);
   transition: opacity 280ms ease;
+}
+
+.spot-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -775,6 +781,30 @@
   color: var(--t-ink);
 }
 
+/* Unified shell container helper (identical left/right plumb line site-wide) */
+.site-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
 .manual-prose .wp-block-aioseo-table-of-contents,
 .manual-prose .ez-toc-container,
 .manual-prose .altitude-visual-col {
@@ -782,9 +812,9 @@
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--t-accent);
+  outline: 2px solid var(--t-accent);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 /* Full Accessibility Triad */

@@ -12,7 +12,7 @@ const destinations = (await getCollection('destinations')).sort(
   title="Indian Ski Destinations — Elevation, Snow & Honest Trade-Offs"
   description="Compare Gulmarg, Auli, Solang Valley, and Kufri with elevation profiles, typical 6-day INR budgets, best windows, pros, cons, and 'Skip if' verdicts."
 >
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6" data-pagefind-body>
+  <div class="site-container py-12 sm:py-16" data-pagefind-body>
     <header class="max-w-3xl">
       <p class="font-data text-xs font-semibold uppercase tracking-wider text-cobalt">Destinations Hub</p>
       <h1 class="mt-2 font-display text-4xl font-extrabold text-pine sm:text-5xl">
@@ -25,7 +25,7 @@ const destinations = (await getCollection('destinations')).sort(
 
     <div class="mt-10 space-y-10">
       {destinations.map(({ data }) => (
-        <section id={data.slug} class="rounded-3xl border border-mist bg-paper p-5 shadow-xs sm:p-8">
+        <section id={data.slug} class="rounded-[20px] border border-mist bg-paper p-5 shadow-xs sm:p-8">
           <div class="grid gap-8 lg:grid-cols-12">
             <div class="lg:col-span-6 space-y-4">
               <div class="flex flex-wrap items-center gap-2">
@@ -95,7 +95,7 @@ const destinations = (await getCollection('destinations')).sort(
                   src={data.heroImage}
                   alt={`${data.name} winter ski terrain`}
                   loading="lazy"
-                  class="aspect-[16/9] w-full rounded-2xl border border-mist object-cover"
+                  class="aspect-[16/9] w-full rounded-[18px] border border-mist object-cover"
                 />
               )}
               <ElevationProfile name={data.name} stages={data.elevationStages} />

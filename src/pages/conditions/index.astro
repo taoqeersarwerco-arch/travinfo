@@ -17,7 +17,7 @@ const statusBadge = {
   title="Live Ski Conditions & Seasonal Advisories — India"
   description="Seasonal snow cover, Gondola and chain-taxi protocols, road congestion notes, and government ski course registration alerts across Gulmarg, Auli, Solang, and Kufri."
 >
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12" data-pagefind-body>
+  <div class="site-container space-y-12 py-12 sm:py-16" data-pagefind-body>
     <header class="max-w-3xl">
       <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-flare-soft px-3 py-1 font-data text-[11px] font-bold uppercase tracking-wider text-flare-dark">
         <span class="h-2 w-2 rounded-full bg-flare"></span>
@@ -35,7 +35,7 @@ const statusBadge = {
       {conditions.map(({ data }) => {
         const badge = statusBadge[data.status];
         return (
-          <article class="flex flex-col justify-between rounded-2xl border border-mist bg-paper p-5 shadow-xs">
+          <article class="spot-card flex flex-col justify-between p-5 sm:p-6">
             <div>
               <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -69,7 +69,7 @@ const statusBadge = {
 
     <SeasonHeatmap />
 
-    <section class="rounded-3xl bg-pine p-6 text-white sm:p-10">
+    <section class="topo-dark rounded-[20px] p-6 text-white sm:p-10">
       <div class="grid gap-6 md:grid-cols-12 md:items-center">
         <div class="md:col-span-7">
           <p class="font-data text-xs font-semibold uppercase tracking-wider text-flare">5-Bullet Winter Brief</p>
