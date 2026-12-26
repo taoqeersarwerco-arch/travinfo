@@ -37,6 +37,8 @@ const leadGuide = featuredGuides[0];
 const railGuides = featuredGuides.slice(1, 4);
 const bottomGuides = featuredGuides.slice(4, 6);
 const cautionCount = conditions.filter((c) => c.data.status === 'caution' || c.data.status === 'closed').length;
+const totalWords = guides.reduce((sum, g) => sum + g.data.wordCount, 0);
+const totalWordsK = Math.floor(totalWords / 1000);
 
 const tickerItems = [
   'Gulmarg · 2,650–3,980 m · J&K',
@@ -620,41 +622,99 @@ const websiteLd = {
   </section>
 
   <!-- =========================================================================
-       7. ANIMATED TRUST STATS & STANDARDS BAND
+       7. TRUST STANDARDS & VERIFIED ATLAS BENTO
        ========================================================================= -->
   <section class="alt-aura-band border-t border-mist py-16 sm:py-24">
     <div class="site-container">
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-        <div class="reveal lg:col-span-6">
-          <h2 class="font-display text-3xl font-bold text-pine sm:text-4xl">
-            Built to inform, never to disguise a sales pitch
-          </h2>
-          <p class="mt-3 max-w-[56ch] text-base leading-relaxed text-slate-ink">
-            Every destination lists subsidized government institutes (<strong>IISM Gulmarg</strong>, <strong>ABVIMAS Manali</strong>) alongside official tourism boards and disclosed referral partners. Every manual includes dated baselines and an honest <em>“Skip this if…”</em> note.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3">
+      <div class="grid gap-5 lg:grid-cols-12 lg:items-stretch">
+        <!-- Left 6 cols: Frosted Editorial Manifesto -->
+        <div class="reveal flex flex-col justify-between rounded-[24px] border border-mist/85 bg-paper/92 p-7 shadow-card backdrop-blur-xl sm:p-9 lg:col-span-6">
+          <div>
+            <h2 class="font-display text-3xl font-bold leading-[1.08] text-pine sm:text-4xl lg:text-[2.5rem]">
+              Built to inform, never to disguise a sales pitch
+            </h2>
+            <p class="mt-4 max-w-[54ch] text-sm leading-relaxed text-slate-ink sm:text-base">
+              Every destination lists subsidized government institutes (<strong>IISM Gulmarg</strong>, <strong>ABVIMAS Manali</strong>) alongside official tourism boards and disclosed referral partners. Every manual carries dated baselines and an honest <em>“Skip this if…”</em> note.
+            </p>
+
+            <ul class="mt-6 space-y-2.5 border-t border-mist/80 pt-5 text-sm text-slate-ink">
+              <li class="flex items-center gap-3">
+                <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cobalt-soft text-[11px] font-bold text-cobalt" aria-hidden="true">✓</span>
+                <span>Every commercial referral link explicitly carries <code class="rounded bg-glacier px-1.5 py-0.5 font-data text-xs text-pine">rel="sponsored"</code></span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cobalt-soft text-[11px] font-bold text-cobalt" aria-hidden="true">✓</span>
+                <span>Dated INR ground cost baselines &amp; 72-hour advisory links</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cobalt-soft text-[11px] font-bold text-cobalt" aria-hidden="true">✓</span>
+                <span>Honest pros, cons &amp; <em>“Skip if”</em> verdicts on every destination</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
             <a href="/editorial-policy/" class="btn-glow press-tactile inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-semibold">
               Editorial Policy
             </a>
-            <a href="/about/" class="press-tactile inline-flex min-h-[44px] items-center rounded-full border border-mist bg-paper px-5 text-sm font-semibold text-pine hover:border-ridge">
+            <a href="/about/" class="press-tactile inline-flex min-h-[44px] items-center rounded-full border border-mist bg-snow px-5 text-sm font-semibold text-pine hover:border-ridge hover:bg-glacier">
               About the Desk
             </a>
           </div>
         </div>
 
-        <div class="reveal grid gap-4 sm:grid-cols-3 lg:col-span-6">
-          <div class="spot-card p-6 text-center">
-            <p class="font-display text-4xl font-bold text-cobalt font-data" data-count-target={guides.length}>{guides.length}</p>
-            <p class="mt-1.5 text-xs font-medium text-muted-ink">Consolidated Guides</p>
-          </div>
-          <div class="spot-card p-6 text-center">
-            <p class="font-display text-4xl font-bold text-cobalt font-data" data-count-target={operators.length}>{operators.length}</p>
-            <p class="mt-1.5 text-xs font-medium text-muted-ink">Neutral Directory Entries</p>
-          </div>
-          <div class="spot-card p-6 text-center">
-            <p class="font-display text-4xl font-bold text-flare font-data" data-count-target={cautionCount}>{cautionCount}</p>
-            <p class="mt-1.5 text-xs font-medium text-muted-ink">Active Advisories</p>
-          </div>
+        <!-- Right 6 cols: Balanced 2x2 Real Build-Time Metrics Bento -->
+        <div class="reveal reveal-delay-1 grid gap-4 sm:grid-cols-2 lg:col-span-6">
+          <a href="/guides/" class="spot-card group flex flex-col justify-between rounded-[24px] border border-mist/85 bg-paper/92 p-6 shadow-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">Field Library</span>
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-glacier text-xs font-semibold text-pine transition-all group-hover:translate-x-0.5 group-hover:bg-cobalt group-hover:text-white" aria-hidden="true">→</span>
+            </div>
+            <div class="mt-6">
+              <p class="font-display text-5xl font-bold tracking-tight text-pine font-data" data-count-target={guides.length}>{guides.length}</p>
+              <p class="mt-1.5 text-sm font-semibold text-pine">Consolidated Manuals</p>
+              <p class="mt-0.5 text-xs text-muted-ink">De-duplicated via permanent 301s</p>
+            </div>
+          </a>
+
+          <a href="/compare/" class="spot-card group flex flex-col justify-between rounded-[24px] border border-mist/85 bg-paper/92 p-6 shadow-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">Directory</span>
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-glacier text-xs font-semibold text-pine transition-all group-hover:translate-x-0.5 group-hover:bg-cobalt group-hover:text-white" aria-hidden="true">→</span>
+            </div>
+            <div class="mt-6">
+              <p class="font-display text-5xl font-bold tracking-tight text-pine font-data" data-count-target={operators.length}>{operators.length}</p>
+              <p class="mt-1.5 text-sm font-semibold text-pine">Neutral Listings</p>
+              <p class="mt-0.5 text-xs text-muted-ink">Govt. institutes &amp; partners side by side</p>
+            </div>
+          </a>
+
+          <a href="/conditions/" class="topo-dark group flex flex-col justify-between rounded-[24px] p-6 text-white shadow-float ring-1 ring-inset ring-white/12 transition-transform duration-300 hover:-translate-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-gold">
+                <span class="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true"></span>
+                Live Board
+              </span>
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/12 text-xs font-semibold text-white transition-all group-hover:translate-x-0.5 group-hover:bg-white group-hover:text-pine" aria-hidden="true">→</span>
+            </div>
+            <div class="mt-6">
+              <p class="font-display text-5xl font-bold tracking-tight text-gold font-data" data-count-target={cautionCount}>{cautionCount}</p>
+              <p class="mt-1.5 text-sm font-semibold text-white">Active Advisories</p>
+              <p class="mt-0.5 text-xs text-white/65">Snowpack, lift &amp; road alerts</p>
+            </div>
+          </a>
+
+          <a href="/destinations/" class="spot-card group flex flex-col justify-between rounded-[24px] border border-mist/85 bg-paper/92 p-6 shadow-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">Research Depth</span>
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-glacier text-xs font-semibold text-pine transition-all group-hover:translate-x-0.5 group-hover:bg-cobalt group-hover:text-white" aria-hidden="true">→</span>
+            </div>
+            <div class="mt-6">
+              <p class="font-display text-5xl font-bold tracking-tight text-cobalt font-data">{totalWordsK}k+</p>
+              <p class="mt-1.5 text-sm font-semibold text-pine">Words of Guides</p>
+              <p class="mt-0.5 text-xs text-muted-ink">Covering {destinations.length} mapped ski hubs</p>
+            </div>
+          </a>
         </div>
       </div>
     </div>
