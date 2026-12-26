@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroModeDock from '@/components/ui/HeroModeDock.astro';
 import DestinationStage from '@/components/ui/DestinationStage.astro';
-import GuideCard from '@/components/ui/GuideCard.astro';
 import SeasonHeatmap from '@/components/diagrams/SeasonHeatmap.astro';
 import CostCalculator from '@/components/islands/CostCalculator';
 import PackingChecklist from '@/components/islands/PackingChecklist';
@@ -16,7 +15,27 @@ const destinations = (await getCollection('destinations')).sort(
 const operators = await getCollection('operators');
 const conditions = await getCollection('conditions');
 
-const featuredGuides = guides.filter((g) => g.data.featured).slice(0, 6);
+const FEATURED_ORDER = [
+  'what-to-wear-for-skiing',
+  'gulmarg-skiing-guide',
+  'gulmarg-vs-auli-for-beginners',
+  'auli-skiing-guide',
+  'beginner-skiing-course-in-gulmarg',
+  'skiing-cost-india',
+];
+
+const featuredGuides = guides
+  .filter((g) => g.data.featured)
+  .sort((a, b) => {
+    const ai = FEATURED_ORDER.indexOf(a.data.slug);
+    const bi = FEATURED_ORDER.indexOf(b.data.slug);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+  })
+  .slice(0, 6);
+
+const leadGuide = featuredGuides[0];
+const railGuides = featuredGuides.slice(1, 4);
+const bottomGuides = featuredGuides.slice(4, 6);
 const cautionCount = conditions.filter((c) => c.data.status === 'caution' || c.data.status === 'closed').length;
 
 const tickerItems = [
@@ -354,36 +373,221 @@ const websiteLd = {
   </section>
 
   <!-- =========================================================================
-       5. FEATURED FIELD MANUALS (Spotlight Photo Cards)
+       5. FEATURED FIELD MANUALS (Asymmetric Editorial Spread)
        ========================================================================= -->
   <section class="aura-band py-16 sm:py-24">
     <div class="site-container">
-      <div class="reveal mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 class="font-display text-3xl font-bold text-pine sm:text-4xl">
+      <div class="reveal mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-[54ch]">
+          <h2 class="font-display text-3xl font-bold text-pine sm:text-4xl lg:text-[2.65rem]">
             Essential field manuals
           </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-ink sm:text-base">
+            Field-verified logistics, budgets, resort comparisons, and zero-cotton gear protocols.
+          </p>
         </div>
-        <a href="/guides/" class="text-sm font-semibold text-cobalt hover:underline whitespace-nowrap">
+        <a
+          href="/guides/"
+          class="press-tactile inline-flex min-h-[42px] w-fit shrink-0 items-center gap-2 rounded-full border border-mist bg-paper/90 px-4 text-sm font-semibold text-pine shadow-xs backdrop-blur-md hover:border-cobalt hover:text-cobalt whitespace-nowrap"
+        >
           View all {guides.length} guides →
         </a>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {featuredGuides.map((g, idx) => (
-          <div class={`reveal reveal-delay-${(idx % 3) + 1}`}>
-            <GuideCard
-              slug={g.data.slug}
-              title={g.data.title}
-              description={g.data.description}
-              pillar={g.data.pillar}
-              readingMinutes={g.data.readingMinutes}
-              lastFieldVerified={g.data.lastFieldVerified}
-              heroImage={g.data.heroImage}
-            />
-          </div>
-        ))}
+      <!-- Top Row: Full-bleed Lead Manual (7 cols) + Recessed Companion Rail (5 cols) -->
+      <div class="grid gap-5 lg:grid-cols-12 lg:items-stretch">
+        {leadGuide && (
+          <a
+            href={`/${leadGuide.data.slug}/`}
+            class="reveal photo-zoom group relative flex min-h-[400px] flex-col justify-between overflow-hidden rounded-[24px] bg-pine shadow-float ring-1 ring-inset ring-white/15 sm:min-h-[440px] lg:col-span-7"
+          >
+            {leadGuide.data.heroImage && (
+              <img
+                src={leadGuide.data.heroImage}
+                alt={leadGuide.data.title}
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
+            <div
+              class="pointer-events-none absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(9,15,22,0.46) 0%, rgba(9,15,22,0.12) 38%, rgba(9,15,22,0.78) 76%, rgba(9,15,22,0.94) 100%);"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-3 p-6 sm:p-8">
+              <span class="pill-chip border border-white/22 bg-black/40 capitalize text-white backdrop-blur-md">
+                {leadGuide.data.pillar}
+              </span>
+              <span class="rounded-full border border-white/18 bg-black/38 px-3 py-1 font-data text-[11px] font-semibold text-white/90 backdrop-blur-md">
+                {leadGuide.data.readingMinutes} min read
+              </span>
+            </div>
+
+            <div class="relative z-10 p-6 sm:p-8">
+              <h3 class="max-w-[20ch] font-display text-2xl font-bold leading-[1.1] tracking-tight text-white sm:text-3xl lg:text-[2.15rem]">
+                {leadGuide.data.title}
+              </h3>
+              <p class="mt-3 max-w-[52ch] text-sm leading-relaxed text-white/82 sm:text-[0.98rem]">
+                {leadGuide.data.description}
+              </p>
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <span class="btn-glow inline-flex min-h-[42px] items-center rounded-full px-5 text-sm font-semibold">
+                  Read manual →
+                </span>
+                <span class="font-data text-xs text-white/65">
+                  Checked {leadGuide.data.lastFieldVerified}
+                </span>
+              </div>
+            </div>
+          </a>
+        )}
+
+        <!-- Recessed Companion Rail (matches DestinationStage rail) -->
+        <div class="reveal reveal-delay-1 stage-rail-tray flex flex-col justify-between divide-y divide-mist/75 rounded-[24px] p-2.5 lg:col-span-5">
+          {railGuides.map((g) => (
+            <a
+              href={`/${g.data.slug}/`}
+              class="photo-zoom group flex flex-1 items-center gap-4 rounded-[18px] p-3 transition-colors duration-200 hover:bg-paper/90"
+            >
+              <div class="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-[14px] bg-glacier shadow-xs sm:w-28">
+                {g.data.heroImage && (
+                  <img
+                    src={g.data.heroImage}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover"
+                  />
+                )}
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full bg-cobalt-soft px-2 py-0.5 font-data text-[10px] font-semibold capitalize text-cobalt">
+                    {g.data.pillar}
+                  </span>
+                  <span class="font-data text-[11px] text-muted-ink">
+                    {g.data.readingMinutes} min
+                  </span>
+                </div>
+                <h3 class="mt-1.5 line-clamp-2 font-display text-[0.98rem] font-bold leading-snug text-pine transition-colors group-hover:text-cobalt sm:text-[1.04rem]">
+                  {g.data.title}
+                </h3>
+                <p class="mt-1 hidden text-xs text-muted-ink sm:block">
+                  Checked {g.data.lastFieldVerified}
+                </p>
+              </div>
+
+              <span
+                class="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper text-sm font-semibold text-pine shadow-xs transition-all duration-200 group-hover:translate-x-0.5 group-hover:bg-cobalt group-hover:text-white sm:inline-flex"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
+
+      <!-- Bottom Row: 2 Wide Split Editorial Cards (1 light frosted + 1 atmospheric dark) -->
+      {bottomGuides.length > 0 && (
+        <div class="mt-5 grid gap-5 md:grid-cols-2">
+          {bottomGuides.map((g, idx) => {
+            const isDark = idx === 1;
+            return (
+              <a
+                href={`/${g.data.slug}/`}
+                class:list={[
+                  'reveal photo-zoom group grid overflow-hidden rounded-[24px] sm:grid-cols-12',
+                  isDark
+                    ? 'reveal-delay-2 topo-dark text-white shadow-float ring-1 ring-inset ring-white/12'
+                    : 'reveal-delay-1 border border-mist/85 bg-paper/92 shadow-card backdrop-blur-xl',
+                ]}
+              >
+                <div class="relative aspect-[16/10] overflow-hidden bg-glacier sm:col-span-5 sm:aspect-auto sm:min-h-[210px]">
+                  {g.data.heroImage && (
+                    <img
+                      src={g.data.heroImage}
+                      alt={g.data.title}
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover"
+                    />
+                  )}
+                </div>
+
+                <div class="flex flex-col justify-between p-5 sm:col-span-7 sm:p-6">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span
+                        class:list={[
+                          'pill-chip capitalize',
+                          isDark
+                            ? 'border border-white/18 bg-white/10 text-gold'
+                            : 'bg-cobalt-soft text-cobalt',
+                        ]}
+                      >
+                        {g.data.pillar}
+                      </span>
+                      <span
+                        class:list={[
+                          'font-data text-[11px]',
+                          isDark ? 'text-white/65' : 'text-muted-ink',
+                        ]}
+                      >
+                        {g.data.readingMinutes} min read
+                      </span>
+                    </div>
+
+                    <h3
+                      class:list={[
+                        'mt-3 font-display text-xl font-bold leading-snug transition-colors',
+                        isDark
+                          ? 'text-white group-hover:text-gold'
+                          : 'text-pine group-hover:text-cobalt',
+                      ]}
+                    >
+                      {g.data.title}
+                    </h3>
+                    <p
+                      class:list={[
+                        'mt-2 line-clamp-2 text-sm leading-relaxed',
+                        isDark ? 'text-white/75' : 'text-slate-ink',
+                      ]}
+                    >
+                      {g.data.description}
+                    </p>
+                  </div>
+
+                  <div class="mt-5 flex items-center justify-between gap-2">
+                    <span
+                      class:list={[
+                        'font-data text-[11px]',
+                        isDark ? 'text-white/55' : 'text-muted-ink',
+                      ]}
+                    >
+                      Checked {g.data.lastFieldVerified}
+                    </span>
+                    <span
+                      class:list={[
+                        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-all duration-200 group-hover:translate-x-0.5',
+                        isDark
+                          ? 'bg-white/12 text-white group-hover:bg-white group-hover:text-pine'
+                          : 'bg-glacier text-pine group-hover:bg-cobalt group-hover:text-white',
+                      ]}
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
+                  </div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      )}
     </div>
   </section>
 
