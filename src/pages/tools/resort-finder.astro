@@ -4,16 +4,16 @@ import ResortQuiz from '@/components/islands/ResortQuiz';
 ---
 
 <BaseLayout
-  title="4-Click Indian Ski Resort Finder Quiz"
-  description="Not sure whether to choose Gulmarg, Auli, Solang Valley, or Kufri? Answer 4 quick questions to match your budget, travel month, and skill goal."
+  title="Summit Run — Indian Ski Resort Matcher Mini-Game"
+  description="Play our 4-gate Summit Run mini-game to watch Gulmarg, Auli, Solang Valley, and Kufri race live based on your budget, travel month, vibe, and road tolerance."
 >
-  <div class="site-container space-y-8 py-12 sm:py-16">
+  <div class="site-container space-y-8 py-10 sm:py-16" data-pagefind-body>
     <nav class="font-data text-xs text-muted-ink">
-      <a href="/" class="hover:text-cobalt">Home</a> / <a href="/tools/" class="hover:text-cobalt">Tools</a> / <span class="text-slate-ink">Resort Finder Quiz</span>
+      <a href="/" class="hover:text-cobalt">Home</a> / <a href="/tools/" class="hover:text-cobalt">Tools</a> / <span class="text-pine font-semibold">Summit Run</span>
     </nav>
-    <header class="max-w-3xl">
-      <h1 class="font-display text-3xl font-extrabold text-pine sm:text-4xl">4-Click Indian Ski Resort Finder Quiz</h1>
-      <p class="mt-2 text-sm text-slate-ink">Match your budget, travel month, trip goal, and transfer tolerance against India’s four ski hubs.</p>
+    <header class="max-w-2xl">
+      <h1 class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">Summit Run: Ski Hub Matcher</h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-ink">Clear four quick mountain checkpoints to unlock your skier archetype and see all four Indian ski hubs race live.</p>
     </header>
     <ResortQuiz client:load />
   </div>

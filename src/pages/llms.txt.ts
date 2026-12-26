@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
     '- [Compare Matrix](https://travinfo.fun/compare/): Filterable comparison of resorts and official vs private ski institutes.',
     '- [Ski Cost Calculator](https://travinfo.fun/tools/ski-cost-calculator/): Interactive INR budget builder with shared cab splits and coaching tiers.',
     '- [Smart Packing Checklist](https://travinfo.fun/tools/packing-checklist/): Month-tuned 3-layer winter checklist.',
-    '- [Resort Finder Quiz](https://travinfo.fun/tools/resort-finder/): 4-click destination recommender.',
+    '- [Summit Run Ski Hub Matcher](https://travinfo.fun/tools/resort-finder/): Gamified 4-gate destination matcher.',
     '- [Conditions & Advisories](https://travinfo.fun/conditions/): Seasonal snowpack, Gondola rules, and IISM registration notes.',
     '- [Editorial & Affiliate Policy](https://travinfo.fun/editorial-policy/): Independence standards and rel="sponsored" referral disclosures.',
     '',
