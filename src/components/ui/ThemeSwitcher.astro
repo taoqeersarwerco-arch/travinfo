@@ -8,7 +8,7 @@ const { dark = false, variant = 'pill' } = Astro.props;
 
 {variant === 'island' ? (
   <div
-    class="island-mode inline-flex items-center gap-0.5 rounded-full bg-white/[0.06] p-0.5 ring-1 ring-inset ring-white/10 select-none"
+    class="island-mode inline-flex items-center gap-0.5 rounded-full bg-white/[0.07] p-1 ring-1 ring-inset ring-white/12 select-none"
     role="group"
     aria-label="Switch travel world and color theme"
     data-theme-switcher
@@ -17,7 +17,7 @@ const { dark = false, variant = 'pill' } = Astro.props;
       type="button"
       data-theme-btn="trekking"
       aria-pressed="false"
-      class="island-mode-btn press-tactile cursor-pointer rounded-full px-2.5 py-1.5 text-[11.5px] font-medium leading-none"
+      class="island-mode-btn press-tactile cursor-pointer rounded-full px-3 py-2 text-[0.8rem] font-medium leading-none xl:px-3.5 xl:text-[0.85rem]"
     >
       Trek
     </button>
@@ -25,7 +25,7 @@ const { dark = false, variant = 'pill' } = Astro.props;
       type="button"
       data-theme-btn="ski"
       aria-pressed="true"
-      class="island-mode-btn press-tactile cursor-pointer rounded-full px-2.5 py-1.5 text-[11.5px] font-medium leading-none"
+      class="island-mode-btn press-tactile cursor-pointer rounded-full px-3 py-2 text-[0.8rem] font-medium leading-none xl:px-3.5 xl:text-[0.85rem]"
     >
       Ski
     </button>
@@ -33,7 +33,7 @@ const { dark = false, variant = 'pill' } = Astro.props;
       type="button"
       data-theme-btn="city"
       aria-pressed="false"
-      class="island-mode-btn press-tactile cursor-pointer rounded-full px-2.5 py-1.5 text-[11.5px] font-medium leading-none"
+      class="island-mode-btn press-tactile cursor-pointer rounded-full px-3 py-2 text-[0.8rem] font-medium leading-none xl:px-3.5 xl:text-[0.85rem]"
     >
       City
     </button>
