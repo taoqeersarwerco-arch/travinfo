@@ -26,6 +26,7 @@ const {
 const fullTitle = title.includes('Travinfo') ? title : `${title} | Travinfo Field Manual`;
 const absOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, Astro.site).toString();
 const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true';
 ---
 
 <!doctype html>
@@ -64,6 +65,9 @@ const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {ldBlocks.map((block) => (
       <script type="application/ld+json" set:html={JSON.stringify(block)} />
     ))}
+    {enableVercelAnalytics && (
+      <script defer src="/_vercel/insights/script.js"></script>
+    )}
   </head>
   <body class="flex min-h-screen flex-col bg-snow text-pine">
     <Header />

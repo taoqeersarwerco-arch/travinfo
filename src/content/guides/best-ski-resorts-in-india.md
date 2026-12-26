@@ -17,6 +17,8 @@ heroImage: "/images/migrated/best-ski-resorts-india-overview.webp"
 heroAlt: "Scenic winter slopes at the best ski resorts in India"
 featured: false
 quickAnswer: {"summary":"Head-to-head breakdown of India’s four ski hubs: Gulmarg (snow & vertical), Auli (calm learning), Solang (access), and Kufri (tasters).","budgetInr":"₹12,000–₹45,000","bestWindow":"Mid-Jan to Late Feb","difficulty":"Varies by resort","skipIf":"You haven’t matched your travel month and budget ceiling first — try the Finder Quiz below."}
+pros: ["Consolidated hub removing duplicate overlap across India resort guides","Directly embeds the 4-click Resort Finder Quiz"]
+cons: ["No single Indian resort matches European lift density or snowmaking scale"]
 sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"},{"label":"Snow-Forecast","url":"https://www.snow-forecast.com/resorts/Gulmarg/6day/mid","checkedAt":"2026-12-26"}]
 faqs: []
 embedTool: "resort-quiz"

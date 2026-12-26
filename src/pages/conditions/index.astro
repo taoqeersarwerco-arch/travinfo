@@ -17,7 +17,7 @@ const statusBadge = {
   title="Live Ski Conditions & Seasonal Advisories — India"
   description="Seasonal snow cover, Gondola and chain-taxi protocols, road congestion notes, and government ski course registration alerts across Gulmarg, Auli, Solang, and Kufri."
 >
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12" data-pagefind-body>
     <header class="max-w-3xl">
       <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-flare-soft px-3 py-1 font-data text-[11px] font-bold uppercase tracking-wider text-flare-dark">
         <span class="h-2 w-2 rounded-full bg-flare"></span>
@@ -77,10 +77,11 @@ const statusBadge = {
             Get seasonal snow &amp; IISM window alerts
           </h2>
           <p class="mt-2 text-sm leading-relaxed text-snow/80">
-            Email-only opt-in. Zero spam, zero selling your data, 1-click unsubscribe. *(Demo frontend ready to connect to Brevo / Resend / Cloudflare Function — see Privacy Policy.)*
+            Email-only opt-in. Zero spam, zero selling your data, 1-click unsubscribe. Powered directly by our serverless <code class="rounded bg-white/10 px-1 py-0.5 font-data text-[11px]">/api/subscribe</code> endpoint (see <a href="/privacy-policy/" class="underline hover:text-white">Privacy Policy</a>).
           </p>
         </div>
         <form id="brief-form" class="space-y-3 md:col-span-5" novalidate>
+          <input type="text" name="website" id="brief-website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <input
             type="email"
             id="brief-email"
@@ -107,10 +108,13 @@ const statusBadge = {
   <script>
     const form = document.getElementById('brief-form') as HTMLFormElement | null;
     const msg = document.getElementById('brief-msg');
-    form?.addEventListener('submit', (e) => {
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = (document.getElementById('brief-email') as HTMLInputElement)?.value.trim();
       const consent = (document.getElementById('brief-consent') as HTMLInputElement)?.checked;
+      const website = (document.getElementById('brief-website') as HTMLInputElement)?.value.trim();
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+
       if (!email || !email.includes('@') || !consent) {
         if (msg) {
           msg.textContent = 'Please enter a valid email address and check consent.';
@@ -118,11 +122,35 @@ const statusBadge = {
         }
         return;
       }
-      if (msg) {
-        msg.textContent = 'Validated locally. Connect POST /api/subscribe (Brevo/Resend/Cloudflare Function) before live production cutover.';
-        msg.className = 'rounded-lg bg-white/10 px-3 py-2 text-xs text-emerald-300';
+
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, consent, website }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          if (msg) {
+            msg.textContent = data.message || 'Subscribed!';
+            msg.className = 'rounded-lg bg-white/10 px-3 py-2 text-xs text-emerald-300';
+          }
+          form.reset();
+        } else {
+          if (msg) {
+            msg.textContent = data.error || 'Subscription service is unavailable right now.';
+            msg.className = 'rounded-lg bg-amber/20 px-3 py-2 text-xs text-amber-100';
+          }
+        }
+      } catch {
+        if (msg) {
+          msg.textContent = 'Local preview mode: deploy on Vercel with RESEND_API_KEY & RESEND_AUDIENCE_ID to enable live signups.';
+          msg.className = 'rounded-lg bg-white/10 px-3 py-2 text-xs text-amber-100';
+        }
+      } finally {
+        if (btn) btn.disabled = false;
       }
-      form.reset();
     });
   </script>
 </BaseLayout>

@@ -34,12 +34,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
             <tr>
               <td>Winter Brief Signup</td>
               <td>Email address + explicit consent</td>
-              <td>Used solely for occasional seasonal snow/course advisories with 1-click unsubscribe.</td>
+              <td>Sent via <code>/api/subscribe</code> (Resend Audience when enabled) solely for seasonal snow/course advisories with 1-click unsubscribe.</td>
             </tr>
             <tr>
               <td>Contact Desk</td>
               <td>Name, Email, Topic, Message</td>
-              <td>Sent directly to <code>support@travinfo.fun</code> solely to respond to your inquiry.</td>
+              <td>Sent via <code>/api/contact</code> (or your mail client fallback) to <code>support@travinfo.fun</code> solely to respond to your inquiry.</td>
             </tr>
             <tr>
               <td>Site Analytics</td>

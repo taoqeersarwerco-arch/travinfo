@@ -17,6 +17,8 @@ heroImage: "/images/migrated/kufri-mahasu-peak-ski-slopes.webp"
 heroAlt: "Winter ski slopes at Mahasu Peak in Kufri near Shimla"
 featured: false
 quickAnswer: {"summary":"Gentle Mahasu Peak taster slopes 16 km from Shimla — ideal for a 1-day family snow introduction, not a full-week ski trip.","budgetInr":"₹12,000–₹19,000 (short trip)","bestWindow":"Mid-Jan to Early Feb","difficulty":"First-hour taster","skipIf":"You want structured 5–6 day progression toward parallel turns."}
+pros: ["Lowest entry cost and simplest weekend access via Shimla","Gentle beginner taster lanes suitable for kids/families","Full hotel & dining backup in Shimla"]
+cons: ["Not a multi-day alpine resort — short 100–300 m runs","Least reliable snowfall among India’s four ski hubs","Frequent mule/crowd traffic and rental touting"]
 sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
 faqs: []
 mergedFrom: []

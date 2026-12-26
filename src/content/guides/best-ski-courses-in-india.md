@@ -17,6 +17,8 @@ heroImage: "/images/migrated/best-ski-courses-instructor-auli.webp"
 heroAlt: "A certified ski instructor guiding students on the slopes in India"
 featured: false
 quickAnswer: {"summary":"Compare subsidized government institutes (IISM, ABVIMAS, GMVN) against flexible private ski schools across India.","budgetInr":"₹7,000–₹45,000","bestWindow":"Jan to Feb","difficulty":"Beginner to advanced","skipIf":"You only want a 1-hour snow slide photo op rather than formal coaching."}
+pros: ["Compares government institutes (IISM/ABVIMAS/GMVN) with private schools","Transparent booking lead-time expectations (months vs weeks)"]
+cons: ["Government batches fill rapidly and require early applications","Private course quality varies widely without verifying instructor credentials"]
 sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
 faqs: []
 mergedFrom: []

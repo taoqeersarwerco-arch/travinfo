@@ -5,6 +5,7 @@ import GuideCard from '@/components/ui/GuideCard.astro';
 import ElevationProfile from '@/components/diagrams/ElevationProfile.astro';
 import SeasonHeatmap from '@/components/diagrams/SeasonHeatmap.astro';
 import LayeringDiagram from '@/components/diagrams/LayeringDiagram.astro';
+import ProgressionTimeline from '@/components/diagrams/ProgressionTimeline.astro';
 import CostCalculator from '@/components/islands/CostCalculator';
 import PackingChecklist from '@/components/islands/PackingChecklist';
 import CompareMatrix from '@/components/islands/CompareMatrix';
@@ -176,6 +177,33 @@ if (data.faqs.length > 0) {
     {data.slug === 'what-to-wear-for-skiing' && (
       <div class="mt-8 max-w-4xl">
         <LayeringDiagram />
+      </div>
+    )}
+
+    {data.slug === 'how-long-to-learn-skiing' && (
+      <div class="mt-8 max-w-4xl">
+        <ProgressionTimeline />
+      </div>
+    )}
+
+    {(data.pros?.length || data.cons?.length) && (
+      <div class="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2">
+        {data.pros && data.pros.length > 0 && (
+          <div class="rounded-2xl border border-moss/25 bg-moss-soft/60 p-5">
+            <p class="font-data text-[11px] font-bold uppercase tracking-wider text-moss">Key Strengths</p>
+            <ul class="mt-2.5 space-y-1.5 text-sm text-slate-ink">
+              {data.pros.map((item) => <li>+ {item}</li>)}
+            </ul>
+          </div>
+        )}
+        {data.cons && data.cons.length > 0 && (
+          <div class="rounded-2xl border border-crimson/25 bg-crimson-soft/60 p-5">
+            <p class="font-data text-[11px] font-bold uppercase tracking-wider text-crimson">Honest Trade-Offs</p>
+            <ul class="mt-2.5 space-y-1.5 text-sm text-slate-ink">
+              {data.cons.map((item) => <li>− {item}</li>)}
+            </ul>
+          </div>
+        )}
       </div>
     )}
 

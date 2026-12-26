@@ -17,6 +17,8 @@ heroImage: "/images/migrated/gulmarg-gondola-lift-mountain-kashmir.webp"
 heroAlt: "The Gulmarg Gondola cabin rising above snowy forests in Kashmir"
 featured: true
 quickAnswer: {"summary":"India’s deepest-snow ski resort (2,650 m–3,980 m), served by the Gulmarg Gondola and host to IISM’s subsidized government courses.","budgetInr":"₹32,000–₹45,000 (6 days)","bestWindow":"Mid-Jan to Late Feb","difficulty":"All levels (nursery → expert)","skipIf":"You want the lowest budget or zero Gondola queue risk — pick Auli or Solang instead."}
+pros: ["Deepest natural powder snow in India (mid-Jan to late Feb)","Short ~2–2.5 hr road transfer from Srinagar Airport (SXR)","Full vertical progression from nursery bowls to 3,980 m"]
+cons: ["Highest lodging & lift costs among Indian ski resorts","Gondola queues & high-wind Phase 2 holds are common","Mandatory Tangmarg–Gulmarg chained taxis during heavy snow"]
 sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
 faqs: []
 mergedFrom: []

@@ -28,6 +28,45 @@ const TOOL_EMBED_MAP = {
   'best-time-to-visit-gulmarg-for-skiing': 'season-heatmap',
 };
 
+const PROS_CONS = {
+  'gulmarg-skiing-guide': {
+    pros: ['Deepest natural powder snow in India (mid-Jan to late Feb)', 'Short ~2–2.5 hr road transfer from Srinagar Airport (SXR)', 'Full vertical progression from nursery bowls to 3,980 m'],
+    cons: ['Highest lodging & lift costs among Indian ski resorts', 'Gondola queues & high-wind Phase 2 holds are common', 'Mandatory Tangmarg–Gulmarg chained taxis during heavy snow'],
+  },
+  'auli-skiing-guide': {
+    pros: ['Wide, groomed, calm slopes — easiest first-week progression', 'Typically 20–30% lower ground spend than peak Gulmarg', 'Direct Nanda Devi views from beginner meadows'],
+    cons: ['8–10 hr mountain road drive from Dehradun/Rishikesh', 'Smaller après-ski town and fewer advanced runs', 'Snowpack softens faster in warm early-March weeks'],
+  },
+  'solang-valley-skiing-guide': {
+    pros: ['Easy Manali base with plentiful budget stays & cafés', 'Home to subsidized ABVIMAS winter courses', 'Works well for mixed skier & non-skier groups'],
+    cons: ['Heavy weekend sightseeing traffic jams the valley', 'Shorter commercial runs than Gulmarg or Auli', 'Less consistent powder outside Jan–mid-Feb'],
+  },
+  'kufri-skiing-guide': {
+    pros: ['Lowest entry cost and simplest weekend access via Shimla', 'Gentle beginner taster lanes suitable for kids/families', 'Full hotel & dining backup in Shimla'],
+    cons: ['Not a multi-day alpine resort — short 100–300 m runs', 'Least reliable snowfall among India’s four ski hubs', 'Frequent mule/crowd traffic and rental touting'],
+  },
+  'gulmarg-vs-auli-for-beginners': {
+    pros: ['Clear head-to-head breakdown of terrain, transit & INR costs', 'Pairs directly with our live resort comparison matrix'],
+    cons: ['Early-December cover is unpredictable in both valleys', 'Peak holiday weeks distort normal pricing by 15–35%'],
+  },
+  'skiing-vs-snowboarding': {
+    pros: ['Honest day-1-to-day-5 learning curve comparison', 'Accounts for rental availability differences in India'],
+    cons: ['Indian beginner rentals still skew heavily toward skis over boards', 'Wrist/tailbone falls are steeper in the first 48 hrs of boarding'],
+  },
+  'beginner-skiing-course-in-gulmarg': {
+    pros: ['Combines 6-day private syllabus + official IISM batch context', 'Clear checklists for gear sizing and winter flight buffers'],
+    cons: ['Private courses cost significantly more than subsidized IISM seats', 'Weather holds can compress on-snow practice days'],
+  },
+  'best-ski-courses-in-india': {
+    pros: ['Compares government institutes (IISM/ABVIMAS/GMVN) with private schools', 'Transparent booking lead-time expectations (months vs weeks)'],
+    cons: ['Government batches fill rapidly and require early applications', 'Private course quality varies widely without verifying instructor credentials'],
+  },
+  'best-ski-resorts-in-india': {
+    pros: ['Consolidated hub removing duplicate overlap across India resort guides', 'Directly embeds the 4-click Resort Finder Quiz'],
+    cons: ['No single Indian resort matches European lift density or snowmaking scale'],
+  },
+};
+
 const QUICK_ANSWERS = {
   'gulmarg-skiing-guide': {
     summary: 'India’s deepest-snow ski resort (2,650 m–3,980 m), served by the Gulmarg Gondola and host to IISM’s subsidized government courses.',
@@ -346,6 +385,8 @@ async function main() {
       heroImage ? `heroAlt: ${escapeYaml(heroAlt)}` : null,
       `featured: ${featured}`,
       `quickAnswer: ${JSON.stringify(qa)}`,
+      PROS_CONS[post.slug]?.pros ? `pros: ${JSON.stringify(PROS_CONS[post.slug].pros)}` : null,
+      PROS_CONS[post.slug]?.cons ? `cons: ${JSON.stringify(PROS_CONS[post.slug].cons)}` : null,
       `sources: ${JSON.stringify(sources)}`,
       `faqs: ${JSON.stringify(faqs.slice(0, 8))}`,
       TOOL_EMBED_MAP[post.slug] ? `embedTool: ${escapeYaml(TOOL_EMBED_MAP[post.slug])}` : null,

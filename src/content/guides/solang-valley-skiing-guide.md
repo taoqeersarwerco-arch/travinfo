@@ -17,6 +17,8 @@ heroImage: "/images/migrated/solang-valley-ski-slopes-manali.webp"
 heroAlt: "Scenic winter view of the Solang Valley ski slopes and Gondola near Manali"
 featured: false
 quickAnswer: {"summary":"Manali’s accessible hub for short beginner taster runs and ABVIMAS government courses — best for mixed groups.","budgetInr":"₹18,000–₹26,000 (6 days)","bestWindow":"Jan to Mid-Feb","difficulty":"Beginner taster","skipIf":"You want crowd-free slopes and deep multi-day natural powder."}
+pros: ["Easy Manali base with plentiful budget stays & cafés","Home to subsidized ABVIMAS winter courses","Works well for mixed skier & non-skier groups"]
+cons: ["Heavy weekend sightseeing traffic jams the valley","Shorter commercial runs than Gulmarg or Auli","Less consistent powder outside Jan–mid-Feb"]
 sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
 faqs: []
 mergedFrom: []

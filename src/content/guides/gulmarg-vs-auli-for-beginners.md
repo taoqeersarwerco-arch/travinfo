@@ -17,6 +17,8 @@ heroImage: "/images/migrated/gulmarg-vs-auli-slopes-comparison.webp"
 heroAlt: "Side-by-side comparison of Gulmarg and Auli ski slopes"
 featured: true
 quickAnswer: {"summary":"Pick Auli for calmer groomed learning slopes and lower spend; pick Gulmarg for superior snow depth, Gondola scale, and shorter airport transfer.","budgetInr":"Auli ~₹27k vs Gulmarg ~₹36k","bestWindow":"Mid-Jan to Late Feb","difficulty":"First-time learners","skipIf":"You’re traveling before Jan 10 when early snow cover is still patchy in both valleys."}
+pros: ["Clear head-to-head breakdown of terrain, transit & INR costs","Pairs directly with our live resort comparison matrix"]
+cons: ["Early-December cover is unpredictable in both valleys","Peak holiday weeks distort normal pricing by 15–35%"]
 sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
 faqs: []
 embedTool: "compare-matrix"

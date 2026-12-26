@@ -17,6 +17,8 @@ heroImage: "/images/migrated/skiing-vs-snowboarding-curves-comparison.webp"
 heroAlt: "A skier and snowboarder riding side by side on a snowy mountain slope"
 featured: false
 quickAnswer: {"summary":"Which winter sport should you try first? Discover the pros and cons of skiing vs snowboarding, which is easier for beginners, and how to choose the right one.","bestWindow":"Mid-Jan to Late Feb","difficulty":"Beginner friendly","skipIf":"You expect guaranteed daily snow without checking the live 72-hour forecast first."}
+pros: ["Honest day-1-to-day-5 learning curve comparison","Accounts for rental availability differences in India"]
+cons: ["Indian beginner rentals still skew heavily toward skis over boards","Wrist/tailbone falls are steeper in the first 48 hrs of boarding"]
 sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"},{"label":"Snow-Forecast","url":"https://www.snow-forecast.com/resorts/Gulmarg/6day/mid","checkedAt":"2026-12-26"},{"label":"IISM Gulmarg (Official)","url":"https://www.iismgulmarg.in/","checkedAt":"2026-12-26"}]
 faqs: []
 mergedFrom: []

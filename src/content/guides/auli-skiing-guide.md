@@ -17,6 +17,8 @@ heroImage: "/images/migrated/auli-ski-resort-nanda-devi-view.webp"
 heroAlt: "Scenic winter slopes at Auli Ski Resort with Nanda Devi peak in Uttarakhand"
 featured: true
 quickAnswer: {"summary":"Wide, groomed, calm beginner meadows in Uttarakhand (2,519 m–3,050 m) with Nanda Devi views and lower costs than Gulmarg.","budgetInr":"₹23,000–₹32,000 (6 days)","bestWindow":"Mid-Jan to Late Feb","difficulty":"Beginner to lower-intermediate","skipIf":"You cannot spare a full 8–10 hr mountain road transfer from Dehradun/Rishikesh."}
+pros: ["Wide, groomed, calm slopes — easiest first-week progression","Typically 20–30% lower ground spend than peak Gulmarg","Direct Nanda Devi views from beginner meadows"]
+cons: ["8–10 hr mountain road drive from Dehradun/Rishikesh","Smaller après-ski town and fewer advanced runs","Snowpack softens faster in warm early-March weeks"]
 sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
 faqs: []
 mergedFrom: []

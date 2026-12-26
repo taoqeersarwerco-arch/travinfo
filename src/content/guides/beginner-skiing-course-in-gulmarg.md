@@ -17,6 +17,8 @@ heroImage: "/images/migrated/beginner-ski-course-nursery-gulmarg.webp"
 heroAlt: "Ski students practicing basic snowplough stance drills on the nursery slopes in Gulmarg"
 featured: true
 quickAnswer: {"summary":"Structured 6-day private beginner courses vs. 14-day subsidized IISM batches on Gulmarg’s nursery bowls.","budgetInr":"₹8,000–₹42,000 (course dependent)","bestWindow":"Mid-Jan to Late Feb","difficulty":"Absolute beginner","skipIf":"You haven’t confirmed winter flight buffers or gear-sizing fit before paying."}
+pros: ["Combines 6-day private syllabus + official IISM batch context","Clear checklists for gear sizing and winter flight buffers"]
+cons: ["Private courses cost significantly more than subsidized IISM seats","Weather holds can compress on-snow practice days"]
 sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"},{"label":"IMD Mausam Weather","url":"https://mausam.imd.gov.in/","checkedAt":"2026-12-26"},{"label":"J&K Department of Tourism","url":"https://jandktourism.jk.gov.in/","checkedAt":"2026-12-26"},{"label":"FIS (International Ski Federation)","url":"https://www.fis-ski.com/inside-fis/general-fis-documents/general-regulations","checkedAt":"2026-12-26"}]
 faqs: []
 mergedFrom: ["/winter-ski-course-gulmarg/"]
