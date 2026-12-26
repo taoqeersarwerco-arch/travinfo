@@ -22,8 +22,8 @@
   },
   "avgBudget6DayInr": 27000,
   "nearestAirport": "Dehradun Jolly Grant (DED) — ~270 km / 8–10 hrs by road",
-  "roadAccess": "Long hill drive via Rishikesh–Joshimath; Joshimath–Auli ropeway / chairlift access",
-  "liftInfrastructure": "Joshimath–Auli Ropeway, chairlift, and short ski-lift tow",
+  "roadAccess": "Long hill drive via Rishikesh–Joshimath (~8–10 hrs); final 14–16 km Joshimath→Auli stretch is by road/4×4 (main 4.15 km ropeway closed since Jan 2023)",
+  "liftInfrastructure": "Upper-slope chairlift & ski-lift tow (main Joshimath–Auli ropeway closed since Jan 5, 2023)",
   "govtInstitute": "GMVN Auli Ski Courses",
   "pros": [
     "Predictable, groomed, wide slopes make it India’s friendliest first-time learning hill",
@@ -37,7 +37,7 @@
   ],
   "skipIf": "You want short airport-to-slope transfers or steep backcountry terrain after mastering basic turns.",
   "elevationStages": [
-    { "label": "Joshimath Base", "elevationM": 1890, "terrain": "Town hub & ropeway lower terminal" },
+    { "label": "Joshimath Base", "elevationM": 1890, "terrain": "Town hub & 14–16 km road transfer to slopes" },
     { "label": "GMVN Auli Slopes", "elevationM": 2519, "terrain": "Nursery meadows & beginner zone" },
     { "label": "Gorson / Tower 10", "elevationM": 3050, "terrain": "Gentle panoramic progression runs" }
   ],

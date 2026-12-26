@@ -16,19 +16,19 @@ wordCount: 1133
 heroImage: "/images/migrated/gulmarg-gondola-lift-mountain-kashmir.webp"
 heroAlt: "The Gulmarg Gondola cabin rising above snowy forests in Kashmir"
 featured: true
-quickAnswer: {"summary":"India’s deepest-snow ski resort (2,650 m–3,980 m), served by the Gulmarg Gondola and host to IISM’s subsidized government courses.","budgetInr":"₹32,000–₹45,000 (6 days)","bestWindow":"Mid-Jan to Late Feb","difficulty":"All levels (nursery → expert)","skipIf":"You want the lowest budget or zero Gondola queue risk — pick Auli or Solang instead."}
-pros: ["Deepest natural powder snow in India (mid-Jan to late Feb)","Short ~2–2.5 hr road transfer from Srinagar Airport (SXR)","Full vertical progression from nursery bowls to 3,980 m"]
+quickAnswer: {"summary":"India’s deepest-snow ski resort (2,650–3,980 m / 8,694–13,058 ft), served by the JKCCC Gulmarg Gondola (book 60 days ahead) and subsidized 14-day IISM government courses.","budgetInr":"₹32,000–₹45,000 (6 days, excl. flights)","bestWindow":"Mid-Jan to Late Feb","difficulty":"All levels (nursery → expert)","skipIf":"You want the lowest budget or zero Gondola queue risk — pick Auli or Solang instead."}
+pros: ["Deepest natural powder snow in India (mid-Jan to late Feb)","Short ~2–2.5 hr road transfer from Srinagar Airport (SXR)","Full vertical progression from nursery bowls to 3,980 m (13,058 ft)"]
 cons: ["Highest lodging & lift costs among Indian ski resorts","Gondola queues & high-wind Phase 2 holds are common","Mandatory Tangmarg–Gulmarg chained taxis during heavy snow"]
-sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
+sources: [{"label":"JKCCC Official Gondola Portal","url":"https://etickets.jammukashmircablecar.com/","checkedAt":"2026-12-26"},{"label":"IISM Gulmarg Official","url":"https://www.iismgulmarg.in/","checkedAt":"2026-12-26"},{"label":"J&K Department of Tourism","url":"https://jandktourism.jk.gov.in/","checkedAt":"2026-12-26"},{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
 faqs:
   - q: "Is Gulmarg skiing suitable for absolute beginners?"
-    a: "While Gulmarg is famous for expert powder runs, absolute beginners can still learn on the resort’s dedicated nursery slopes. The base area features gentle baby slopes and slow T-bars. Consequently, first-time skiers can practice basic stance form safely under instructor supervision."
-  - q: "How much does a lift ticket or gondola ticket cost in Gulmarg?"
-    a: "Gondola lift ticket prices depend on the specific phases you plan to ride. For example, Phase 1 tickets cost approximately ₹740 per ride, whereas Phase 2 tickets cost ₹950. Therefore, budgeting for daily passes is essential for continuous slope access."
+    a: "Yes. While Gulmarg is famous for expert powder bowls off Phase 2, first-timers learn on gentle dedicated nursery slopes at the base (2,650 m / 8,694 ft) served by slow Poma and T-bar lifts."
+  - q: "How much does a Gulmarg Gondola ticket cost?"
+    a: "Official JKCCC round-trip fares are approx. ₹810 for Phase 1 (Gulmarg → Kongdoori, ~3,080 m) and ₹1,010 for Phase 2 (Kongdoori → Apharwat, ~3,980 m), plus ~₹300 for the Kongdoori Chairlift. Book online only at etickets.jammukashmircablecar.com up to 60 days ahead (a Phase 1 transaction ID is required to book Phase 2; closed 2nd & 4th Monday for maintenance)."
   - q: "Do I need an avalanche guide in Gulmarg?"
-    a: "Yes, hiring a certified avalanche guide is highly recommended if you plan to ski off-piste or backcountry terrain. The mountain patrols monitor slide risks but do not groom or clear deep snow bowls. Consequently, local guidance is vital for winter safety."
+    a: "Yes, for any off-piste or backcountry skiing above Phase 1. Ski patrol monitors avalanche conditions on marked zones, so hire a certified local guide with transceiver, shovel, and probe before riding Apharwat bowls."
   - q: "When is the best month to ski in Gulmarg?"
-    a: "January and February provide the deepest snowpacks and best powder quality of the season. Early December can have light coverage, while late March brings warmer temperatures and slushy conditions. Therefore, mid-winter is the ultimate window for a ski holiday."
+    a: "Mid-January through late February brings the deepest, driest snowpack. Early December can be thin, and late March turns warmer and slushier lower down."
 mergedFrom: []
 ---
 
@@ -92,7 +92,7 @@ Gulmarg is widely celebrated as Asia’s premier powder skiing destination. Nest
 </p>
 
 <p>
-Specifically, the resort boasts the highest ski lift in India, accessing pristine backcountry bowls and legendary powder lines. Consequently, intermediate and advanced skiers can experience world-class off-piste riding. In addition, the base area features dedicated nursery slopes to support beginner learners who are taking their first steps on snow.
+The resort boasts the highest ski lift in India, accessing pristine backcountry bowls and legendary powder lines. Intermediate and advanced skiers can experience world-class off-piste riding. The base area features dedicated nursery slopes to support beginner learners who are taking their first steps on snow.
 </p>
 
 <!-- Elegant Minimalist Highlight Line -->
@@ -127,7 +127,7 @@ Therefore, never venture past the Phase 1 tree line without proper safety equipm
 </div>
 
 <div class="destination-title-block">
-<span class="altitude-tag">Elevation: 3,979m</span>
+<span class="altitude-tag">Elevation: 3,980 m (13,058 ft)</span>
 <h3 class="destination-name" id="phase-2-apharwat-peak">Phase 2: Apharwat Peak</h3>
 </div>
 
@@ -238,8 +238,8 @@ Gentle slopes based near the resort hotels. Features slow T-bars and baby lifts,
 <tbody class="matrix-body">
 
 <tr class="matrix-row">
-<td>Gondola Lift Ticket (Phase 1)</td>
-<td>₹740 per ride</td>
+<td>Gondola Lift Ticket (Phase 1 — Round Trip)</td>
+<td>~₹810 (official JKCCC)</td>
 <td>
 <span class="matrix-pill level-beginner">Intermediate Slopes</span>
 </td>
@@ -247,8 +247,8 @@ Gentle slopes based near the resort hotels. Features slow T-bars and baby lifts,
 </tr>
 
 <tr class="matrix-row">
-<td>Gondola Lift Ticket (Phase 2)</td>
-<td>₹950 per ride</td>
+<td>Gondola Lift Ticket (Phase 2 — Round Trip)</td>
+<td>~₹1,010 (official JKCCC)</td>
 <td>
 <span class="matrix-pill level-advanced">Advanced Alpine Bowls</span>
 </td>
@@ -302,7 +302,7 @@ During winter storm periods, standard vehicles must stop at Tangmarg to install 
 <!-- Subsection 2 -->
 <h4>High-Altitude Currency Tips</h4>
 <p>
-Before leaving Srinagar, withdraw sufficient cash for your trip. Specifically, carrying extra cash is highly recommended because high-altitude ATMs in Gulmarg frequently freeze or run out of currency during heavy blizzard weeks. Consequently, prepared travelers can secure meals and guides without payment delays.
+Before leaving Srinagar, withdraw sufficient cash for your trip. Carrying extra cash is highly recommended because high-altitude ATMs in Gulmarg frequently freeze or run out of currency during heavy blizzard weeks. Prepared travelers can secure meals and guides without payment delays.
 </p>
 
 </div>
@@ -407,11 +407,11 @@ Before leaving Srinagar, withdraw sufficient cash for your trip. Specifically, c
 <h2 id="final-thoughts">Final Thoughts</h2>
 
 <p>
-Ultimately, skiing in Gulmarg is a bucket-list experience for any winter sports fan. The resort provides a unique mix of high-altitude gondola lift access, deep powder snow, and warm Kashmiri hospitality.
+Skiing in Gulmarg is a bucket-list experience for any winter sports fan. The resort provides a unique mix of high-altitude gondola lift access, deep powder snow, and warm Kashmiri hospitality.
 </p>
 
 <p>
-Therefore, plan your logistics carefully and invest in certified instructor courses. Consequently, by preparing properly, you will enjoy a safe and unforgettable Himalayan adventure.
+Therefore, plan your logistics carefully and invest in certified instructor courses. By preparing properly, you will enjoy a safe and unforgettable Himalayan adventure.
 </p>
 </div>
 

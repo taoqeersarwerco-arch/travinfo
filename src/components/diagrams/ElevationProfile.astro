@@ -15,19 +15,21 @@ const { name, stages, variant = 'light' } = Astro.props;
 const isDark = variant === 'dark';
 
 const minE = Math.min(...stages.map((s) => s.elevationM)) - 220;
-const maxE = Math.max(...stages.map((s) => s.elevationM)) + 160;
+const maxE = Math.max(...stages.map((s) => s.elevationM)) + 180;
 
 const width = 560;
-const height = 216;
-const padX = 56;
-const padTop = 36;
+const height = 228;
+const padX = 62;
+const padTop = 44;
 const padBottom = 46;
+
+const toFt = (m: number) => Math.round(m * 3.28084).toLocaleString('en-US');
 
 const points = stages.map((stage, idx) => {
   const x = stages.length === 1 ? width / 2 : padX + (idx * (width - padX * 2)) / (stages.length - 1);
   const ratio = (stage.elevationM - minE) / Math.max(1, maxE - minE);
   const y = height - padBottom - ratio * (height - padTop - padBottom);
-  return { ...stage, x, y };
+  return { ...stage, x, y, ft: toFt(stage.elevationM) };
 });
 
 // Smooth cubic bezier curve between elevation stations
@@ -42,6 +44,7 @@ for (let i = 0; i < points.length - 1; i++) {
 const last = points[points.length - 1];
 const areaPath = `${linePath} L ${last.x.toFixed(1)} ${height - padBottom} L ${points[0].x.toFixed(1)} ${height - padBottom} Z`;
 const verticalGain = stages[stages.length - 1].elevationM - stages[0].elevationM;
+const verticalGainFt = toFt(verticalGain);
 const gradId = `elev-${name.replace(/\s+/g, '')}-${variant}`;
 ---
 
@@ -63,7 +66,7 @@ const gradId = `elev-${name.replace(/\s+/g, '')}-${variant}`;
       >
         Elevation Profile
       </p>
-      <h3 class:list={['mt-0.5 font-display text-lg font-bold', isDark ? 'text-white' : 'text-pine']}>
+      <h3 class:list={['mt-0.5 font-display text-lg font-bold sm:text-xl', isDark ? 'text-white' : 'text-pine']}>
         {name} Slope Stages
       </h3>
     </div>
@@ -75,7 +78,7 @@ const gradId = `elev-${name.replace(/\s+/g, '')}-${variant}`;
           : 'bg-glacier text-pine',
       ]}
     >
-      +{verticalGain.toLocaleString('en-IN')} m span
+      +{verticalGain.toLocaleString('en-IN')} m · +{verticalGainFt} ft
     </span>
   </div>
 
@@ -83,7 +86,7 @@ const gradId = `elev-${name.replace(/\s+/g, '')}-${variant}`;
     viewBox={`0 0 ${width} ${height}`}
     class="h-auto w-full overflow-visible"
     role="img"
-    aria-label={`${name} elevation profile from ${stages[0].elevationM}m to ${stages[stages.length - 1].elevationM}m`}
+    aria-label={`${name} elevation profile from ${stages[0].elevationM} m (${toFt(stages[0].elevationM)} ft) to ${stages[stages.length - 1].elevationM} m (${toFt(stages[stages.length - 1].elevationM)} ft)`}
   >
     <defs>
       <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
@@ -106,7 +109,7 @@ const gradId = `elev-${name.replace(/\s+/g, '')}-${variant}`;
       );
     })}
 
-    <path d={areaPath} fill={`url(#${gradId})`} />
+    <path d={areaPath} fill={`url(#${gradId})`} data-elev-area />
     <path
       d={linePath}
       fill="none"
@@ -114,19 +117,20 @@ const gradId = `elev-${name.replace(/\s+/g, '')}-${variant}`;
       stroke-width="2.75"
       stroke-linecap="round"
       stroke-linejoin="round"
+      data-elev-line
     />
 
     {points.map((p, idx) => {
       const isPeak = idx === points.length - 1;
       return (
-        <g>
+        <g data-elev-dot>
           {isPeak && (
             <circle
               cx={p.x}
               cy={p.y}
-              r="12"
+              r="13"
               style={`fill: ${isDark ? 'var(--t-gold)' : 'var(--t-accent)'}`}
-              opacity="0.2"
+              opacity="0.22"
             />
           )}
           <circle
@@ -138,7 +142,7 @@ const gradId = `elev-${name.replace(/\s+/g, '')}-${variant}`;
           />
           <text
             x={p.x}
-            y={p.y - 16}
+            y={p.y - 24}
             text-anchor="middle"
             style={`fill: ${isDark ? '#FFFFFF' : 'var(--t-ink)'}`}
             font-family="Source Sans 3 Variable, sans-serif"
@@ -149,9 +153,20 @@ const gradId = `elev-${name.replace(/\s+/g, '')}-${variant}`;
           </text>
           <text
             x={p.x}
+            y={p.y - 11}
+            text-anchor="middle"
+            style={`fill: ${isDark ? 'rgba(255,255,255,0.62)' : 'var(--t-muted)'}`}
+            font-family="Source Sans 3 Variable, sans-serif"
+            font-size="9.5"
+            font-weight="600"
+          >
+            {p.ft} ft
+          </text>
+          <text
+            x={p.x}
             y={height - 18}
             text-anchor="middle"
-            style={`fill: ${isDark ? 'rgba(255,255,255,0.72)' : 'var(--t-slate)'}`}
+            style={`fill: ${isDark ? 'rgba(255,255,255,0.74)' : 'var(--t-slate)'}`}
             font-family="Source Sans 3 Variable, sans-serif"
             font-size="11"
             font-weight="600"
@@ -172,7 +187,7 @@ const gradId = `elev-${name.replace(/\s+/g, '')}-${variant}`;
     {stages.map((s, idx) => (
       <div class={idx > 0 ? 'text-xs sm:pl-3' : 'text-xs'}>
         <p class:list={['font-semibold', isDark ? 'text-white' : 'text-pine']}>{s.label}</p>
-        <p class:list={['mt-0.5 leading-snug', isDark ? 'text-white/60' : 'text-muted-ink']}>{s.terrain}</p>
+        <p class:list={['mt-0.5 leading-snug', isDark ? 'text-white/62' : 'text-muted-ink']}>{s.terrain}</p>
       </div>
     ))}
   </div>

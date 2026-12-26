@@ -1,6 +1,6 @@
 ---
 title: "Auli Skiing Guide: Slopes, Costs & Booking Advice"
-description: "Planning a winter ski trip to Uttarakhand? Read our complete Auli skiing guide covering ropeway access, slope details, gear rentals, and booking tips."
+description: "Planning a winter ski trip to Uttarakhand? Complete Auli skiing guide covering current road access (ropeway closure update), slopes, GMVN courses, and gear rentals."
 slug: "auli-skiing-guide"
 wpId: 368
 pillar: "destination"
@@ -16,19 +16,19 @@ wordCount: 1113
 heroImage: "/images/migrated/auli-ski-resort-nanda-devi-view.webp"
 heroAlt: "Scenic winter slopes at Auli Ski Resort with Nanda Devi peak in Uttarakhand"
 featured: true
-quickAnswer: {"summary":"Wide, groomed, calm beginner meadows in Uttarakhand (2,519 m–3,050 m) with Nanda Devi views and lower costs than Gulmarg.","budgetInr":"₹23,000–₹32,000 (6 days)","bestWindow":"Mid-Jan to Late Feb","difficulty":"Beginner to lower-intermediate","skipIf":"You cannot spare a full 8–10 hr mountain road transfer from Dehradun/Rishikesh."}
+quickAnswer: {"summary":"Calm, groomed beginner meadows in Uttarakhand (2,519–3,050 m / 8,264–10,007 ft) with Nanda Devi views and GMVN courses. Reach by road from Joshimath — the main 4.15 km ropeway remains closed.","budgetInr":"₹23,000–₹32,000 (6 days, excl. flights)","bestWindow":"Mid-Jan to Late Feb","difficulty":"Beginner to lower-intermediate","skipIf":"You cannot spare a full 8–10 hr mountain road transfer from Dehradun/Rishikesh."}
 pros: ["Wide, groomed, calm slopes — easiest first-week progression","Typically 20–30% lower ground spend than peak Gulmarg","Direct Nanda Devi views from beginner meadows"]
-cons: ["8–10 hr mountain road drive from Dehradun/Rishikesh","Smaller après-ski town and fewer advanced runs","Snowpack softens faster in warm early-March weeks"]
-sources: []
+cons: ["8–10 hr mountain road drive from Dehradun/Rishikesh","Joshimath–Auli 4.15 km ropeway closed since Jan 5, 2023 (use road/4×4 instead)","Smaller après-ski town; snowpack softens faster in early March"]
+sources: [{"label":"GMVN Official Portal","url":"https://gmvnonline.com/","checkedAt":"2026-12-26"},{"label":"Uttarakhand Tourism Development Board","url":"https://uttarakhandtourism.gov.in/","checkedAt":"2026-12-26"},{"label":"IMD Mausam Weather","url":"https://mausam.imd.gov.in/","checkedAt":"2026-12-26"}]
 faqs:
   - q: "Is Auli suitable for absolute beginner skiers?"
-    a: "Yes, Auli is highly suitable for absolute beginners. The resort features wide, gentle nursery slopes at the base area that are perfect for learning basic stance controls. Consequently, first-time skiers can practice snowplough turns safely under professional guidance."
-  - q: "How much does the Joshimath-Auli ropeway ticket cost?"
-    a: "The Joshimath-Auli ropeway ticket costs approximately ₹1,000 for a round trip. Local chairlift passes at the slopes cost about ₹300 to ₹500 per day. Therefore, budget planning is recommended to cover daily transport and lift fees."
+    a: "Yes. Auli has wide, groomed nursery slopes at the base (2,519 m / 8,264 ft) ideal for first snowplough turns and balance drills under certified instructors."
+  - q: "Is the Joshimath–Auli ropeway open?"
+    a: "No. The 4.15 km Joshimath–Auli ropeway has been closed since January 5, 2023 due to land subsidence safety concerns, with no confirmed reopening date. Travel the 14–16 km stretch from Joshimath to Auli by local taxi or 4×4 (45–60 min). The smaller chairlift directly on Auli's upper slopes operates separately during winter (approx. ₹300–₹500/day)."
   - q: "When is the best time to visit Auli for skiing?"
-    a: "January and February provide the most reliable natural snow cover of the winter season. Early December can have light coverage, while late March brings warmer temperatures and slushy conditions. Therefore, mid-winter is the ultimate window for a ski holiday."
-  - q: "Can I rent high-quality ski gear in Auli?"
-    a: "Yes, you can easily rent standard skis, boots, and poles from local rental shops near the base slopes. The equipment is well-maintained and highly affordable for beginner learners. However, we advise buying your own waterproof gloves and goggles beforehand."
+    a: "Mid-January through late February delivers the most reliable snow cover. Early December is often thin, and warm March afternoons turn the surface slushy."
+  - q: "Can I rent ski gear in Auli?"
+    a: "Yes. Standard skis, boots, and poles are easy to rent at the GMVN ski shop or local counters near the base slopes. Bring your own waterproof gloves, thermal socks, and UV400 goggles for comfort and hygiene."
 mergedFrom: []
 ---
 
@@ -92,7 +92,7 @@ Auli is widely recognized as the skiing capital of Uttarakhand. Nestled in the G
 </p>
 
 <p>
-Specifically, the resort features wide, groomed slopes that are flanked by majestic oak forests and towering Himalayan peaks. Consequently, it provides a scenic and secure environment for first-time skiers to practice basic stance runs. In addition, the low wind speeds and consistent snow grooming make it the safest slope network to build early sliding habits.
+The resort features wide, groomed slopes that are flanked by majestic oak forests and towering Himalayan peaks. It provides a scenic and secure environment for first-time skiers to practice basic stance runs. The low wind speeds and consistent snow grooming make it the safest slope network to build early sliding habits.
 </p>
 
 <!-- Elegant Minimalist Highlight Line -->
@@ -238,12 +238,12 @@ Super flat, safe training slopes. Features a slow ski lift and magic carpets, cr
 <tbody class="matrix-body">
 
 <tr class="matrix-row">
-<td>Joshimath-Auli Ropeway Ticket</td>
-<td>₹1,000 round trip</td>
+<td>Joshimath → Auli Road Transfer (Ropeway Closed)</td>
+<td>~14–16 km local taxi / 4×4 (45–60 min)</td>
 <td>
-<span class="matrix-pill level-beginner">Cable Car Transit</span>
+<span class="matrix-pill level-advanced">Closed Since Jan 2023</span>
 </td>
-<td>Buy at Joshimath Ropeway Station</td>
+<td>4.15 km ropeway shut; hire cab in Joshimath</td>
 </tr>
 
 <tr class="matrix-row">
@@ -294,15 +294,15 @@ Traveling to Auli requires reaching Joshimath town first. Most visitors fly into
 </p>
 
 <!-- Subsection 1 -->
-<h4>Cable Car &amp; Road Options</h4>
+<h4>Road Access &amp; Ropeway Closure Update</h4>
 <p>
-From Joshimath, you can take the scenic 4 km cable car directly to Tower 8 in Auli. Alternatively, you can hire a local four-wheel-drive winter taxi if the ropeway is suspended due to wind gusts. Traveling by road requires navigating snowy mountain curves.
+The 4.15 km Joshimath–Auli ropeway has been closed since January 5, 2023 due to land subsidence safety concerns, with no confirmed reopening date. Travelers currently drive the final 14–16 km (about 45–60 minutes) from Joshimath to Auli by local taxi or 4×4 snow cab. The smaller chairlift and ski tow directly on Auli’s upper slopes operate separately during winter.
 </p>
 
 <!-- Subsection 2 -->
 <h4>Weather Delay Tips</h4>
 <p>
-Before heading up from Rishikesh, check the status of highway clearances near Joshimath. Specifically, winter snowfalls can cause temporary roadblocks on the narrow mountain routes. Consequently, prepared travelers always schedule a buffer day in their itinerary to handle unexpected transit delays.
+Before heading up from Rishikesh, check the status of highway clearances near Joshimath. Winter snowfalls can cause temporary roadblocks on the narrow mountain routes. Prepared travelers always schedule a buffer day in their itinerary to handle unexpected transit delays.
 </p>
 
 </div>
@@ -411,7 +411,7 @@ Ultimately, Auli is the premier training ground in India for anyone looking to l
 </p>
 
 <p>
-Therefore, plan your logistics carefully and invest in certified instructor courses. Consequently, by preparing properly, you will enjoy a safe and unforgettable Himalayan adventure.
+Therefore, plan your logistics carefully and invest in certified instructor courses. By preparing properly, you will enjoy a safe and unforgettable Himalayan adventure.
 </p>
 </div>
 

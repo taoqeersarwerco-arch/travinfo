@@ -58,6 +58,10 @@ const relatedGuides = allGuides
 const compareDests = allDestinations.map((d) => d.data);
 const showOperators = data.pillar === 'course' || data.pillar === 'destination';
 
+const officialCitations = data.sources
+  .filter((s) => !/referral/i.test(s.label))
+  .map((s) => s.url);
+
 const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
@@ -75,6 +79,8 @@ const jsonLd: Record<string, unknown>[] = [
     description: data.description,
     datePublished: data.publishedAt,
     dateModified: data.updatedAt,
+    wordCount: data.wordCount,
+    isAccessibleForFree: true,
     inLanguage: 'en-IN',
     mainEntityOfPage: `https://travinfo.fun/${data.slug}/`,
     author: {
@@ -87,6 +93,16 @@ const jsonLd: Record<string, unknown>[] = [
       name: 'Travinfo',
       url: 'https://travinfo.fun/',
     },
+    ...(matchedDest
+      ? {
+          about: {
+            '@type': 'Place',
+            name: `${matchedDest.data.name}, ${matchedDest.data.state}, India`,
+            description: matchedDest.data.tagline,
+          },
+        }
+      : {}),
+    ...(officialCitations.length > 0 ? { citation: officialCitations } : {}),
     ...(data.heroImage ? { image: new URL(data.heroImage, Astro.site).toString() } : {}),
   },
 ];
@@ -202,7 +218,7 @@ if (data.faqs.length > 0) {
                 {data.wordCount.toLocaleString('en-IN')} words
               </span>
               <span class="rounded-full border border-white/14 bg-white/[0.06] px-3 py-1.5 font-data">
-                Updated {data.updatedAt}
+                Updated <time datetime={data.updatedAt}>{data.updatedAt}</time>
               </span>
               {data.mergedFrom.length > 0 && (
                 <span class="rounded-full border border-white/14 bg-white/[0.06] px-3 py-1.5 font-data text-[11px]">
@@ -228,14 +244,14 @@ if (data.faqs.length > 0) {
     <!-- FULL-SPREAD EDITORIAL WORKSPACE (No right sidebar — full breathing room!) -->
     <div id="quick-answer" class="site-container scroll-mt-24 py-10 sm:py-14">
       <div class="mx-auto max-w-5xl space-y-8 sm:space-y-10">
-        <!-- Floating Sticky Horizontal Chapter Bar (replaces space-stealing right sidebar!) -->
+        <!-- Floating Sticky Horizontal Chapter Bar (clipped inner progress hairline, zero corner leak!) -->
         {limitedToc.length > 2 && (
           <nav
             data-pagefind-ignore
             aria-label="Guide chapters"
-            class="no-print sticky top-[5.5rem] z-30 rounded-full border border-mist/85 bg-paper/82 p-1.5 shadow-card backdrop-blur-xl sm:top-[6.1rem]"
+            class="no-print sticky top-[5.5rem] z-30 overflow-hidden rounded-[22px] border border-mist/85 bg-paper/84 shadow-card backdrop-blur-xl sm:top-[6.1rem]"
           >
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 px-2 py-1.5">
               <div
                 class="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
                 data-guide-toc
@@ -252,13 +268,13 @@ if (data.faqs.length > 0) {
               </div>
               <span
                 id="guide-read-pct"
-                class="hidden shrink-0 rounded-full border border-mist bg-glacier px-2.5 py-1 font-data text-[11px] font-bold text-pine sm:inline-flex"
+                class="hidden shrink-0 rounded-full border border-mist bg-glacier px-2.5 py-1 font-data text-[11px] font-bold tabular-nums text-pine sm:inline-flex"
               >
                 0%
               </span>
             </div>
-            <div class="mt-1 h-[2px] w-full overflow-hidden rounded-full bg-mist/60">
-              <div id="guide-read-bar" class="h-full w-0 rounded-full bg-cobalt transition-[width] duration-150"></div>
+            <div class="h-[2.5px] w-full bg-mist/45">
+              <div id="guide-read-bar" class="h-full w-0 bg-cobalt transition-[width] duration-150"></div>
             </div>
           </nav>
         )}
@@ -278,8 +294,8 @@ if (data.faqs.length > 0) {
 
         <!-- Contextual Visual Diagrams & Interactive Islands (full-spread!) -->
         {matchedDest && (
-          <div class="guide-reveal">
-            <ElevationProfile name={matchedDest.data.name} stages={matchedDest.data.elevationStages} />
+          <div class="guide-reveal rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+            <ElevationProfile name={matchedDest.data.name} stages={matchedDest.data.elevationStages} variant="dark" />
           </div>
         )}
 
@@ -696,6 +712,30 @@ if (data.faqs.length > 0) {
           });
         },
       });
+    }
+
+    // 2b. Animated ElevationProfile Curve Draw-In
+    const elevLine = document.querySelector<SVGPathElement>('[data-elev-line]');
+    const elevArea = document.querySelector<SVGPathElement>('[data-elev-area]');
+    const elevDots = document.querySelectorAll<SVGGElement>('[data-elev-dot]');
+    if (elevLine) {
+      const len = elevLine.getTotalLength();
+      gsap.set(elevLine, { strokeDasharray: len, strokeDashoffset: len });
+      if (elevArea) gsap.set(elevArea, { opacity: 0 });
+      if (elevDots.length > 0) gsap.set(elevDots, { opacity: 0, y: 6 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: elevLine,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+      tl.to(elevLine, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.out' });
+      if (elevArea) tl.to(elevArea, { opacity: 1, duration: 0.55, ease: 'power1.out' }, '-=0.55');
+      if (elevDots.length > 0) {
+        tl.to(elevDots, { opacity: 1, y: 0, duration: 0.4, stagger: 0.14, ease: 'power2.out' }, '-=0.7');
+      }
     }
   }
 
