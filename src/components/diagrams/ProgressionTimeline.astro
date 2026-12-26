@@ -1,49 +1,59 @@
 ---
 const days = [
-  { day: 'Day 1', title: 'Stance & Boots', skill: 'Equipment fit, flat walking, first gentle slides, falling & getting up safely.', pct: 18, tone: 'bg-cobalt-soft text-cobalt border-cobalt/25' },
-  { day: 'Day 2', title: 'Snowplough Stop', skill: 'Wedge (“pizza”) control, speed moderation, basic sidestepping up nursery slope.', pct: 34, tone: 'bg-cobalt-soft text-cobalt border-cobalt/25' },
-  { day: 'Day 3', title: 'Linked Turns', skill: 'Shifting weight edge-to-edge to link left and right snowplough turns.', pct: 52, tone: 'bg-amber-soft text-amber border-amber/30' },
-  { day: 'Day 4', title: 'Lift Independence', skill: 'Riding surface/Poma lifts smoothly, longer green-run descents without tiring fast.', pct: 68, tone: 'bg-amber-soft text-amber border-amber/30' },
-  { day: 'Day 5', title: 'Stem Christie', skill: 'Skis begin matching parallel through the turn finish; cleaner rhythm & posture.', pct: 84, tone: 'bg-moss-soft text-moss border-moss/25' },
-  { day: 'Day 6–7', title: 'Easy Blue Runs', skill: 'Confident speed control, basic parallel turns, Phase 1 / gentle cruiser readiness.', pct: 100, tone: 'bg-moss text-white border-moss' },
+  { day: 'Day 1', title: 'Stance & Boots', skill: 'Equipment fit, flat walking, first gentle slides, falling & getting up safely.', pct: 18, tone: 'bg-cobalt-soft text-cobalt border-cobalt/20', bar: 'bg-cobalt', peak: false },
+  { day: 'Day 2', title: 'Snowplough Stop', skill: 'Wedge (“pizza”) control, speed moderation, basic sidestepping up nursery slope.', pct: 34, tone: 'bg-cobalt-soft text-cobalt border-cobalt/20', bar: 'bg-cobalt', peak: false },
+  { day: 'Day 3', title: 'Linked Turns', skill: 'Shifting weight edge-to-edge to link left and right snowplough turns.', pct: 52, tone: 'bg-amber-soft text-amber border-amber/25', bar: 'bg-amber', peak: false },
+  { day: 'Day 4', title: 'Lift Independence', skill: 'Riding surface/Poma lifts smoothly, longer green-run descents without tiring fast.', pct: 68, tone: 'bg-amber-soft text-amber border-amber/25', bar: 'bg-amber', peak: false },
+  { day: 'Day 5', title: 'Stem Christie', skill: 'Skis begin matching parallel through the turn finish; cleaner rhythm & posture.', pct: 84, tone: 'bg-moss-soft text-moss border-moss/25', bar: 'bg-moss', peak: false },
+  { day: 'Day 6–7', title: 'Easy Blue Runs', skill: 'Confident speed control, basic parallel turns, Phase 1 / gentle cruiser readiness.', pct: 100, tone: 'border-white/20 bg-white/12 text-[var(--t-gold)]', bar: 'bg-[var(--t-gold)]', peak: true },
 ];
 ---
 
-<div class="rounded-[18px] border border-mist bg-paper p-5 shadow-xs sm:p-6">
-  <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
-    <div>
-      <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-cobalt">Visual Learning Curve</p>
-      <h3 class="font-display text-xl font-bold text-pine">Typical 6–7 Day First-Timer Skiing Progression</h3>
-    </div>
-    <span class="rounded-full bg-glacier px-3 py-1 font-data text-[11px] font-semibold text-slate-ink">
-      With 3–4 hrs/day coaching
-    </span>
-  </div>
-
-  <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-    {days.map((d) => (
-      <div class="flex flex-col justify-between rounded-xl border border-mist bg-snow/70 p-4">
-        <div>
-          <div class="mb-2 flex items-center justify-between gap-2">
-            <span class={`rounded-full border px-2.5 py-0.5 font-data text-[10px] font-bold uppercase ${d.tone}`}>
-              {d.day}
-            </span>
-            <span class="font-data text-[11px] font-semibold text-muted-ink">{d.pct}%</span>
-          </div>
-          <h4 class="font-display text-base font-bold text-pine">{d.title}</h4>
-          <p class="mt-1.5 text-xs leading-relaxed text-slate-ink">{d.skill}</p>
-        </div>
-        <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-mist">
-          <div
-            class={d.pct >= 84 ? 'h-full rounded-full bg-moss' : d.pct >= 52 ? 'h-full rounded-full bg-amber' : 'h-full rounded-full bg-cobalt'}
-            style={`width: ${d.pct}%`}
-          />
-        </div>
+<div class="rounded-[26px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+  <div class="rounded-[20px] bg-paper p-5 sm:p-6">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-cobalt">Visual Learning Curve</p>
+        <h3 class="mt-1 font-display text-xl font-bold text-pine sm:text-2xl">
+          Typical 6–7 Day First-Timer Skiing Progression
+        </h3>
       </div>
-    ))}
-  </div>
+      <span class="rounded-full border border-mist bg-glacier px-3 py-1 font-data text-[11px] font-semibold text-slate-ink">
+        With 3–4 hrs/day coaching
+      </span>
+    </div>
 
-  <p class="mt-4 text-xs text-muted-ink">
-    Reality check: Everyone progresses at their own pace — sore quads peak around Day 2–3, and skipping Day 1 balance drills usually slows down Day 5 parallel turns.
-  </p>
+    <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      {days.map((d) => (
+        <div
+          class:list={[
+            'flex flex-col justify-between rounded-[18px] p-4',
+            d.peak
+              ? 'topo-dark text-white ring-1 ring-inset ring-white/12'
+              : 'border border-mist/80 bg-glacier/55 text-pine',
+          ]}
+        >
+          <div>
+            <div class="mb-2.5 flex items-center justify-between gap-2">
+              <span class={`rounded-full border px-2.5 py-0.5 font-data text-[10px] font-bold uppercase tracking-wide ${d.tone}`}>
+                {d.day}
+              </span>
+              <span class={`font-data text-[11px] font-semibold ${d.peak ? 'text-white/75' : 'text-muted-ink'}`}>
+                {d.pct}%
+              </span>
+            </div>
+            <h4 class={`font-display text-base font-bold ${d.peak ? 'text-white' : 'text-pine'}`}>{d.title}</h4>
+            <p class={`mt-1.5 text-xs leading-relaxed ${d.peak ? 'text-white/75' : 'text-slate-ink'}`}>{d.skill}</p>
+          </div>
+          <div class={`mt-3.5 h-1.5 w-full overflow-hidden rounded-full ${d.peak ? 'bg-white/14' : 'bg-mist'}`}>
+            <div class={`h-full rounded-full ${d.bar}`} style={`width: ${d.pct}%`} />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-4 text-xs leading-relaxed text-muted-ink">
+      Reality check: Everyone progresses at their own pace — sore quads peak around Day 2–3, and skipping Day 1 balance drills usually slows down Day 5 parallel turns.
+    </p>
+  </div>
 </div>

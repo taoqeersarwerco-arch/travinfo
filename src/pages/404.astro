@@ -1,25 +1,71 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const destinations = await getCollection('destinations');
 ---
 
 <BaseLayout title="Page Not Found" noIndex={true}>
-  <div class="mx-auto flex max-w-2xl flex-col items-center px-4 py-24 text-center sm:px-6">
-    <h1 class="font-display text-4xl font-extrabold text-pine sm:text-5xl">
-      This route isn’t on the map.
-    </h1>
-    <p class="mt-4 text-base text-slate-ink">
-      The link may have moved during our field-manual migration. Jump back to a core hub or search all 20 guides.
-    </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/" class="inline-flex min-h-[44px] items-center rounded-xl bg-cobalt px-5 text-sm font-semibold text-white hover:bg-cobalt-dark">
-        Go Home
-      </a>
-      <a href="/guides/" class="inline-flex min-h-[44px] items-center rounded-xl border border-mist bg-paper px-5 text-sm font-semibold text-pine hover:bg-glacier">
-        Browse Guides
-      </a>
-      <a href="/search/" class="inline-flex min-h-[44px] items-center rounded-xl border border-mist bg-paper px-5 text-sm font-semibold text-pine hover:bg-glacier">
-        Search Site
-      </a>
+  <div class="site-container py-12 sm:py-20">
+    <div class="mx-auto max-w-3xl space-y-6">
+      <!-- Double-Bezel .topo-dark 404 Hero Card -->
+      <div class="rounded-[30px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+        <div class="topo-dark rounded-[24px] px-6 py-12 text-center text-white ring-1 ring-inset ring-white/12 sm:px-10 sm:py-16">
+          <p class="mx-auto w-fit rounded-full border border-white/18 bg-white/10 px-3.5 py-1 font-data text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--t-gold)]">
+            404 · Off-Piste Route
+          </p>
+          <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            This trail isn’t on the map.
+          </h1>
+          <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-white/74">
+            The URL may have moved during our migration from WordPress. Jump back to a core hub or search all {guides.length} field manuals.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/"
+              class="group inline-flex min-h-[48px] items-center gap-3 rounded-full bg-[var(--t-gold)] py-1.5 pl-6 pr-1.5 text-sm font-semibold text-[var(--t-dark)] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
+            >
+              <span>Back to Home</span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-black/12 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+            <a
+              href="/search/"
+              class="press-tactile inline-flex min-h-[48px] items-center rounded-full border border-white/20 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/18"
+            >
+              Search Field Manuals
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Balanced 3-Col Recovery Launchers -->
+      <div class="grid gap-3.5 sm:grid-cols-3">
+        <a href="/destinations/" class="group rounded-[20px] border border-mist bg-paper/85 p-5 transition-all hover:border-cobalt/40 hover:shadow-card">
+          <p class="font-data text-[10px] font-bold uppercase tracking-wider text-cobalt">Hubs</p>
+          <p class="mt-1.5 font-display text-lg font-bold text-pine group-hover:text-cobalt">
+            {destinations.length} Ski Destinations
+          </p>
+          <p class="mt-1 text-xs text-slate-ink">Elevation stages &amp; trade-offs →</p>
+        </a>
+
+        <a href="/guides/" class="group rounded-[20px] border border-mist bg-paper/85 p-5 transition-all hover:border-cobalt/40 hover:shadow-card">
+          <p class="font-data text-[10px] font-bold uppercase tracking-wider text-moss">Library</p>
+          <p class="mt-1.5 font-display text-lg font-bold text-pine group-hover:text-cobalt">
+            All {guides.length} Manuals
+          </p>
+          <p class="mt-1 text-xs text-slate-ink">Courses, costs &amp; layering →</p>
+        </a>
+
+        <a href="/tools/resort-finder/" class="group rounded-[20px] border border-mist bg-paper/85 p-5 transition-all hover:border-cobalt/40 hover:shadow-card">
+          <p class="font-data text-[10px] font-bold uppercase tracking-wider text-amber">Interactive</p>
+          <p class="mt-1.5 font-display text-lg font-bold text-pine group-hover:text-cobalt">
+            Play Summit Run
+          </p>
+          <p class="mt-1 text-xs text-slate-ink">Find your ski hub in 4 gates →</p>
+        </a>
+      </div>
     </div>
   </div>
 </BaseLayout>
