@@ -154,7 +154,6 @@ const isActive = (href: string) =>
 <script>
   const btn = document.getElementById('mobile-menu-toggle');
   const overlay = document.getElementById('mobile-nav-overlay');
-  const header = document.getElementById('site-header');
 
   const setOpen = (open: boolean) => {
     btn?.classList.toggle('is-open', open);
@@ -176,10 +175,4 @@ const isActive = (href: string) =>
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setOpen(false);
   });
-
-  const syncScrolled = () => {
-    header?.setAttribute('data-scrolled', window.scrollY > 28 ? 'true' : 'false');
-  };
-  syncScrolled();
-  window.addEventListener('scroll', syncScrolled, { passive: true });
 </script>

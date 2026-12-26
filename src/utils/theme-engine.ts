@@ -69,21 +69,6 @@ export function applyTheme(theme: TravelTheme, originEl?: HTMLElement | null) {
   showThemeToast(theme);
 }
 
-function animateCounter(el: HTMLElement) {
-  const target = Number(el.dataset.countTarget || '0');
-  if (!Number.isFinite(target) || target <= 0) return;
-  const suffix = el.dataset.countSuffix || '';
-  const start = performance.now();
-  const duration = 680;
-  const tick = (now: number) => {
-    const t = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = `${Math.round(target * eased)}${suffix}`;
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-
 export function initThemeEngine() {
   let initial: TravelTheme = 'ski';
   try {
@@ -128,51 +113,5 @@ export function initThemeEngine() {
       card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
       card.style.setProperty('--my', `${e.clientY - rect.top}px`);
     }, { passive: true });
-  }
-
-  // GPU scroll-progress rail (throttled to rAF, passive listener)
-  const rail = document.getElementById('scroll-rail');
-  if (rail) {
-    let ticking = false;
-    const updateRail = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      rail.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      ticking = false;
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateRail);
-      }
-    }, { passive: true });
-    updateRail();
-  }
-
-  // Staggered viewport reveals + altitude bars + counters
-  const reveals = document.querySelectorAll<HTMLElement>('.reveal');
-  const counters = document.querySelectorAll<HTMLElement>('[data-count-target]');
-  const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReduce || !('IntersectionObserver' in window)) {
-    reveals.forEach((el) => el.classList.add('is-in'));
-    counters.forEach((el) => {
-      el.textContent = `${el.dataset.countTarget || '0'}${el.dataset.countSuffix || ''}`;
-    });
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const el = entry.target as HTMLElement;
-          el.classList.add('is-in');
-          if (el.dataset.countTarget) animateCounter(el);
-          io.unobserve(el);
-        }
-      },
-      { threshold: 0.14, rootMargin: '0px 0px -24px 0px' }
-    );
-    reveals.forEach((el) => io.observe(el));
-    counters.forEach((el) => io.observe(el));
   }
 }

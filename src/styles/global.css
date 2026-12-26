@@ -701,11 +701,10 @@
   to   { transform: translateX(-50%); }
 }
 
-/* Viewport-entry reveals (progressive — falls back visible via JS) */
+/* Viewport-entry reveals (driven smoothly by GSAP ScrollTrigger in site-motion.ts) */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 520ms var(--ease-spring), transform 520ms var(--ease-spring);
+  transform: translateY(24px);
 }
 
 .reveal.is-in {
@@ -1090,6 +1089,12 @@
   .alt-bar-fill {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+  .island-overlay,
+  .island-overlay-link,
+  .burger-line,
+  .fluid-island-outer {
     transition: none !important;
   }
   .spot-card:hover {

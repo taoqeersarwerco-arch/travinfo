@@ -93,7 +93,9 @@ const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true'
     <Footer />
     <script>
       import { initThemeEngine } from '@/utils/theme-engine';
+      import { initSiteMotion } from '@/utils/site-motion';
       initThemeEngine();
+      initSiteMotion();
     </script>
   </body>
 </html>

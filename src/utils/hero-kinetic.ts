@@ -1,11 +1,10 @@
-// Kinetic Hero Engine: Three.js atmospheric WebGL + GSAP ScrollTrigger parallax + Lenis smooth scroll.
-// Loaded ONLY on the homepage so inner reading guides stay ultra-lightweight.
+// Kinetic Hero Engine: Three.js atmospheric WebGL + GSAP ScrollTrigger parallax.
+// Loaded ONLY on the homepage; global Lenis & ScrollTrigger reveals live in site-motion.ts.
 // Respects prefers-reduced-motion, caps DPR at 1.75, pauses offscreen & on hidden tabs.
 
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import type { TravelTheme } from '@/utils/theme-engine';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -113,36 +112,7 @@ export function initHeroKinetic() {
   requestAnimationFrame(() => moveDockIndicator(activeTheme, true));
   window.addEventListener('resize', () => moveDockIndicator(activeTheme, true), { passive: true });
 
-  // ---------------------------------------------------------------------------
-  // 1. LENIS SMOOTH SCROLL (synced directly to GSAP ticker + ScrollTrigger)
-  // ---------------------------------------------------------------------------
-  let lenis: Lenis | null = null;
-  if (!prefersReduce) {
-    lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.4,
-    });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => {
-      lenis?.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  // Intercept anchor hash links smoothly with Lenis when active
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const id = link.getAttribute('href');
-      if (!id || id === '#') return;
-      const target = document.querySelector(id);
-      if (target && lenis) {
-        e.preventDefault();
-        lenis.scrollTo(target as HTMLElement, { offset: -72 });
-      }
-    });
-  });
+  // Lenis smooth scroll is initialized globally once in site-motion.ts (shared clock).
 
   // ---------------------------------------------------------------------------
   // 2. GSAP SCROLLTRIGGER PARALLAX & DEPTH SEPARATION
@@ -592,6 +562,37 @@ export function initHeroKinetic() {
           scrollTrigger: { trigger: stage, start: 'top 82%', once: true },
         });
       }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 7. HOMEPAGE SECTION SCRUB & CASCADE (Season rows, Manuals & Bento)
+  // ---------------------------------------------------------------------------
+  if (!prefersReduce) {
+    const heatRows = document.querySelectorAll<HTMLElement>('table tbody tr');
+    if (heatRows.length > 0) {
+      gsap.from(heatRows, {
+        y: 16,
+        opacity: 0,
+        duration: 0.52,
+        stagger: 0.06,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: heatRows[0].closest('table'), start: 'top 85%', once: true },
+      });
+    }
+
+    const deck = document.getElementById('tool-deck');
+    if (deck) {
+      gsap.from(deck.querySelector('.deck-panel.is-active'), {
+        y: 28,
+        scale: 0.985,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: deck, start: 'top 78%', once: true },
+      });
     }
   }
 }
