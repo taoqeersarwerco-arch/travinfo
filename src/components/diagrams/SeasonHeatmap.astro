@@ -14,64 +14,48 @@ const months = [
 ] as const;
 
 const statusStyles = {
-  peak: { label: 'Golden Window', cls: 'bg-moss text-white' },
-  good: { label: 'Good Snow', cls: 'bg-cobalt text-white' },
-  thin: { label: 'Thin / Early', cls: 'bg-amber-soft text-amber border border-amber/30' },
-  slush: { label: 'Spring Slush', cls: 'bg-flare-soft text-flare-dark border border-flare/30' },
-  closed: { label: 'Not Viable', cls: 'bg-glacier text-muted-ink border border-mist' },
+  peak: { label: 'Peak snow', cls: 'bg-cobalt text-white' },
+  good: { label: 'Good', cls: 'bg-cobalt-soft text-cobalt' },
+  thin: { label: 'Early / thin', cls: 'bg-amber-soft text-amber' },
+  slush: { label: 'Soft / slush', cls: 'bg-glacier text-slate-ink' },
+  closed: { label: '—', cls: 'text-muted-ink' },
 } as const;
 ---
 
-<div class="rounded-2xl border border-mist bg-paper p-5 shadow-xs sm:p-6">
-  <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-    <div>
-      <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-cobalt">Seasonal Snow Heatmap</p>
-      <h3 class="font-display text-xl font-bold text-pine">Month-by-Month Indian Ski Windows</h3>
-    </div>
-    <p class="text-xs text-muted-ink">Based on typical historical patterns — always verify 72-hour forecasts.</p>
-  </div>
-
-  <div class="overflow-x-auto">
-    <table class="w-full min-w-[540px] border-separate border-spacing-y-2 text-sm">
-      <thead>
-        <tr>
-          <th class="pb-1 pr-3 text-left font-data text-xs uppercase tracking-wider text-muted-ink">Resort</th>
-          {months.map((m) => (
-            <th class="pb-1 text-center font-data text-xs uppercase tracking-wider text-muted-ink">{m.label}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {destinations.map(({ data }) => (
-          <tr>
-            <td class="pr-3">
-              <a href={`/${data.guideSlug}/`} class="font-display font-bold text-pine hover:text-cobalt">
-                {data.name}
-              </a>
-              <p class="font-data text-[11px] text-muted-ink">{data.state}</p>
-            </td>
-            {months.map((m) => {
-              const st = statusStyles[data.seasonMonths[m.key]];
-              return (
-                <td class="px-1">
-                  <div class={`flex h-11 items-center justify-center rounded-lg px-2 text-center text-[11px] font-semibold leading-tight ${st.cls}`}>
-                    {st.label}
-                  </div>
-                </td>
-              );
-            })}
-          </tr>
+<div class="overflow-x-auto border-t border-b border-pine/80 bg-snow/0">
+  <table class="w-full min-w-[560px] border-collapse text-left text-sm font-data">
+    <thead>
+      <tr class="border-b border-ridge">
+        <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-[0.04em] text-muted-ink">Resort</th>
+        {months.map((m) => (
+          <th class="px-1.5 py-3 text-center text-xs font-semibold uppercase tracking-[0.04em] text-muted-ink">{m.label}</th>
         ))}
-      </tbody>
-    </table>
-  </div>
-
-  <div class="mt-4 flex flex-wrap gap-3 border-t border-mist pt-4 text-xs text-slate-ink">
-    {Object.values(statusStyles).map((s) => (
-      <span class="inline-flex items-center gap-1.5">
-        <span class={`inline-block h-3 w-3 rounded-sm ${s.cls}`}></span>
-        <span>{s.label}</span>
-      </span>
-    ))}
-  </div>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-mist">
+      {destinations.map(({ data }) => (
+        <tr>
+          <td class="py-3.5 pr-4">
+            <a href={`/${data.guideSlug}/`} class="font-display text-base font-semibold text-pine hover:text-flare transition-colors">
+              {data.name}
+            </a>
+            <p class="text-xs text-muted-ink">{data.state}</p>
+          </td>
+          {months.map((m) => {
+            const st = statusStyles[data.seasonMonths[m.key]];
+            return (
+              <td class="px-1.5 py-2.5">
+                <div class={`flex h-9 items-center justify-center rounded-[4px] px-2 text-center text-xs font-medium leading-none ${st.cls}`}>
+                  {st.label}
+                </div>
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
 </div>
+<p class="mt-3 text-xs text-muted-ink">
+  Typical seasonal pattern across India’s four ski hubs. Always confirm the 72-hour forecast on <a href="/conditions/" class="underline hover:text-flare">Conditions</a> before booking flights.
+</p>

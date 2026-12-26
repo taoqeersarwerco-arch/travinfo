@@ -7,7 +7,6 @@ const navLinks = [
   { href: '/destinations/', label: 'Destinations' },
   { href: '/guides/', label: 'Guides' },
   { href: '/compare/', label: 'Compare' },
-  { href: '/tools/', label: 'Tools' },
   { href: '/conditions/', label: 'Conditions' },
 ];
 
@@ -15,34 +14,23 @@ const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
 
-<header class="no-print sticky top-0 z-40 border-b border-mist/90 bg-snow/92 backdrop-blur-md">
-  <div class="mx-auto flex h-18 max-w-[1220px] items-center justify-between gap-4 px-4 sm:px-6">
-    <!-- Brand wordmark -->
-    <a href="/" class="group flex shrink-0 items-center gap-2.5" aria-label="Travinfo Home">
-      <svg class="h-8 w-8 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="16" style="fill: var(--t-dark)" />
-        <path d="M10 48L27 18l9 15 6-9 12 24H10z" style="fill: var(--t-gold); opacity: 0.9" />
-        <path d="M27 18l4.8 8.2-3.2 2.4-2.8-2.6-3.2 2.4L27 18z" fill="#FFFCF5" />
-        <circle cx="46" cy="18" r="5" style="fill: var(--t-accent)" />
-      </svg>
-      <div class="flex flex-col leading-none">
-        <span class="font-display text-xl font-semibold tracking-tight text-pine">Travinfo</span>
-        <span class="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-ink" data-theme-label>
-          Forest &amp; Trail Edition
-        </span>
-      </div>
+<header class="site-header no-print sticky top-0 z-40">
+  <div class="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6">
+    <!-- Crisp journalistic wordmark -->
+    <a href="/" class="whitespace-nowrap font-display text-lg font-bold tracking-[-0.03em] text-pine" aria-label="Travinfo Home">
+      Travinfo
     </a>
 
-    <!-- Single-line calm navigation -->
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
+    <!-- 4-link primary nav (single line on desktop) -->
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Primary Navigation">
       {navLinks.map((link) => (
         <a
           href={link.href}
           class:list={[
-            'whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+            'whitespace-nowrap text-sm transition-colors',
             isActive(link.href)
-              ? 'bg-glacier text-pine font-semibold'
-              : 'text-slate-ink hover:bg-glacier/70 hover:text-pine',
+              ? 'font-semibold text-flare'
+              : 'font-medium text-slate-ink hover:text-pine',
           ]}
           aria-current={isActive(link.href) ? 'page' : undefined}
         >
@@ -51,19 +39,19 @@ const isActive = (href: string) =>
       ))}
     </nav>
 
-    <!-- Header Mode Switcher + Search -->
+    <!-- Single canonical segmented theme switcher + search -->
     <div class="flex items-center gap-2.5">
-      <div class="hidden md:block">
-        <ThemeSwitcher variant="header" />
+      <div class="hidden sm:block">
+        <ThemeSwitcher />
       </div>
 
       <a
         href="/search/"
-        class="press-tactile inline-flex h-9 w-9 items-center justify-center rounded-full border border-mist bg-paper text-slate-ink hover:border-ridge hover:text-pine"
-        aria-label="Search guides and destinations"
+        class="press-tactile inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-mist bg-paper text-slate-ink hover:border-ridge hover:text-pine"
+        aria-label="Search guides"
         title="Search"
       >
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </a>
@@ -71,40 +59,45 @@ const isActive = (href: string) =>
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="press-tactile inline-flex h-10 w-10 items-center justify-center rounded-full border border-mist bg-paper text-pine lg:hidden"
+        class="press-tactile inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-mist bg-paper text-pine md:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        aria-label="Toggle navigation menu"
+        aria-label="Toggle menu"
       >
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Mobile drawer with built-in theme switcher -->
-  <div id="mobile-nav-drawer" class="hidden border-t border-mist bg-paper lg:hidden">
-    <div class="mx-auto max-w-[1220px] space-y-4 px-4 py-4">
-      <div class="space-y-1.5">
-        <p class="eyebrow-editorial text-muted-ink">Switch World</p>
-        <ThemeSwitcher variant="header" />
+  <!-- Subtle 2px hairline accent sweep triggered on edition switch -->
+  <div id="header-accent-line" class="header-accent-line" aria-hidden="true"></div>
+
+  <!-- Mobile drawer -->
+  <div id="mobile-nav-drawer" class="hidden border-t border-mist bg-paper md:hidden">
+    <div class="mx-auto max-w-[1240px] space-y-4 px-4 py-4">
+      <div class="space-y-1.5 sm:hidden">
+        <p class="label-meta">Edition</p>
+        <ThemeSwitcher />
       </div>
-      <nav class="grid gap-1 border-t border-mist pt-3" aria-label="Mobile Navigation">
+      <nav class="grid divide-y divide-mist border-t border-mist sm:border-t-0" aria-label="Mobile Navigation">
         {navLinks.map((link) => (
           <a
             href={link.href}
             class:list={[
-              'flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium',
-              isActive(link.href)
-                ? 'bg-glacier text-pine font-semibold'
-                : 'text-slate-ink hover:bg-glacier/70',
+              'flex min-h-[44px] items-center justify-between py-2.5 text-base',
+              isActive(link.href) ? 'font-semibold text-flare' : 'font-medium text-pine',
             ]}
           >
             <span>{link.label}</span>
             <span class="text-muted-ink">→</span>
           </a>
         ))}
+        <a href="/tools/" class="flex min-h-[44px] items-center justify-between py-2.5 text-base font-medium text-pine">
+          <span>Planning Tools</span>
+          <span class="text-muted-ink">→</span>
+        </a>
       </nav>
     </div>
   </div>

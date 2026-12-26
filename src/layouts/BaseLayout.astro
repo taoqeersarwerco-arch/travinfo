@@ -1,8 +1,6 @@
 ---
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/fraunces/wght-italic.css';
-import '@fontsource-variable/karla';
-import '@fontsource-variable/karla/wght-italic.css';
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/source-sans-3';
 import Header from '@/components/ui/Header.astro';
 import Footer from '@/components/ui/Footer.astro';
 import '@/styles/global.css';
@@ -19,7 +17,7 @@ interface Props {
 
 const {
   title,
-  description = 'Independent Himalayan travel field manual covering trekking, skiing, and mountain getaways — honest trade-offs, dated INR cost sheets, and interactive planning tools.',
+  description = 'Independent Indian Himalayan travel journal and field manual covering trekking, skiing, and hill-town short trips with dated cost baselines.',
   canonical = new URL(Astro.url.pathname, Astro.site).toString(),
   ogImage = '/images/migrated/gulmarg-gondola-lift-mountain-kashmir.webp',
   ogType = 'website',
@@ -27,14 +25,14 @@ const {
   noIndex = false,
 } = Astro.props;
 
-const fullTitle = title.includes('Travinfo') ? title : `${title} | Travinfo Field Manual`;
+const fullTitle = title.includes('Travinfo') ? title : `${title} | Travinfo`;
 const absOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, Astro.site).toString();
 const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true';
 ---
 
 <!doctype html>
-<html lang="en" data-theme="trekking">
+<html lang="en" data-theme="ski">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -59,7 +57,7 @@ const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true'
 
     <!-- Open Graph / Twitter -->
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Travinfo Field Manual" />
+    <meta property="og:site_name" content="Travinfo" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -70,7 +68,7 @@ const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true'
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absOgImage} />
 
-    <link rel="alternate" type="application/rss+xml" title="Travinfo Field Manual RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Travinfo RSS" href="/rss.xml" />
 
     {ldBlocks.map((block) => (
       <script type="application/ld+json" set:html={JSON.stringify(block)} />
@@ -80,8 +78,14 @@ const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true'
     )}
   </head>
   <body class="flex min-h-screen flex-col bg-snow text-pine">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[6px] focus:bg-pine focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to content
+    </a>
     <Header />
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
     <Footer />

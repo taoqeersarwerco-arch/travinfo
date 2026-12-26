@@ -61,7 +61,7 @@ export default function ResortQuiz() {
   const q = quizConfig.questions[step];
 
   return (
-    <div class="rounded-2xl border border-mist bg-paper p-5 shadow-xs sm:p-7">
+    <div class="sharp-card p-5 sm:p-7">
       <div class="mb-5 flex items-center justify-between gap-2 border-b border-mist pb-4">
         <div>
           <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-flare">4-Click Finder Quiz</p>

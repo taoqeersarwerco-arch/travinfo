@@ -65,23 +65,23 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
   };
 
   return (
-    <div class="rounded-2xl border border-mist bg-paper p-5 shadow-xs sm:p-7">
+    <div class="sharp-card p-5 sm:p-7">
       <div class="mb-6 flex flex-col gap-2 border-b border-mist pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-flare">Interactive Budget Tool</p>
-          <h3 class="font-display text-2xl font-bold text-pine">Indian Ski Trip Cost Calculator</h3>
+          <p class="label-meta">Interactive budget estimator</p>
+          <h3 class="mt-0.5 font-display text-2xl font-bold text-pine">Indian Ski Trip Cost Calculator</h3>
         </div>
-        <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-moss-soft px-3 py-1 font-data text-[11px] font-semibold text-moss">
+        <span class="inline-flex w-fit items-center gap-1.5 rounded-[4px] bg-moss-soft px-2.5 py-1 font-data text-xs font-medium text-moss">
           Baseline checked {ratesData.verifiedOn}
         </span>
       </div>
 
       <div class="grid gap-6 lg:grid-cols-12">
         <div class="space-y-5 lg:col-span-7">
-          <div>
-            <label class="mb-2 block font-data text-xs font-semibold uppercase tracking-wider text-muted-ink">
+          <fieldset>
+            <legend class="mb-2 block text-xs font-semibold uppercase tracking-[0.04em] text-muted-ink">
               1. Destination
-            </label>
+            </legend>
             <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {(Object.keys(ratesData.destinations) as DestKey[]).map((key) => {
                 const active = dest === key;
@@ -89,10 +89,11 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
                   <button
                     key={key}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setDest(key)}
-                    class={`min-h-[44px] rounded-xl border px-3 py-2 text-sm font-semibold transition-colors ${
+                    class={`press-tactile min-h-[42px] rounded-[6px] border px-3 py-2 text-sm font-semibold cursor-pointer ${
                       active
-                        ? 'border-cobalt bg-cobalt text-white shadow-xs'
+                        ? 'border-flare bg-flare text-white'
                         : 'border-mist bg-snow text-pine hover:border-ridge hover:bg-glacier'
                     }`}
                   >
@@ -101,7 +102,7 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
                 );
               })}
             </div>
-          </div>
+          </fieldset>
 
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
@@ -205,7 +206,7 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
           )}
         </div>
 
-        <div class="flex flex-col justify-between rounded-2xl border border-mist bg-glacier p-5 lg:col-span-5">
+        <div class="flex flex-col justify-between rounded-[4px] border border-mist bg-glacier p-5 lg:col-span-5">
           <div>
             <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-muted-ink">
               Estimated per person (excl. flights)
@@ -245,9 +246,9 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
               <button
                 type="button"
                 onClick={handleCopy}
-                class="min-h-[44px] rounded-xl bg-pine px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt"
+                class="press-tactile min-h-[42px] cursor-pointer rounded-[6px] bg-pine px-3 py-2 text-xs font-semibold text-white hover:bg-flare"
               >
-                {copied ? '✓ Copied Summary' : 'Copy Breakdown'}
+                {copied ? 'Copied summary' : 'Copy breakdown'}
               </button>
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(
@@ -255,7 +256,7 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-moss bg-moss-soft px-3 py-2 text-xs font-semibold text-moss transition-colors hover:bg-moss hover:text-white"
+                class="press-tactile inline-flex min-h-[42px] items-center justify-center rounded-[6px] border border-ridge bg-paper px-3 py-2 text-xs font-semibold text-pine hover:border-pine"
               >
                 Share on WhatsApp
               </a>

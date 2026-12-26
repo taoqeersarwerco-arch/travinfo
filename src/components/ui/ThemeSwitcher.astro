@@ -1,73 +1,35 @@
----
-interface Props {
-  variant?: 'header' | 'hero';
-}
-const { variant = 'header' } = Astro.props;
-
-const isHero = variant === 'hero';
----
-
 <div
-  class:list={[
-    'theme-switcher select-none',
-    isHero
-      ? 'border border-white/25 bg-[#111912]/45 backdrop-blur-md shadow-lg'
-      : 'border border-mist bg-glacier/90',
-  ]}
+  class="mode-control select-none"
   role="group"
-  aria-label="Switch travel world and color theme"
+  aria-label="Select travel edition and color theme"
   data-theme-switcher
 >
-  <span
-    class:list={[
-      'theme-switcher-thumb',
-      isHero ? 'bg-flare shadow-sm' : 'bg-pine shadow-xs',
-    ]}
-    aria-hidden="true"
-  ></span>
+  <span class="mode-control-thumb" aria-hidden="true"></span>
 
   <button
     type="button"
     data-theme-btn="trekking"
-    aria-pressed="true"
-    class:list={[
-      'press-tactile relative z-10 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-semibold transition-colors cursor-pointer',
-      isHero
-        ? 'min-h-[42px] px-4 text-xs sm:px-5 sm:text-sm text-white/85 hover:text-white'
-        : 'min-h-[34px] px-3 text-[11px] sm:text-xs text-slate-ink hover:text-pine',
-    ]}
+    aria-pressed="false"
+    class="press-tactile relative z-10 inline-flex min-h-[34px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[4px] px-2.5 text-xs font-medium text-muted-ink hover:text-pine sm:px-3"
   >
-    <span class="hidden h-2 w-2 rounded-full bg-[#C25F2B] sm:inline-block" aria-hidden="true"></span>
-    <span>Trekking</span>
+    Trekking
   </button>
 
   <button
     type="button"
     data-theme-btn="ski"
-    aria-pressed="false"
-    class:list={[
-      'press-tactile relative z-10 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-semibold transition-colors cursor-pointer',
-      isHero
-        ? 'min-h-[42px] px-4 text-xs sm:px-5 sm:text-sm text-white/85 hover:text-white'
-        : 'min-h-[34px] px-3 text-[11px] sm:text-xs text-slate-ink hover:text-pine',
-    ]}
+    aria-pressed="true"
+    class="press-tactile relative z-10 inline-flex min-h-[34px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[4px] px-2.5 text-xs font-medium text-muted-ink hover:text-pine sm:px-3"
   >
-    <span class="hidden h-2 w-2 rounded-full bg-[#285669] sm:inline-block" aria-hidden="true"></span>
-    <span>Ski &amp; Snow</span>
+    Ski
   </button>
 
   <button
     type="button"
     data-theme-btn="city"
     aria-pressed="false"
-    class:list={[
-      'press-tactile relative z-10 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-semibold transition-colors cursor-pointer',
-      isHero
-        ? 'min-h-[42px] px-4 text-xs sm:px-5 sm:text-sm text-white/85 hover:text-white'
-        : 'min-h-[34px] px-3 text-[11px] sm:text-xs text-slate-ink hover:text-pine',
-    ]}
+    class="press-tactile relative z-10 inline-flex min-h-[34px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[4px] px-2.5 text-xs font-medium text-muted-ink hover:text-pine sm:px-3"
   >
-    <span class="hidden h-2 w-2 rounded-full bg-[#A94922] sm:inline-block" aria-hidden="true"></span>
-    <span>City Trips</span>
+    City
   </button>
 </div>

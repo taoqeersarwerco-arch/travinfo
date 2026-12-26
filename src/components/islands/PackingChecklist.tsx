@@ -71,7 +71,7 @@ export default function PackingChecklist() {
   };
 
   return (
-    <div class="rounded-2xl border border-mist bg-paper p-5 shadow-xs sm:p-7">
+    <div class="sharp-card p-5 sm:p-7">
       <div class="mb-5 flex flex-col gap-3 border-b border-mist pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-cobalt">Interactive Checklist</p>

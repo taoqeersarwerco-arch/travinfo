@@ -49,7 +49,7 @@ export default function CompareMatrix({ destinations }: { destinations: CompareD
   ];
 
   return (
-    <div class="rounded-2xl border border-mist bg-paper p-5 shadow-xs sm:p-7">
+    <div class="sharp-card p-5 sm:p-7">
       <div class="mb-5 flex flex-col gap-4 border-b border-mist pb-4 md:flex-row md:items-center md:justify-between">
         <div>
           <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-cobalt">Side-by-Side Matrix</p>
