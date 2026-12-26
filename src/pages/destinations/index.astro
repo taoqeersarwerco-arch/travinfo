@@ -13,18 +13,20 @@ const destinations = (await getCollection('destinations')).sort(
   description="Compare Gulmarg, Auli, Solang Valley, and Kufri with elevation profiles, typical 6-day INR budgets, best windows, pros, cons, and 'Skip if' verdicts."
 >
   <div class="site-container py-10 sm:py-16" data-pagefind-body>
+    <span class="sr-only" data-pagefind-filter="type:destination">destination</span>
     <!-- Header + Recessed Smooth-Scroll Quick Jump Bar -->
     <header class="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-2xl">
-        <h1 class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
+        <h1 data-pagefind-weight="10" class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
           India’s 4 Major Ski Destinations
         </h1>
-        <p class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
+        <p data-pagefind-meta="description" data-pagefind-weight="5" class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
           Compare vertical stages, ground budgets, and honest drawbacks side by side before locking in winter flights.
         </p>
       </div>
 
       <nav
+        data-pagefind-ignore
         aria-label="Jump to destination"
         class="tool-tray inline-flex flex-wrap items-center gap-1 rounded-full p-1.5 w-fit"
       >

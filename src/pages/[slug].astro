@@ -107,9 +107,12 @@ if (data.faqs.length > 0) {
   ogImage={data.heroImage}
   jsonLd={jsonLd}
 >
-  <article class="site-container py-10 sm:py-14">
+  <article class="site-container py-10 sm:py-14" data-pagefind-body>
+    <span class="sr-only" data-pagefind-filter={`type:${data.pillar}`}>{data.pillar}</span>
+    <span class="sr-only" data-pagefind-meta="reading">{data.readingMinutes} min read</span>
+    <span class="sr-only" data-pagefind-meta="updated">{data.updatedAt}</span>
     <!-- Breadcrumbs -->
-    <nav class="mb-6 flex flex-wrap items-center gap-2 font-data text-xs text-muted-ink" aria-label="Breadcrumb">
+    <nav data-pagefind-ignore class="mb-6 flex flex-wrap items-center gap-2 font-data text-xs text-muted-ink" aria-label="Breadcrumb">
       <a href="/" class="hover:text-cobalt">Home</a>
       <span>/</span>
       <a href={data.pillar === 'destination' ? '/destinations/' : '/guides/'} class="capitalize hover:text-cobalt">
@@ -124,19 +127,19 @@ if (data.faqs.length > 0) {
       <div class="min-w-0 space-y-7 lg:col-span-8">
         <!-- Header -->
         <header>
-          <h1 class="font-display text-3xl font-bold leading-[1.08] tracking-tight text-pine sm:text-4xl lg:text-[2.65rem]">
+          <h1 data-pagefind-weight="10" class="font-display text-3xl font-bold leading-[1.08] tracking-tight text-pine sm:text-4xl lg:text-[2.65rem]">
             {data.title}
           </h1>
 
-          <p class="mt-3 font-data text-xs text-muted-ink">
+          <p data-pagefind-ignore class="mt-3 font-data text-xs text-muted-ink">
             {data.readingMinutes} min read · {data.wordCount.toLocaleString('en-IN')} words · Updated {data.updatedAt}
           </p>
 
-          <p class="mt-4 max-w-[65ch] text-base leading-relaxed text-slate-ink sm:text-lg">
+          <p data-pagefind-meta="description" data-pagefind-weight="5" class="mt-4 max-w-[65ch] text-base leading-relaxed text-slate-ink sm:text-lg">
             {data.description}
           </p>
 
-          <div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted-ink">
+          <div data-pagefind-ignore class="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted-ink">
             <span class="inline-flex items-center gap-2 rounded-full border border-mist bg-paper px-3 py-1.5 font-medium text-pine">
               <span class="inline-block h-2 w-2 rounded-full bg-moss"></span>
               By <a href="/about/" class="underline hover:text-cobalt">Travinfo Field Desk</a>
@@ -165,6 +168,7 @@ if (data.faqs.length > 0) {
             <img
               src={data.heroImage}
               alt={data.heroAlt || data.title}
+              data-pagefind-meta="image[src]"
               class="aspect-[16/9] w-full object-cover"
               loading="eager"
               decoding="async"
@@ -230,7 +234,7 @@ if (data.faqs.length > 0) {
 
         <!-- Mobile collapsible TOC -->
         {limitedToc.length > 2 && (
-          <details class="rounded-[18px] border border-mist bg-paper p-4 lg:hidden">
+          <details data-pagefind-ignore class="rounded-[18px] border border-mist bg-paper p-4 lg:hidden">
             <summary class="cursor-pointer font-display text-sm font-bold text-pine">
               Jump to section ({limitedToc.length})
             </summary>
@@ -244,7 +248,7 @@ if (data.faqs.length > 0) {
           </details>
         )}
 
-        <div class="manual-prose max-w-none" data-pagefind-body set:html={rawBody} />
+        <div class="manual-prose max-w-none" set:html={rawBody} />
 
         <!-- Balanced Operator / Official Directory (fixes single-vendor funnel) -->
         {showOperators && (
@@ -338,7 +342,7 @@ if (data.faqs.length > 0) {
       </div>
 
       <!-- Sticky Right Rail (Desktop — flush with article top) -->
-      <aside class="no-print hidden lg:col-span-4 lg:block">
+      <aside data-pagefind-ignore class="no-print hidden lg:col-span-4 lg:block">
         <div class="sticky top-22 space-y-5">
           {limitedToc.length > 2 && (
             <div class="rounded-[18px] border border-mist bg-paper p-5 shadow-xs sm:p-6">
@@ -379,7 +383,7 @@ if (data.faqs.length > 0) {
 
     <!-- Related Manuals -->
     {relatedGuides.length > 0 && (
-      <section class="no-print mt-16 border-t border-mist pt-12">
+      <section data-pagefind-ignore class="no-print mt-16 border-t border-mist pt-12">
         <div class="mb-6 flex items-end justify-between gap-4">
           <h2 class="font-display text-2xl font-bold text-pine">Read next</h2>
           <a href="/guides/" class="text-sm font-semibold text-cobalt hover:underline">All guides →</a>

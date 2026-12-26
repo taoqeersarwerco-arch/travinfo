@@ -8,13 +8,14 @@ import LayeringDiagram from '@/components/diagrams/LayeringDiagram.astro';
   title="Interactive Ski Layering & Packing Checklist"
   description="Interactive, browser-saved winter packing checklist for Indian ski trips. Filter by month (Dec–Mar), hide rentable gear, print, or copy straight to WhatsApp."
 >
-  <div class="site-container space-y-8 py-12 sm:py-16">
-    <nav class="font-data text-xs text-muted-ink no-print">
+  <div class="site-container space-y-8 py-12 sm:py-16" data-pagefind-body>
+    <span class="sr-only" data-pagefind-filter="type:tool">tool</span>
+    <nav data-pagefind-ignore class="font-data text-xs text-muted-ink no-print">
       <a href="/" class="hover:text-cobalt">Home</a> / <a href="/tools/" class="hover:text-cobalt">Tools</a> / <span class="text-slate-ink">Packing Checklist</span>
     </nav>
     <header class="max-w-3xl no-print">
-      <h1 class="font-display text-3xl font-extrabold text-pine sm:text-4xl">Smart Ski Layering &amp; Packing Checklist</h1>
-      <p class="mt-2 text-sm text-slate-ink">Filter by travel month, hide rentable outer layers, save progress locally, and copy straight to WhatsApp.</p>
+      <h1 data-pagefind-weight="10" class="font-display text-3xl font-extrabold text-pine sm:text-4xl">Smart Ski Layering &amp; Packing Checklist</h1>
+      <p data-pagefind-meta="description" data-pagefind-weight="5" class="mt-2 text-sm text-slate-ink">Filter by travel month, hide rentable outer layers, save progress locally, and copy straight to WhatsApp.</p>
     </header>
     <LayeringDiagram />
     <PackingChecklist client:load />

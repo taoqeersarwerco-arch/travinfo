@@ -1,42 +1,80 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import SearchHub from '@/components/islands/SearchHub';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const destinations = await getCollection('destinations');
+const conditions = await getCollection('conditions');
+
+const pillarBadge: Record<string, string> = {
+  destination: 'Destination',
+  guide: 'Guide',
+  course: 'Course',
+  compare: 'Compare',
+  'field-report': 'Field Report',
+};
+
+// Lightweight SSR fallback items so the initial discovery state renders instantly before JS fetches /search-index.json
+const initialItems = [
+  ...destinations.map(({ data }) => ({
+    title: `${data.name} — ${data.state}`,
+    url: `/destinations/#${data.slug}`,
+    type: 'destination' as const,
+    badge: 'Ski Hub',
+    description: `${data.elevationBaseM.toLocaleString('en-IN')}–${data.elevationTopM.toLocaleString('en-IN')} m · Est. ₹${data.avgBudget6DayInr.toLocaleString('en-IN')} · ${data.bestWindow}`,
+    image: data.heroImage,
+    updated: data.lastVerified,
+    featured: data.snowReliability >= 4,
+    keywords: [data.slug, data.name.toLowerCase(), data.state.toLowerCase()],
+  })),
+  ...guides
+    .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.wordCount - a.data.wordCount)
+    .slice(0, 8)
+    .map(({ data }) => ({
+      title: data.title,
+      url: `/${data.slug}/`,
+      type: (data.pillar === 'field-report' ? 'guide' : data.pillar) as 'destination' | 'guide' | 'course' | 'compare',
+      badge: pillarBadge[data.pillar] ?? 'Guide',
+      description: data.description,
+      image: data.heroImage,
+      reading: `${data.readingMinutes} min read`,
+      updated: data.updatedAt,
+      featured: data.featured,
+      keywords: [...data.destinations, data.topic],
+    })),
+];
 ---
 
 <BaseLayout
   title="Search Travinfo Field Manual"
-  description="Instant client-side search across all Himalayan skiing guides, destinations, packing advice, and FAQs."
+  description="Instant zero-tracking search across all Himalayan skiing guides, destinations, courses, interactive tools, and seasonal advisories."
   noIndex={true}
 >
-  <div class="site-container py-12 sm:py-16">
-    <div class="max-w-4xl">
-    <header class="mb-8">
-      <h1 class="font-display text-4xl font-extrabold text-pine">Search All Guides</h1>
-      <p class="mt-2 text-sm text-muted-ink">Powered by Pagefind — zero tracking, instant static index.</p>
+  <div class="site-container space-y-8 py-10 sm:space-y-10 sm:py-16">
+    <header class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <h1 class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
+          Search Field Manuals
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
+          Instant static full-text &amp; synonym search across every guide, ski hub, course institute, planning tool, and winter advisory — zero tracking.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 font-data text-xs">
+        <span class="rounded-full border border-mist bg-paper/90 px-3.5 py-1.5 font-semibold text-pine">
+          {guides.length} Manuals
+        </span>
+        <span class="rounded-full border border-mist bg-paper/90 px-3.5 py-1.5 font-semibold text-moss">
+          {destinations.length} Ski Hubs
+        </span>
+        <span class="rounded-full border border-mist bg-paper/90 px-3.5 py-1.5 font-semibold text-slate-ink">
+          {conditions.length} Advisories
+        </span>
+      </div>
     </header>
 
-    <div id="search-box" class="rounded-[18px] border border-mist bg-paper p-5 shadow-xs sm:p-6"></div>
-
-    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
-    <script src="/pagefind/pagefind-ui.js" is:inline></script>
-    <script is:inline>
-      window.addEventListener('DOMContentLoaded', () => {
-        if (window.PagefindUI) {
-          new window.PagefindUI({ element: '#search-box', showSubResults: true, showImages: false });
-          const input = document.querySelector('#search-box input');
-          if (input) {
-            input.id = 'pagefind-search-input';
-            input.name = 'q';
-            input.setAttribute('aria-label', 'Search Travinfo guides and destinations');
-          }
-          const params = new URLSearchParams(window.location.search);
-          const q = params.get('q');
-          if (q && input) {
-            input.value = q;
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-          }
-        }
-      });
-    </script>
-    </div>
+    <SearchHub client:load initialItems={initialItems} />
   </div>
 </BaseLayout>

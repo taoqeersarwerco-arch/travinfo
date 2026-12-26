@@ -28,13 +28,14 @@ const latestDate = conditions.map((c) => c.data.checkedAt).sort().at(-1) || '202
   description="Seasonal snow cover, Gondola and chain-taxi protocols, road congestion notes, and government ski course registration alerts across Gulmarg, Auli, Solang, and Kufri."
 >
   <div class="site-container space-y-12 py-10 sm:space-y-14 sm:py-16" data-pagefind-body>
+    <span class="sr-only" data-pagefind-filter="type:advisory">advisory</span>
     <!-- Header + Build-Time Status Summary Pills -->
     <header class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-2xl">
-        <h1 class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
+        <h1 data-pagefind-weight="10" class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
           Conditions &amp; Advisories Board
         </h1>
-        <p class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
+        <p data-pagefind-meta="description" data-pagefind-weight="5" class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
           No generic travel news filler — only actionable winter alerts covering snowpack buildup, transport union rules, road delays, and official course registration windows.
         </p>
         <p class="mt-2.5 font-data text-xs text-muted-ink">Last verified {latestDate}</p>
