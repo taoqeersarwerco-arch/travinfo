@@ -555,24 +555,68 @@ if (data.faqs.length > 0) {
           </div>
         </section>
 
-        <!-- Structured FAQ Accordion -->
+        <!-- Structured FAQ Accordion (separate section, strictly one open at a time, 1:1 FAQPage JSON-LD) -->
         {data.faqs.length > 0 && (
-          <section id="faq" class="guide-reveal scroll-mt-40 rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
-            <div class="rounded-[22px] bg-paper p-5 sm:p-7">
-              <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-cobalt">Common Questions</p>
-              <h2 class="mt-1 font-display text-2xl font-bold text-pine">Frequently Asked Questions</h2>
-              <div class="mt-4 divide-y divide-mist/75">
+          <section id="faq" class="guide-reveal scroll-mt-40 rounded-[30px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+            <div class="rounded-[24px] bg-paper p-5 sm:p-7 lg:p-8">
+              <div class="flex flex-col gap-4 border-b border-mist/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 class="font-display text-2xl font-bold tracking-tight text-pine sm:text-3xl">
+                    Frequently Asked Questions
+                  </h2>
+                  <p class="mt-1.5 text-sm text-slate-ink">
+                    Direct, fact-checked answers covering costs, lifts, logistics, and safety.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 font-data text-[11px]">
+                  <span class="rounded-full border border-mist bg-glacier px-3 py-1 font-semibold text-pine">
+                    {data.faqs.length} Direct Answers
+                  </span>
+                  <time
+                    datetime={data.lastFieldVerified}
+                    class="rounded-full border border-mist bg-paper px-3 py-1 text-muted-ink"
+                  >
+                    Checked {data.lastFieldVerified}
+                  </time>
+                </div>
+              </div>
+
+              <div class="mt-5 space-y-2.5 rounded-[22px] bg-glacier/55 p-2" data-faq-group>
                 {data.faqs.map((faq, idx) => (
-                  <details class="group py-4" open={idx === 0}>
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[0.98rem] font-semibold text-pine sm:text-base">
-                      <span>{faq.q}</span>
-                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-mist bg-glacier font-data text-sm font-bold text-cobalt transition-transform duration-200 group-open:rotate-45 group-open:bg-cobalt group-open:text-white">
+                  <details
+                    name="guide-faq"
+                    data-faq-item
+                    open={idx === 0}
+                    class="group rounded-[16px] border border-mist/80 bg-paper/85 transition-colors open:border-pine/20 open:bg-paper open:shadow-xs"
+                  >
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 sm:px-5 sm:py-4.5 [&::-webkit-details-marker]:hidden">
+                      <span class="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-mist bg-glacier font-data text-[11px] font-bold tabular-nums text-muted-ink transition-colors group-open:border-pine group-open:bg-pine group-open:text-[var(--t-gold)]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span class="font-display text-[0.98rem] font-bold leading-snug text-pine sm:text-[1.03rem]">
+                          {faq.q}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-mist bg-glacier font-data text-base font-bold text-pine transition-all duration-200 group-open:rotate-45 group-open:border-pine group-open:bg-pine group-open:text-white"
+                      >
                         +
                       </span>
                     </summary>
-                    <p class="mt-3 max-w-[70ch] text-sm leading-relaxed text-slate-ink">{faq.a}</p>
+                    <div class="border-t border-mist/60 px-4 pb-4.5 pt-3 sm:pl-[3.85rem] sm:pr-6">
+                      <p class="max-w-[72ch] text-[0.95rem] leading-relaxed text-slate-ink">{faq.a}</p>
+                    </div>
                   </details>
                 ))}
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-muted-ink">
+                <span>Spotted a tariff change or missing question?</span>
+                <a href="/contact/" class="font-bold text-cobalt hover:underline">
+                  Send a sourced update to the Field Desk →
+                </a>
               </div>
             </div>
           </section>
@@ -863,7 +907,18 @@ if (data.faqs.length > 0) {
     updateProgress();
   }
 
-  // 4. Guide Winter Brief signup form (uses trailing-slash /api/subscribe/)
+  // 4. Exclusive one-open-at-a-time FAQ accordion fallback (supplements native name="guide-faq")
+  const faqItems = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-faq-item]'));
+  for (const item of faqItems) {
+    item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      for (const other of faqItems) {
+        if (other !== item && other.open) other.open = false;
+      }
+    });
+  }
+
+  // 5. Guide Winter Brief signup form (uses trailing-slash /api/subscribe/)
   const briefForm = document.getElementById('guide-brief-form') as HTMLFormElement | null;
   const briefStatus = document.getElementById('guide-brief-status');
   const briefEmail = document.getElementById('guide-brief-email') as HTMLInputElement | null;

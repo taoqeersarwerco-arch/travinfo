@@ -22,13 +22,21 @@ cons: ["Highest lodging & lift costs among Indian ski resorts","Gondola queues &
 sources: [{"label":"JKCCC Official Gondola Portal","url":"https://etickets.jammukashmircablecar.com/","checkedAt":"2026-12-26"},{"label":"IISM Gulmarg Official","url":"https://www.iismgulmarg.in/","checkedAt":"2026-12-26"},{"label":"J&K Department of Tourism","url":"https://jandktourism.jk.gov.in/","checkedAt":"2026-12-26"},{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
 faqs:
   - q: "Is Gulmarg skiing suitable for absolute beginners?"
-    a: "Yes. While Gulmarg is famous for expert powder bowls off Phase 2, first-timers learn on gentle dedicated nursery slopes at the base (2,650 m / 8,694 ft) served by slow Poma and T-bar lifts."
-  - q: "How much does a Gulmarg Gondola ticket cost?"
-    a: "Official JKCCC round-trip fares are approx. ₹810 for Phase 1 (Gulmarg → Kongdoori, ~3,080 m) and ₹1,010 for Phase 2 (Kongdoori → Apharwat, ~3,980 m), plus ~₹300 for the Kongdoori Chairlift. Book online only at etickets.jammukashmircablecar.com up to 60 days ahead (a Phase 1 transaction ID is required to book Phase 2; closed 2nd & 4th Monday for maintenance)."
-  - q: "Do I need an avalanche guide in Gulmarg?"
-    a: "Yes, for any off-piste or backcountry skiing above Phase 1. Ski patrol monitors avalanche conditions on marked zones, so hire a certified local guide with transceiver, shovel, and probe before riding Apharwat bowls."
+    a: "Yes. Although Gulmarg is known for expert powder bowls off Phase 2 (3,980 m / 13,058 ft), first-timers start on gentle dedicated nursery bowls at the base (2,650 m / 8,694 ft) with slow Poma and baby lifts. Skip the Gondola on day one until you can stop cleanly in a snowplough."
+  - q: "How much does a Gulmarg Gondola ticket cost in 2026?"
+    a: "Official JKCCC round-trip fares are approx. ₹810 for Phase 1 (Gulmarg → Kongdoori, ~3,080 m / 10,105 ft) and ₹1,010 for Phase 2 (Kongdoori → Apharwat, ~3,980 m / 13,058 ft), plus ~₹300 for the Kongdoori Chairlift. Book online only at etickets.jammukashmircablecar.com up to 60 days ahead. A Phase 1 transaction ID is required to book Phase 2, and the Gondola closes on the 2nd and 4th Monday of each month for maintenance."
+  - q: "How do you reach Gulmarg from Srinagar Airport (SXR)?"
+    a: "Fly into Srinagar International Airport (SXR), then drive ~56 km (35 mi, 2–2.5 hours) via Tangmarg. During active snowfall or black-ice alerts, local transport union rules require switching to snow-chained 4×4 taxis at Tangmarg for the final 13 km climb. Always add an overnight Srinagar buffer before connecting flights due to winter fog delays."
+  - q: "How much does a 6-day Gulmarg ski trip cost in total?"
+    a: "Expect roughly ₹32,000–₹45,000 per person for 6 days of ground spend (stay, meals, transfers, lift passes, and basic rentals — excluding flights to SXR). Subsidized 14-day IISM Gulmarg courses (ages 10–40) cost ₹10,000 up to age 25 and ₹20,000 above 25, including boarding, lodging, training, and equipment; private 7-day packages typically cost ₹25,000–₹35,000."
   - q: "When is the best month to ski in Gulmarg?"
-    a: "Mid-January through late February brings the deepest, driest snowpack. Early December can be thin, and late March turns warmer and slushier lower down."
+    a: "Mid-January through late February delivers the deepest, driest natural powder snowpack. Early December often has thin cover on lower slopes, while late March brings warmer afternoons and heavier spring slush. Phase 2 upper runs can close temporarily during high-wind or avalanche-control holds."
+  - q: "Do I need an avalanche guide for Gulmarg Phase 2?"
+    a: "Yes, for any off-piste or backcountry skiing above Phase 1 (Kongdoori). Ski patrol manages avalanche risk on marked zones only and does not groom backcountry bowls. Carry a transceiver (beacon), shovel, and probe, and ski with a certified local guide."
+  - q: "Can I rent ski gear locally in Gulmarg, and do ATMs work?"
+    a: "Yes, base rental shops stock carving skis, wider powder skis, boots, poles, and helmets (approx. ₹1,000–₹2,000/day). Pack your own zero-cotton thermals, grid fleece, waterproof gloves, UV400 goggles, and a ≥10,000 mm shell. Withdraw enough INR cash in Srinagar first — Gulmarg ATMs frequently run empty or freeze during blizzard weeks, and UPI fails on weak mountain 4G."
+  - q: "How many days does it take to learn skiing in Gulmarg?"
+    a: "With 3–4 hours of daily coaching, most fit beginners master snowplough stops and linked turns in 2–3 days, and ski easy green or blue runs by Days 5–7. If you want formal certification and deeper progression, apply early for a 14-day IISM batch."
 mergedFrom: []
 ---
 
