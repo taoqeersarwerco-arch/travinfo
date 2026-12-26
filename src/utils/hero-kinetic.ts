@@ -438,31 +438,66 @@ export function initHeroKinetic() {
   });
 
   // ---------------------------------------------------------------------------
-  // 6. INTERACTIVE DESTINATION STAGE (GSAP switch + SVG elevation draw + ScrollTrigger)
+  // 6. INTERACTIVE DESTINATION STAGE (Gliding active card + stepper + SVG curve)
   // ---------------------------------------------------------------------------
   const stage = document.querySelector<HTMLElement>('[data-dest-stage]');
   if (stage) {
-    const railBtns = stage.querySelectorAll<HTMLButtonElement>('[data-stage-tab]');
+    const rail = stage.querySelector<HTMLElement>('[data-stage-rail]');
+    const highlight = stage.querySelector<HTMLElement>('[data-stage-highlight]');
+    const railBtns = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-stage-tab]'));
     const imgs = stage.querySelectorAll<HTMLImageElement>('[data-stage-img]');
     const panels = stage.querySelectorAll<HTMLElement>('[data-stage-panel]');
+    let currentIdx = Math.max(0, railBtns.findIndex((b) => b.classList.contains('is-active')));
 
-    const activateDest = (slug: string) => {
-      railBtns.forEach((btn) => {
-        const active = btn.dataset.stageTab === slug;
+    const moveHighlight = (btn: HTMLButtonElement | undefined, immediate = false) => {
+      if (!rail || !highlight || !btn) return;
+      // Use offset* properties so CSS transform entrance animations never skew the target box
+      const x = btn.offsetLeft;
+      const y = btn.offsetTop;
+      const width = btn.offsetWidth;
+      const height = btn.offsetHeight;
+
+      if (immediate || prefersReduce) {
+        gsap.set(highlight, { x, y, width, height, opacity: 1 });
+      } else {
+        gsap.to(highlight, {
+          x,
+          y,
+          width,
+          height,
+          opacity: 1,
+          duration: 0.44,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        });
+      }
+    };
+
+    const activateDest = (slug: string, animate = true) => {
+      const nextIdx = railBtns.findIndex((b) => b.dataset.stageTab === slug);
+      if (nextIdx === -1) return;
+      currentIdx = nextIdx;
+
+      railBtns.forEach((btn, i) => {
+        const active = i === nextIdx;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
+        btn.setAttribute('tabindex', active ? '0' : '-1');
       });
+
+      moveHighlight(railBtns[nextIdx], !animate);
+
       imgs.forEach((img) => {
         img.classList.toggle('is-active', img.dataset.stageImg === slug);
       });
       panels.forEach((panel) => {
         const active = panel.dataset.stagePanel === slug;
         panel.classList.toggle('is-active', active);
-        if (active && !prefersReduce) {
+        if (active && animate && !prefersReduce) {
           gsap.fromTo(
             panel.querySelectorAll(':scope > div'),
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.44, stagger: 0.06, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.42, stagger: 0.055, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
           );
           const spark = panel.querySelector<SVGPathElement>('.stage-spark-line');
           if (spark && typeof spark.getTotalLength === 'function') {
@@ -470,46 +505,93 @@ export function initHeroKinetic() {
             gsap.fromTo(
               spark,
               { strokeDasharray: len, strokeDashoffset: len },
-              { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out', overwrite: 'auto' }
+              { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out', overwrite: 'auto' }
             );
           }
         }
       });
     };
 
+    const stepDest = (delta: number) => {
+      if (!railBtns.length) return;
+      const next = (currentIdx + delta + railBtns.length) % railBtns.length;
+      const slug = railBtns[next]?.dataset.stageTab;
+      if (slug) activateDest(slug, true);
+    };
+
+    // Initial highlight snap + re-sync cleanly on resize / font load
+    requestAnimationFrame(() => moveHighlight(railBtns[currentIdx], true));
+    window.addEventListener('resize', () => moveHighlight(railBtns[currentIdx], true), { passive: true });
+    if ('fonts' in document) {
+      document.fonts.ready.then(() => moveHighlight(railBtns[currentIdx], true));
+    }
+
     railBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (btn.dataset.stageTab) activateDest(btn.dataset.stageTab);
+        if (btn.dataset.stageTab) activateDest(btn.dataset.stageTab, true);
       });
       if (finePointer) {
         btn.addEventListener('mouseenter', () => {
           if (btn.dataset.stageTab && !btn.classList.contains('is-active')) {
-            activateDest(btn.dataset.stageTab);
+            activateDest(btn.dataset.stageTab, true);
           }
         });
       }
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepDest(1);
+          railBtns[currentIdx]?.focus();
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepDest(-1);
+          railBtns[currentIdx]?.focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          if (railBtns[0]?.dataset.stageTab) {
+            activateDest(railBtns[0].dataset.stageTab, true);
+            railBtns[0].focus();
+          }
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          const last = railBtns[railBtns.length - 1];
+          if (last?.dataset.stageTab) {
+            activateDest(last.dataset.stageTab, true);
+            last.focus();
+          }
+        }
+      });
+    });
+
+    stage.querySelectorAll<HTMLButtonElement>('[data-stage-prev]').forEach((btn) => {
+      btn.addEventListener('click', () => stepDest(-1));
+    });
+    stage.querySelectorAll<HTMLButtonElement>('[data-stage-next]').forEach((btn) => {
+      btn.addEventListener('click', () => stepDest(1));
     });
 
     if (!prefersReduce) {
       const atlasHeader = document.querySelector('[data-atlas-header]');
       if (atlasHeader) {
         gsap.from(atlasHeader, {
-          y: 24,
+          y: 22,
           opacity: 0,
-          duration: 0.68,
+          duration: 0.65,
           ease: 'power3.out',
           scrollTrigger: { trigger: '#destination-atlas', start: 'top 82%', once: true },
         });
       }
-      gsap.from(stage.querySelectorAll('.stage-rail-btn'), {
-        x: 22,
-        opacity: 0,
-        duration: 0.56,
-        stagger: 0.07,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: stage, start: 'top 82%', once: true },
-      });
+      if (rail) {
+        gsap.from(rail, {
+          y: 24,
+          opacity: 0,
+          duration: 0.62,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          onComplete: () => moveHighlight(railBtns[currentIdx], true),
+          scrollTrigger: { trigger: stage, start: 'top 82%', once: true },
+        });
+      }
     }
   }
 }
