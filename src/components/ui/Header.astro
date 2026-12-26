@@ -29,28 +29,24 @@ const isActive = (href: string) =>
     overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0',
   ]}
 >
-  <div class="site-container flex h-16 items-center justify-between gap-4">
-    <!-- Brand Mark -->
-    <a href="/" class="group flex shrink-0 items-center gap-2.5" aria-label="Travinfo Home">
-      <span class="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-[9px] bg-white/10 ring-1 ring-white/18 transition-transform duration-300 group-hover:scale-105">
-        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 19L10.5 6l4 7 2.5-4 4 10H3z" style="fill: var(--t-gold)" />
-          <circle cx="17.5" cy="6.5" r="2.2" style="fill: var(--t-secondary)" />
-        </svg>
-      </span>
-      <span class="font-display text-[1.1rem] font-bold tracking-[-0.03em] text-white">Travinfo</span>
+  <div class="site-container grid h-[66px] grid-cols-[auto_1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
+    <!-- Left: Pure Geometric Mark + Editorial Wordmark (no heavy icon box) -->
+    <a href="/" class="masthead-brand group justify-self-start inline-flex shrink-0 items-center gap-2.5" aria-label="Travinfo Home">
+      <svg class="h-5 w-5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2.5 19L10 5.5l4.2 7.2 2.6-4.2L21.5 19H2.5z" class="masthead-logo-peak" />
+        <circle cx="17.8" cy="5.8" r="2.1" class="masthead-logo-sun" />
+      </svg>
+      <span class="font-display text-[1.15rem] font-bold tracking-[-0.04em]">Travinfo</span>
     </a>
 
-    <!-- Clean Editorial Navigation Links with Hairline Active Underline -->
-    <nav class="hidden h-full items-center gap-6 lg:flex" aria-label="Primary Navigation">
+    <!-- Center: Dead-Center Editorial Navigation Links -->
+    <nav class="hidden h-full items-center gap-7 lg:flex lg:justify-self-center" aria-label="Primary Navigation">
       {navLinks.map((link) => (
         <a
           href={link.href}
           class:list={[
-            'nav-link relative inline-flex h-full items-center whitespace-nowrap text-[0.875rem] font-medium tracking-[0.005em] transition-colors',
-            isActive(link.href)
-              ? 'is-active font-semibold text-white'
-              : 'text-white/74 hover:text-white',
+            'nav-link relative inline-flex h-full items-center whitespace-nowrap text-[0.86rem] font-medium tracking-[0.005em] transition-colors',
+            isActive(link.href) && 'is-active font-semibold',
           ]}
           aria-current={isActive(link.href) ? 'page' : undefined}
         >
@@ -59,21 +55,21 @@ const isActive = (href: string) =>
       ))}
     </nav>
 
-    <!-- Right Utilities (calm, unified dark-glass controls) -->
-    <div class="flex items-center gap-3">
+    <!-- Right: Minimal Monochrome Edition Toggle + Search Icon -->
+    <div class="flex items-center justify-self-end gap-3">
       <div class="hidden sm:block">
-        <ThemeSwitcher dark={true} />
+        <ThemeSwitcher variant="minimal" />
       </div>
 
-      <span class="hidden h-4 w-px bg-white/16 sm:block" aria-hidden="true"></span>
+      <span class="masthead-divider hidden h-3.5 w-px sm:block" aria-hidden="true"></span>
 
       <a
         href="/search/"
-        class="press-tactile inline-flex h-9 w-9 items-center justify-center rounded-full text-white/78 transition-colors hover:bg-white/10 hover:text-white"
+        class="masthead-icon press-tactile inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors"
         aria-label="Search guides and destinations"
         title="Search"
       >
-        <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+        <svg class="h-[17px] w-[17px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </a>
@@ -81,42 +77,42 @@ const isActive = (href: string) =>
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="press-tactile inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/10 lg:hidden"
+        class="masthead-icon press-tactile inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
         aria-label="Toggle menu"
       >
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Sleek hairline scroll progress rail integrated along bottom border -->
+  <!-- Whisper-thin 1.5px monochrome scroll indicator along bottom hairline -->
   <div id="scroll-rail" class="scroll-rail no-print" aria-hidden="true"></div>
 
-  <!-- Full-width matching dark frosted mobile drawer -->
+  <!-- Adaptive full-width mobile drawer -->
   <div
     id="mobile-nav-drawer"
-    class="site-masthead-drawer hidden border-t border-white/10 lg:hidden"
+    class="site-masthead-drawer hidden lg:hidden"
   >
     <div class="site-container space-y-5 py-5">
-      <div class="space-y-2 sm:hidden">
-        <p class="font-data text-[11px] font-semibold uppercase tracking-[0.08em] text-white/50">Edition</p>
-        <ThemeSwitcher dark={true} />
+      <div class="flex items-center justify-between gap-3 sm:hidden">
+        <span class="masthead-muted text-xs font-medium">Edition</span>
+        <ThemeSwitcher variant="minimal" />
       </div>
-      <nav class="grid divide-y divide-white/8" aria-label="Mobile Navigation">
+      <nav class="masthead-mobile-nav grid" aria-label="Mobile Navigation">
         {navLinks.map((link) => (
           <a
             href={link.href}
             class:list={[
-              'flex min-h-[46px] items-center justify-between py-2.5 text-base font-medium transition-colors',
-              isActive(link.href) ? 'font-semibold text-gold' : 'text-white/85 hover:text-white',
+              'masthead-mobile-link flex min-h-[46px] items-center justify-between py-2.5 text-base font-medium transition-colors',
+              isActive(link.href) && 'is-active font-semibold',
             ]}
           >
             <span>{link.label}</span>
-            <span class="text-white/40">→</span>
+            <span class="opacity-45">→</span>
           </a>
         ))}
       </nav>

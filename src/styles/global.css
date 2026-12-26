@@ -266,52 +266,172 @@
     );
 }
 
-/* Full-bleed architectural dark-glass masthead (transparent over hero, frosted dark on scroll & inner pages) */
+/* ============================================================================
+   ADAPTIVE EDITORIAL MASTHEAD
+   - Transparent & crisp white over hero photo (zero box, zero harsh line)
+   - Frosted page-matched glass on scroll & inner pages (calm, timeless, unified)
+   ============================================================================ */
+
 .site-masthead {
-  background-color: color-mix(in srgb, var(--t-dark) 88%, transparent);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: color-mix(in srgb, var(--t-page) 86%, transparent);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-bottom: 1px solid color-mix(in srgb, var(--t-ink) 9%, transparent);
+  color: var(--t-ink);
 }
 
-.site-masthead[data-overlay="true"][data-scrolled="false"] {
-  background: linear-gradient(180deg, rgba(7, 13, 20, 0.62) 0%, rgba(7, 13, 20, 0.18) 72%, transparent 100%);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+.site-masthead .masthead-brand {
+  color: var(--t-ink);
 }
-
-.site-masthead[data-overlay="true"][data-scrolled="true"] {
-  background-color: color-mix(in srgb, var(--t-dark) 90%, transparent);
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  border-bottom-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 36px -18px rgba(0, 0, 0, 0.52);
+.site-masthead .masthead-logo-peak {
+  fill: var(--t-ink);
 }
-
-.site-masthead-drawer {
-  background-color: color-mix(in srgb, var(--t-dark) 94%, transparent);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+.site-masthead .masthead-logo-sun {
+  fill: var(--t-accent);
 }
-
-.nav-link::after {
+.site-masthead .nav-link {
+  color: color-mix(in srgb, var(--t-ink) 68%, transparent);
+}
+.site-masthead .nav-link:hover,
+.site-masthead .nav-link.is-active {
+  color: var(--t-ink);
+}
+.site-masthead .nav-link::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
+  height: 1.5px;
   border-radius: 999px;
-  background-color: var(--t-gold);
+  background-color: var(--t-accent);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 240ms var(--ease-spring);
 }
-
-.nav-link:hover::after,
-.nav-link.is-active::after {
+.site-masthead .nav-link:hover::after,
+.site-masthead .nav-link.is-active::after {
   transform: scaleX(1);
+}
+.site-masthead .masthead-divider {
+  background-color: color-mix(in srgb, var(--t-ink) 16%, transparent);
+}
+.site-masthead .masthead-icon {
+  color: color-mix(in srgb, var(--t-ink) 72%, transparent);
+}
+.site-masthead .masthead-icon:hover {
+  background-color: color-mix(in srgb, var(--t-ink) 6%, transparent);
+  color: var(--t-ink);
+}
+.site-masthead .masthead-muted {
+  color: var(--t-muted);
+}
+
+.site-masthead .mode-minimal-btn {
+  color: color-mix(in srgb, var(--t-ink) 52%, transparent);
+}
+.site-masthead .mode-minimal-btn:hover {
+  color: var(--t-ink);
+}
+.site-masthead .mode-minimal-btn[aria-pressed="true"] {
+  color: var(--t-ink);
+  font-weight: 600;
+}
+.site-masthead .mode-minimal-btn::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background-color: var(--t-accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms var(--ease-spring);
+}
+.site-masthead .mode-minimal-btn[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+.site-masthead .mode-minimal-sep {
+  background-color: color-mix(in srgb, var(--t-ink) 16%, transparent);
+}
+
+.site-masthead-drawer {
+  background-color: color-mix(in srgb, var(--t-page) 96%, transparent);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid color-mix(in srgb, var(--t-ink) 8%, transparent);
+}
+.masthead-mobile-link {
+  color: var(--t-ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--t-ink) 7%, transparent);
+}
+.masthead-mobile-link:last-child {
+  border-bottom: none;
+}
+.masthead-mobile-link.is-active {
+  color: var(--t-accent);
+}
+
+/* Transparent hero overlay state (before scrolling on homepage) */
+.site-masthead[data-overlay="true"][data-scrolled="false"] {
+  background: linear-gradient(180deg, rgba(6, 12, 18, 0.48) 0%, rgba(6, 12, 18, 0) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .masthead-brand,
+.site-masthead[data-overlay="true"][data-scrolled="false"] .nav-link:hover,
+.site-masthead[data-overlay="true"][data-scrolled="false"] .nav-link.is-active,
+.site-masthead[data-overlay="true"][data-scrolled="false"] .mode-minimal-btn:hover,
+.site-masthead[data-overlay="true"][data-scrolled="false"] .mode-minimal-btn[aria-pressed="true"] {
+  color: #FFFFFF;
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .masthead-logo-peak {
+  fill: #FFFFFF;
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .masthead-logo-sun {
+  fill: var(--t-gold);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .nav-link::after,
+.site-masthead[data-overlay="true"][data-scrolled="false"] .mode-minimal-btn::after {
+  background-color: var(--t-gold);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .masthead-divider,
+.site-masthead[data-overlay="true"][data-scrolled="false"] .mode-minimal-sep {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .mode-minimal-btn {
+  color: rgba(255, 255, 255, 0.62);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .masthead-icon {
+  color: rgba(255, 255, 255, 0.85);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .masthead-icon:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .site-masthead-drawer {
+  background-color: color-mix(in srgb, var(--t-dark) 94%, transparent);
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .masthead-mobile-link {
+  color: rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .masthead-mobile-link.is-active {
+  color: var(--t-gold);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .masthead-muted {
+  color: rgba(255, 255, 255, 0.6);
+}
+.site-masthead[data-overlay="true"][data-scrolled="false"] .scroll-rail {
+  opacity: 0;
 }
 
 .glass-dark-card {
@@ -422,16 +542,18 @@
   }
 }
 
-/* Hairline scroll progress rail pinned cleanly along masthead bottom border */
+/* Whisper-thin monochrome scroll indicator along masthead bottom hairline */
 .scroll-rail {
   position: relative;
-  height: 2px;
+  height: 1.5px;
   width: 100%;
-  background: linear-gradient(90deg, var(--t-gold), var(--t-secondary));
+  background-color: var(--t-accent);
+  opacity: 0.65;
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
-  margin-bottom: -2px;
+  margin-bottom: -1.5px;
+  transition: opacity 240ms ease;
 }
 
 /* Smooth theme pill switcher with glowing active thumb */
@@ -1044,11 +1166,13 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .site-masthead,
-  .site-masthead[data-overlay="true"][data-scrolled="true"],
   .site-masthead-drawer {
-    background-color: var(--t-dark);
+    background-color: var(--t-page);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+  .site-masthead[data-overlay="true"][data-scrolled="false"] .site-masthead-drawer {
+    background-color: var(--t-dark);
   }
   .glass-dark-card {
     background-color: var(--t-dark);

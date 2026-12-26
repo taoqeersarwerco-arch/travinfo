@@ -1,54 +1,88 @@
 ---
 interface Props {
   dark?: boolean;
+  variant?: 'pill' | 'minimal';
 }
-const { dark = false } = Astro.props;
+const { dark = false, variant = 'pill' } = Astro.props;
 ---
 
-<div
-  class:list={['mode-control select-none', dark && 'mode-control--dark']}
-  role="group"
-  aria-label="Switch travel world and color theme"
-  data-theme-switcher
->
-  <span class="mode-control-thumb" aria-hidden="true"></span>
-
-  <button
-    type="button"
-    data-theme-btn="trekking"
-    aria-pressed="false"
-    class:list={[
-      'press-tactile mode-dot-btn relative z-10 inline-flex min-h-[32px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium',
-      dark ? 'text-white/80 hover:text-white' : 'text-slate-ink hover:text-pine',
-    ]}
+{variant === 'minimal' ? (
+  <div
+    class="mode-minimal inline-flex items-center gap-1 select-none"
+    role="group"
+    aria-label="Switch travel world and color theme"
+    data-theme-switcher
   >
-    <span class="mode-dot mode-dot--trekking h-1.5 w-1.5 rounded-full" aria-hidden="true"></span>
-    <span>Trek</span>
-  </button>
-
-  <button
-    type="button"
-    data-theme-btn="ski"
-    aria-pressed="true"
-    class:list={[
-      'press-tactile mode-dot-btn relative z-10 inline-flex min-h-[32px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium',
-      dark ? 'text-white/80 hover:text-white' : 'text-slate-ink hover:text-pine',
-    ]}
+    <button
+      type="button"
+      data-theme-btn="trekking"
+      aria-pressed="false"
+      class="mode-minimal-btn press-tactile relative cursor-pointer px-2 py-1 text-[0.78rem] font-medium tracking-[0.01em]"
+    >
+      Trek
+    </button>
+    <span class="mode-minimal-sep h-2.5 w-px" aria-hidden="true"></span>
+    <button
+      type="button"
+      data-theme-btn="ski"
+      aria-pressed="true"
+      class="mode-minimal-btn press-tactile relative cursor-pointer px-2 py-1 text-[0.78rem] font-medium tracking-[0.01em]"
+    >
+      Ski
+    </button>
+    <span class="mode-minimal-sep h-2.5 w-px" aria-hidden="true"></span>
+    <button
+      type="button"
+      data-theme-btn="city"
+      aria-pressed="false"
+      class="mode-minimal-btn press-tactile relative cursor-pointer px-2 py-1 text-[0.78rem] font-medium tracking-[0.01em]"
+    >
+      City
+    </button>
+  </div>
+) : (
+  <div
+    class:list={['mode-control select-none', dark && 'mode-control--dark']}
+    role="group"
+    aria-label="Switch travel world and color theme"
+    data-theme-switcher
   >
-    <span class="mode-dot mode-dot--ski h-1.5 w-1.5 rounded-full" aria-hidden="true"></span>
-    <span>Ski</span>
-  </button>
+    <span class="mode-control-thumb" aria-hidden="true"></span>
 
-  <button
-    type="button"
-    data-theme-btn="city"
-    aria-pressed="false"
-    class:list={[
-      'press-tactile mode-dot-btn relative z-10 inline-flex min-h-[32px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium',
-      dark ? 'text-white/80 hover:text-white' : 'text-slate-ink hover:text-pine',
-    ]}
-  >
-    <span class="mode-dot mode-dot--city h-1.5 w-1.5 rounded-full" aria-hidden="true"></span>
-    <span>City</span>
-  </button>
-</div>
+    <button
+      type="button"
+      data-theme-btn="trekking"
+      aria-pressed="false"
+      class:list={[
+        'press-tactile relative z-10 inline-flex min-h-[32px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-medium',
+        dark ? 'text-white/75 hover:text-white' : 'text-slate-ink hover:text-pine',
+      ]}
+    >
+      Trek
+    </button>
+
+    <button
+      type="button"
+      data-theme-btn="ski"
+      aria-pressed="true"
+      class:list={[
+        'press-tactile relative z-10 inline-flex min-h-[32px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-medium',
+        dark ? 'text-white/75 hover:text-white' : 'text-slate-ink hover:text-pine',
+      ]}
+    >
+      Ski
+    </button>
+
+    <button
+      type="button"
+      data-theme-btn="city"
+      aria-pressed="false"
+      class:list={[
+        'press-tactile relative z-10 inline-flex min-h-[32px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-medium',
+        dark ? 'text-white/75 hover:text-white' : 'text-slate-ink hover:text-pine',
+      ]}
+    >
+      City
+    </button>
+  </div>
+)}
