@@ -65,6 +65,50 @@ const PROS_CONS = {
     pros: ['Consolidated hub removing duplicate overlap across India resort guides', 'Directly embeds the 4-click Resort Finder Quiz'],
     cons: ['No single Indian resort matches European lift density or snowmaking scale'],
   },
+  'best-age-to-learn-skiing': {
+    pros: ['Breaks down realistic learning goals across kids, teens, adults & 50+ seniors', 'Highlights lower-impact Indian nursery slopes suitable for first-timers'],
+    cons: ['Children under 6 need dedicated instructors & properly fitted mini boots (limited stock in India)'],
+  },
+  'best-time-to-visit-gulmarg-for-skiing': {
+    pros: ['Pinpoints the mid-Jan to late-Feb golden powder window', 'Explains March spring skiing vs early-December thin cover trade-offs'],
+    cons: ['Snowfall timing shifts by 1–3 weeks every season — always check 72-hr forecasts'],
+  },
+  'can-adults-learn-skiing': {
+    pros: ['Practical fitness & mindset roadmap tailored for late-starting adults', 'Prioritizes balance, injury prevention, and realistic Day-1 expectations'],
+    cons: ['Sore quads and fear of speed typically take longer to settle than for teenagers'],
+  },
+  'common-skiing-mistakes': {
+    pros: ['Identifies the 10 most frequent beginner stance, gear & pacing errors', 'Pairs each mistake with an immediate on-slope fix'],
+    cons: ['Reading fixes won’t replace 2–3 days of live visual coaching on the snow'],
+  },
+  'how-long-to-learn-skiing': {
+    pros: ['Visual Day 1–7 progression chart showing realistic milestones', 'Separates snowplough control from confident blue-run parallel turns'],
+    cons: ['Crowded lifts, poor boot fit, or skipping rest days stretch the timeline noticeably'],
+  },
+  'how-to-learn-skiing-in-india': {
+    pros: ['Step-by-step first-timer roadmap from choosing a resort to Day-1 lessons', 'Covers both government institutes (IISM/ABVIMAS) and private schools'],
+    cons: ['Peak-window bookings require planning months ahead for subsidized batches'],
+  },
+  'is-skiing-difficult': {
+    pros: ['Honest look at the Day 1–2 learning hump without sugarcoating', 'Explains why gentle nursery slopes lower frustration rapidly'],
+    cons: ['First two sessions feel awkward and physically tiring for almost everyone'],
+  },
+  'is-skiing-safe': {
+    pros: ['Practical breakdown of beginner collision, knee, and altitude risks', 'Emphasizes helmets, properly set bindings, and staying inside patrolled boundaries'],
+    cons: ['Backcountry/Phase 2 terrain introduces serious avalanche hazards requiring certified guides'],
+  },
+  'skiing-cost-india': {
+    pros: ['Full itemized INR cost categories fed by our live Ski Cost Calculator', 'Shows how group cab splits and govt. courses drop total spend sharply'],
+    cons: ['Holiday-week hotels and walk-in rentals routinely surge 15–35% above baseline'],
+  },
+  'skiing-equipment-beginners': {
+    pros: ['Plain-English guide to boots, bindings, skis, poles & helmet fit', 'Helps first-timers spot worn rental gear before leaving the shop'],
+    cons: ['Performance/modern boot sizes can sell out quickly during peak Feb weeks'],
+  },
+  'what-to-wear-for-skiing': {
+    pros: ['Zero-cotton 3-layer rule paired with interactive browser-saved Packing Checklist', 'Distinguishes what to carry yourself vs what to rent locally'],
+    cons: ['Buying full alpine outerwear for a single trip rarely beats local rentals on cost'],
+  },
 };
 
 const QUICK_ANSWERS = {
@@ -223,7 +267,7 @@ function extractSources(html = '') {
   return [...map.values()];
 }
 
-function cleanHtml(rawHtml = '', mediaManifest = {}) {
+function cleanHtml(rawHtml = '', mediaManifest = {}, slug = '') {
   let html = rawHtml;
 
   // Strip embedded <script> and <style> tags from WP content
@@ -245,14 +289,21 @@ function cleanHtml(rawHtml = '', mediaManifest = {}) {
   // Ensure lazy loading & async decoding on inline images
   html = html.replace(/<img\b(?![^>]*loading=)/gi, '<img loading="lazy" decoding="async"');
 
-  // Fix stale Olixora -2026 links & mark commercial affiliate links properly
+  // Fix stale Olixora -2026 links, prevent off-topic Gulmarg links in Auli/Solang/Kufri guides,
+  // and cap repetitive in-body referral links to at most 1 clearly disclosed link per guide
   html = html.replace(
     /https:\/\/olixoratravels\.com\/trip\/winter-ski-course-gulmarg-2026\/?/gi,
     'https://olixoratravels.com/trip/winter-ski-course-gulmarg/'
   );
-  html = html.replace(/<a\b([^>]*href="https:\/\/olixoratravels\.com[^"]*"[^>]*)>/gi, (_full, attrs) => {
+  const nonGulmargDest = ['auli-skiing-guide', 'solang-valley-skiing-guide', 'kufri-skiing-guide'].includes(slug);
+  let olixCount = 0;
+  html = html.replace(/<a\b([^>]*href="https:\/\/olixoratravels\.com[^"]*"[^>]*)>([\s\S]*?)<\/a>/gi, (_full, attrs, inner) => {
+    olixCount++;
+    if (nonGulmargDest || olixCount > 1) {
+      return `<a href="/compare/">${stripTags(inner) || 'Compare ski institutes & operators'}</a>`;
+    }
     const cleaned = attrs.replace(/\srel="[^"]*"/gi, '').replace(/\starget="[^"]*"/gi, '');
-    return `<a${cleaned} target="_blank" rel="sponsored noopener noreferrer">`;
+    return `<a${cleaned} target="_blank" rel="sponsored noopener noreferrer">${inner}</a>`;
   });
 
   // Rewrite internal links pointing to merged or legacy broken slugs on live WP
@@ -318,15 +369,17 @@ async function main() {
     const rawContent = post.content?.rendered || '';
     const mergedPosts = mergedBuckets.get(post.slug) || [];
 
-    let combinedHtml = cleanHtml(rawContent, mediaManifest);
+    let combinedHtml = cleanHtml(rawContent, mediaManifest, post.slug);
     const faqs = extractFaqs(rawContent);
-    const sources = extractSources(rawContent);
+    const sources = extractSources(rawContent).filter(
+      (s) => !( ['auli-skiing-guide', 'solang-valley-skiing-guide', 'kufri-skiing-guide'].includes(post.slug) && /olixora/i.test(s.url) )
+    );
     const mergedFrom = [];
 
     for (const mp of mergedPosts) {
       mergedFrom.push(`/${mp.slug}/`);
       const mergedTitle = decodeHtml(mp.title?.rendered || mp.slug);
-      const mergedClean = cleanHtml(mp.content?.rendered || '', mediaManifest);
+      const mergedClean = cleanHtml(mp.content?.rendered || '', mediaManifest, post.slug);
       combinedHtml += `\n\n<hr class="my-10 border-mist" />\n\n<h2 id="merged-${mp.slug}">Extended Deep-Dive: ${mergedTitle}</h2>\n\n${mergedClean}`;
       for (const f of extractFaqs(mp.content?.rendered || '')) {
         if (!faqs.some((e) => e.q === f.q)) faqs.push(f);

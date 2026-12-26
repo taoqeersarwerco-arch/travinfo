@@ -17,6 +17,8 @@ heroImage: "/images/migrated/gulmarg-winter-skiing-panoramic-view.webp"
 heroAlt: "Panoramic view of snow capped mountains in Gulmarg Kashmir during winter ski season"
 featured: false
 quickAnswer: {"summary":"Plan your perfect Kashmir ski holiday. Discover month-by-month weather breakdowns, snow conditions, and how to catch the optimal “Golden Window” in Gulmarg fo","bestWindow":"Mid-Jan to Late Feb","difficulty":"Beginner friendly","skipIf":"You expect guaranteed daily snow without checking the live 72-hour forecast first."}
+pros: ["Pinpoints the mid-Jan to late-Feb golden powder window","Explains March spring skiing vs early-December thin cover trade-offs"]
+cons: ["Snowfall timing shifts by 1–3 weeks every season — always check 72-hr forecasts"]
 sources: [{"label":"Snow-Forecast","url":"https://www.snow-forecast.com/resorts/Gulmarg/6day/mid","checkedAt":"2026-12-26"},{"label":"IISM Gulmarg (Official)","url":"https://www.iismgulmarg.in/","checkedAt":"2026-12-26"}]
 faqs: []
 embedTool: "season-heatmap"

@@ -19,7 +19,7 @@ featured: false
 quickAnswer: {"summary":"Manali’s accessible hub for short beginner taster runs and ABVIMAS government courses — best for mixed groups.","budgetInr":"₹18,000–₹26,000 (6 days)","bestWindow":"Jan to Mid-Feb","difficulty":"Beginner taster","skipIf":"You want crowd-free slopes and deep multi-day natural powder."}
 pros: ["Easy Manali base with plentiful budget stays & cafés","Home to subsidized ABVIMAS winter courses","Works well for mixed skier & non-skier groups"]
 cons: ["Heavy weekend sightseeing traffic jams the valley","Shorter commercial runs than Gulmarg or Auli","Less consistent powder outside Jan–mid-Feb"]
-sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
+sources: []
 faqs: []
 mergedFrom: []
 ---
@@ -443,7 +443,7 @@ mergedFrom: []
 
     <li>
       <strong class="list-title">Pre-Book Verified Accommodation</strong>
-      <span class="list-desc">Reserve your slots early via the <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" style="color: #06b6d4; font-weight: 600; text-decoration: underline;" target="_blank" rel="sponsored noopener noreferrer">winter ski course in Gulmarg</a> by Olixora Travels to secure hotel bookings and ski guides.</span>
+      <span class="list-desc">Reserve your slots early via the <a href="/compare/">winter ski course in Gulmarg</a> by Olixora Travels to secure hotel bookings and ski guides.</span>
     </li>
 
   </ul>
@@ -655,9 +655,7 @@ mergedFrom: []
     <p style="font-size: 14.5px; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; color: #e0f2fe; position: relative; z-index: 2;">
       For travellers looking for a guided beginner experience, the Beginner Ski Course in Gulmarg by Olixora is a perfect fit. The programme is designed specifically for first-time skiers and includes professional instruction, accommodation, equipment rentals, and on-slope support throughout your learning journey.
     </p>
-    <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" class="booking-cta-btn" target="_blank" rel="sponsored noopener noreferrer">
-      Explore the Beginner Ski Course in Gulmarg
-    </a>
+    <a href="/compare/">Explore the Beginner Ski Course in Gulmarg</a>
   </div>
 
   <!-- Subtle AI Image Disclosure Note -->

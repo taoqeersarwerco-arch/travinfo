@@ -640,9 +640,7 @@ mergedFrom: ["/best-places-to-learn-skiing-in-india/"]
     <p style="font-size: 14.5px; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; color: #e0f2fe; position: relative; z-index: 2;">
       For travellers looking for a guided beginner experience, the Beginner Ski Course in Gulmarg by Olixora is a perfect fit. The programme is designed specifically for first-time skiers and includes professional instruction, accommodation, equipment rentals, and on-slope support throughout your learning journey.
     </p>
-    <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" class="booking-cta-btn" target="_blank" rel="sponsored noopener noreferrer">
-      Explore the Beginner Ski Course in Gulmarg
-    </a>
+    <a href="/compare/">Explore the Beginner Ski Course in Gulmarg</a>
   </div>
 
   <!-- Subtle AI Image Disclosure Note -->
@@ -1308,9 +1306,7 @@ mergedFrom: ["/best-places-to-learn-skiing-in-india/"]
     <p style="font-size: 14.5px; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; color: #e0f2fe; position: relative; z-index: 2;">
       For travellers looking for a guided beginner experience, the Beginner Ski Course in Gulmarg by Olixora is a perfect fit. The programme is designed specifically for first-time skiers and includes professional instruction, accommodation, equipment rentals, and on-slope support throughout your learning journey.
     </p>
-    <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" class="booking-cta-btn" target="_blank" rel="sponsored noopener noreferrer">
-      Explore the Beginner Ski Course in Gulmarg
-    </a>
+    <a href="/compare/">Explore the Beginner Ski Course in Gulmarg</a>
   </div>
 
   <!-- Subtle AI Image Disclosure Note -->

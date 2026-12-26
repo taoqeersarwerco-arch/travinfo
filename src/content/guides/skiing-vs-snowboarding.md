@@ -468,7 +468,7 @@ mergedFrom: []
         <span class="accordion-icon">+</span>
       </summary>
       <div class="faq-content">
-        <p>Yes. The guided <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" class="faq-external-link" target="_blank" rel="sponsored noopener noreferrer">Beginner Ski Course in Gulmarg</a> by Olixora Travels provides dedicated coaching tracks for both skiing and snowboarding, including gear rentals tailored to your choice.</p>
+        <p>Yes. The guided <a href="/compare/">Beginner Ski Course in Gulmarg</a> by Olixora Travels provides dedicated coaching tracks for both skiing and snowboarding, including gear rentals tailored to your choice.</p>
       </div>
     </details>
 
@@ -601,20 +601,7 @@ mergedFrom: []
     <p style="font-size: 15px; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; color: #fff5f2;">
       For travellers looking for a guided beginner experience, the Beginner Ski Course in Gulmarg by Olixora is a perfect fit. The programme is designed specifically for first-time skiers and includes professional instruction, accommodation, equipment rentals, and on-slope support throughout your learning journey.
     </p>
-    <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" style="
-      display: inline-block;
-      background-color: #ffffff;
-      color: #FD4F18;
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'" target="_blank" rel="sponsored noopener noreferrer">
-      Explore the Beginner Ski Course in Gulmarg
-    </a>
+    <a href="/compare/">Explore the Beginner Ski Course in Gulmarg</a>
   </div>
 
   <!-- Subtle AI Image Disclosure Note -->

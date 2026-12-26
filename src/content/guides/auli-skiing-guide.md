@@ -19,7 +19,7 @@ featured: true
 quickAnswer: {"summary":"Wide, groomed, calm beginner meadows in Uttarakhand (2,519 m–3,050 m) with Nanda Devi views and lower costs than Gulmarg.","budgetInr":"₹23,000–₹32,000 (6 days)","bestWindow":"Mid-Jan to Late Feb","difficulty":"Beginner to lower-intermediate","skipIf":"You cannot spare a full 8–10 hr mountain road transfer from Dehradun/Rishikesh."}
 pros: ["Wide, groomed, calm slopes — easiest first-week progression","Typically 20–30% lower ground spend than peak Gulmarg","Direct Nanda Devi views from beginner meadows"]
 cons: ["8–10 hr mountain road drive from Dehradun/Rishikesh","Smaller après-ski town and fewer advanced runs","Snowpack softens faster in warm early-March weeks"]
-sources: [{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
+sources: []
 faqs: []
 mergedFrom: []
 ---
@@ -443,7 +443,7 @@ mergedFrom: []
 
     <li>
       <strong class="list-title">Pre-Book Certified Instructors</strong>
-      <span class="list-desc">Reserve your lessons early via the <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" style="color: #06b6d4; font-weight: 600; text-decoration: underline;" target="_blank" rel="sponsored noopener noreferrer">winter ski course in Gulmarg</a> by Olixora Travels to secure certified equipment and lodging packages.</span>
+      <span class="list-desc">Reserve your lessons early via the <a href="/compare/">winter ski course in Gulmarg</a> by Olixora Travels to secure certified equipment and lodging packages.</span>
     </li>
 
   </ul>
@@ -654,9 +654,7 @@ mergedFrom: []
     <p style="font-size: 14.5px; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; color: #e0f2fe; position: relative; z-index: 2;">
       For travellers looking for a guided beginner experience, the Beginner Ski Course in Gulmarg by Olixora is a perfect fit. The programme is designed specifically for first-time skiers and includes professional instruction, accommodation, equipment rentals, and on-slope support throughout your learning journey.
     </p>
-    <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" class="booking-cta-btn" target="_blank" rel="sponsored noopener noreferrer">
-      Explore the Beginner Ski Course in Gulmarg
-    </a>
+    <a href="/compare/">Explore the Beginner Ski Course in Gulmarg</a>
   </div>
 
   <!-- Subtle AI Image Disclosure Note -->

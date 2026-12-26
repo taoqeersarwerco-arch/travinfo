@@ -17,6 +17,8 @@ heroImage: "/images/migrated/how-to-learn-skiing-in-india.webp"
 heroAlt: "Beginner learning alpine skiing in Gulmarg, Kashmir during winter"
 featured: false
 quickAnswer: {"summary":"Ready to slide down the Himalayas? Discover the best ski destinations in India, essential safety guidelines, costs, and step-by-step training roadmaps in our ","bestWindow":"Mid-Jan to Late Feb","difficulty":"Beginner friendly","skipIf":"You expect guaranteed daily snow without checking the live 72-hour forecast first."}
+pros: ["Step-by-step first-timer roadmap from choosing a resort to Day-1 lessons","Covers both government institutes (IISM/ABVIMAS) and private schools"]
+cons: ["Peak-window bookings require planning months ahead for subsidized batches"]
 sources: [{"label":"JKTDC (Official)","url":"https://www.jktdc.co.in/","checkedAt":"2026-12-26"},{"label":"IMD Mausam Weather","url":"https://mausam.imd.gov.in/","checkedAt":"2026-12-26"},{"label":"FIS (International Ski Federation)","url":"https://www.fis-ski.com/","checkedAt":"2026-12-26"},{"label":"Olixora Travels (Disclosed Referral)","url":"https://olixoratravels.com/trip/winter-ski-course-gulmarg/","checkedAt":"2026-12-26"}]
 faqs: []
 mergedFrom: []
