@@ -9,6 +9,25 @@ type CoachTier = 'none' | 'govt' | 'local' | 'private';
 const formatInr = (n: number) =>
   `₹${Math.round(n).toLocaleString('en-IN')}`;
 
+const STAY_OPTIONS: { key: StayTier; label: string; hint: string }[] = [
+  { key: 'budget', label: 'Budget', hint: 'Hostel / guesthouse' },
+  { key: 'mid', label: 'Mid-Range', hint: '3★ heated hotel' },
+  { key: 'comfort', label: 'Comfort', hint: 'Resort / ski-in' },
+];
+
+const GEAR_OPTIONS: { key: GearTier; label: string; hint: string }[] = [
+  { key: 'basic', label: 'Basic Rental', hint: 'Learner set' },
+  { key: 'performance', label: 'Performance', hint: 'Carving / newer' },
+  { key: 'own', label: 'Bring Own', hint: '₹0 rental' },
+];
+
+const COACH_OPTIONS: { key: CoachTier; label: string; hint: string }[] = [
+  { key: 'none', label: 'None', hint: 'Self-guided' },
+  { key: 'govt', label: 'Govt. Institute', hint: 'IISM / ABVIMAS' },
+  { key: 'local', label: 'Group Coach', hint: 'Local instructor' },
+  { key: 'private', label: 'Private 1-on-1', hint: 'Dedicated pro' },
+];
+
 export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDest?: DestKey }) {
   const [dest, setDest] = useState<DestKey>(initialDest);
   const [days, setDays] = useState(6);
@@ -31,6 +50,7 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
     const transfer = Math.round(r.roundTripSharedTransfer / Math.max(1, groupSize));
     const total = stay + meals + lift + gear + coaching + transfer;
 
+    // Harmonious theme-reactive luminance ramp for stacked bar & ledger dots
     return {
       label: r.label,
       state: r.state,
@@ -38,12 +58,12 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
       sourceUrl: r.sourceUrl,
       govtUnavailable: coachTier === 'govt' && r.coachingPerDay.govt === 0,
       items: [
-        { name: `Stay (${nights} nights, ${stayTier})`, amount: stay, color: 'bg-cobalt' },
-        { name: `Meals (${days} days)`, amount: meals, color: 'bg-sky-500' },
-        { name: 'Lift / Gondola passes', amount: lift, color: 'bg-moss' },
-        { name: `Gear rental (${gearTier})`, amount: gear, color: 'bg-amber' },
-        { name: `Coaching (${effectiveCoach})`, amount: coaching, color: 'bg-flare' },
-        { name: `Shared road transfer (÷${groupSize})`, amount: transfer, color: 'bg-pine' },
+        { name: `Stay (${nights} nights, ${stayTier})`, amount: stay, opacity: 1, useGold: true },
+        { name: `Coaching (${effectiveCoach})`, amount: coaching, opacity: 0.72, useGold: true },
+        { name: 'Lift / Gondola passes', amount: lift, opacity: 0.5, useGold: true },
+        { name: `Meals (${days} days)`, amount: meals, opacity: 0.72, useGold: false },
+        { name: `Gear rental (${gearTier})`, amount: gear, opacity: 0.48, useGold: false },
+        { name: `Shared transfer (÷${groupSize})`, amount: transfer, opacity: 0.28, useGold: false },
       ],
       total,
       groupTotal: total * groupSize,
@@ -64,25 +84,31 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
     } catch {}
   };
 
-  return (
-    <div class="sharp-card p-5 sm:p-7">
-      <div class="mb-6 flex flex-col gap-2 border-b border-mist pb-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p class="label-meta">Interactive budget estimator</p>
-          <h3 class="mt-0.5 font-display text-2xl font-bold text-pine">Indian Ski Trip Cost Calculator</h3>
-        </div>
-        <span class="inline-flex w-fit items-center gap-1.5 rounded-[4px] bg-moss-soft px-2.5 py-1 font-data text-xs font-medium text-moss">
-          Baseline checked {ratesData.verifiedOn}
-        </span>
-      </div>
+  const daysPct = ((days - 3) / (10 - 3)) * 100;
+  const groupPct = ((groupSize - 1) / (6 - 1)) * 100;
 
-      <div class="grid gap-6 lg:grid-cols-12">
-        <div class="space-y-5 lg:col-span-7">
+  return (
+    <div class="grid gap-5 lg:grid-cols-12 lg:items-stretch">
+      {/* LEFT 7 COLS: Frosted Light Control Surface */}
+      <div class="flex flex-col justify-between rounded-[24px] border border-mist/85 bg-paper/92 p-5 shadow-card backdrop-blur-xl sm:p-7 lg:col-span-7">
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-mist/80 pb-4">
+            <div>
+              <p class="font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-cobalt">Budget Estimator</p>
+              <h3 class="mt-0.5 font-display text-2xl font-bold text-pine">Indian Ski Trip Cost Calculator</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-moss/20 bg-moss-soft px-3 py-1 font-data text-[11px] font-semibold text-moss">
+              <span class="h-1.5 w-1.5 rounded-full bg-moss" aria-hidden="true"></span>
+              Checked {ratesData.verifiedOn}
+            </span>
+          </div>
+
+          {/* 1. Destination segmented pill tray */}
           <fieldset>
-            <legend class="mb-2 block text-xs font-semibold uppercase tracking-[0.04em] text-muted-ink">
-              1. Destination
+            <legend class="mb-2 block font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">
+              Destination
             </legend>
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div class="tool-tray grid grid-cols-2 gap-1 rounded-2xl p-1 sm:grid-cols-4">
               {(Object.keys(ratesData.destinations) as DestKey[]).map((key) => {
                 const active = dest === key;
                 return (
@@ -91,10 +117,8 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
                     type="button"
                     aria-pressed={active}
                     onClick={() => setDest(key)}
-                    class={`press-tactile min-h-[42px] rounded-xl border px-3 py-2 text-sm font-semibold cursor-pointer ${
-                      active
-                        ? 'btn-glow border-transparent'
-                        : 'border-mist bg-snow text-pine hover:border-ridge hover:bg-glacier'
+                    class={`press-tactile min-h-[40px] cursor-pointer rounded-xl px-2.5 text-sm font-semibold transition-all ${
+                      active ? 'tool-tray-active' : 'text-muted-ink hover:text-pine'
                     }`}
                   >
                     {ratesData.destinations[key].label}
@@ -104,11 +128,14 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
             </div>
           </fieldset>
 
+          {/* 2. Sliders */}
           <div class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <div class="mb-1.5 flex items-center justify-between text-sm">
+            <div class="rounded-2xl border border-mist/70 bg-snow/70 p-4">
+              <div class="mb-2.5 flex items-center justify-between text-sm">
                 <label for="calc-days" class="font-semibold text-pine">Trip Length</label>
-                <span class="font-data font-bold text-cobalt">{days} days</span>
+                <span class="rounded-full bg-cobalt-soft px-2.5 py-0.5 font-data text-xs font-bold text-cobalt">
+                  {days} days
+                </span>
               </div>
               <input
                 id="calc-days"
@@ -117,19 +144,24 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
                 max={10}
                 value={days}
                 onInput={(e) => setDays(Number((e.target as HTMLInputElement).value))}
-                class="w-full accent-cobalt"
+                class="alpine-slider"
+                style={{
+                  background: `linear-gradient(90deg, var(--t-accent) ${daysPct}%, color-mix(in srgb, var(--t-mist) 85%, transparent) ${daysPct}%)`,
+                }}
               />
-              <div class="mt-1 flex justify-between font-data text-[11px] text-muted-ink">
+              <div class="mt-2 flex justify-between font-data text-[11px] text-muted-ink">
                 <span>3d taster</span>
                 <span>6d standard</span>
                 <span>10d deep</span>
               </div>
             </div>
 
-            <div>
-              <div class="mb-1.5 flex items-center justify-between text-sm">
-                <label for="calc-group" class="font-semibold text-pine">Group Size (cab split)</label>
-                <span class="font-data font-bold text-cobalt">{groupSize} {groupSize === 1 ? 'person' : 'people'}</span>
+            <div class="rounded-2xl border border-mist/70 bg-snow/70 p-4">
+              <div class="mb-2.5 flex items-center justify-between text-sm">
+                <label for="calc-group" class="font-semibold text-pine">Group Size</label>
+                <span class="rounded-full bg-cobalt-soft px-2.5 py-0.5 font-data text-xs font-bold text-cobalt">
+                  {groupSize} {groupSize === 1 ? 'solo' : 'people'}
+                </span>
               </div>
               <input
                 id="calc-group"
@@ -138,9 +170,12 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
                 max={6}
                 value={groupSize}
                 onInput={(e) => setGroupSize(Number((e.target as HTMLInputElement).value))}
-                class="w-full accent-cobalt"
+                class="alpine-slider"
+                style={{
+                  background: `linear-gradient(90deg, var(--t-accent) ${groupPct}%, color-mix(in srgb, var(--t-mist) 85%, transparent) ${groupPct}%)`,
+                }}
               />
-              <div class="mt-1 flex justify-between font-data text-[11px] text-muted-ink">
+              <div class="mt-2 flex justify-between font-data text-[11px] text-muted-ink">
                 <span>Solo</span>
                 <span>Couple</span>
                 <span>6-seat SUV</span>
@@ -148,126 +183,184 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
             </div>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-3">
-            <div>
-              <label for="calc-stay" class="mb-1.5 block font-data text-[11px] font-semibold uppercase tracking-wider text-muted-ink">
-                Stay Tier
-              </label>
-              <select
-                id="calc-stay"
-                value={stayTier}
-                onChange={(e) => setStayTier((e.target as HTMLSelectElement).value as StayTier)}
-                class="min-h-[44px] w-full rounded-xl border border-mist bg-snow px-3 text-sm font-medium text-pine"
-              >
-                <option value="budget">Budget / Hostel</option>
-                <option value="mid">Mid-Range Hotel</option>
-                <option value="comfort">Comfort / Resort</option>
-              </select>
+          {/* 3. Direct tactile pill selectors (replaces native dropdowns & removes dead space) */}
+          <div class="space-y-4">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <fieldset>
+                <legend class="mb-1.5 block font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">
+                  Stay Tier
+                </legend>
+                <div class="tool-tray grid grid-cols-3 gap-1 rounded-2xl p-1">
+                  {STAY_OPTIONS.map((opt) => {
+                    const active = stayTier === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setStayTier(opt.key)}
+                        class={`press-tactile flex min-h-[44px] cursor-pointer flex-col items-center justify-center rounded-xl px-2 py-1 text-center transition-all ${
+                          active ? 'tool-tray-active' : 'text-muted-ink hover:text-pine'
+                        }`}
+                      >
+                        <span class="text-xs font-semibold leading-tight">{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend class="mb-1.5 block font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">
+                  Ski Equipment
+                </legend>
+                <div class="tool-tray grid grid-cols-3 gap-1 rounded-2xl p-1">
+                  {GEAR_OPTIONS.map((opt) => {
+                    const active = gearTier === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setGearTier(opt.key)}
+                        class={`press-tactile flex min-h-[44px] cursor-pointer flex-col items-center justify-center rounded-xl px-2 py-1 text-center transition-all ${
+                          active ? 'tool-tray-active' : 'text-muted-ink hover:text-pine'
+                        }`}
+                      >
+                        <span class="text-xs font-semibold leading-tight">{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
             </div>
 
-            <div>
-              <label for="calc-gear" class="mb-1.5 block font-data text-[11px] font-semibold uppercase tracking-wider text-muted-ink">
-                Ski Equipment
-              </label>
-              <select
-                id="calc-gear"
-                value={gearTier}
-                onChange={(e) => setGearTier((e.target as HTMLSelectElement).value as GearTier)}
-                class="min-h-[44px] w-full rounded-xl border border-mist bg-snow px-3 text-sm font-medium text-pine"
-              >
-                <option value="basic">Rent Basic Set</option>
-                <option value="performance">Rent Performance</option>
-                <option value="own">Bring Own Gear</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="calc-coach" class="mb-1.5 block font-data text-[11px] font-semibold uppercase tracking-wider text-muted-ink">
+            <fieldset>
+              <legend class="mb-1.5 block font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">
                 Instruction
-              </label>
-              <select
-                id="calc-coach"
-                value={coachTier}
-                onChange={(e) => setCoachTier((e.target as HTMLSelectElement).value as CoachTier)}
-                class="min-h-[44px] w-full rounded-xl border border-mist bg-snow px-3 text-sm font-medium text-pine"
-              >
-                <option value="none">No Instructor</option>
-                <option value="govt">Govt. Institute (IISM/ABVIMAS)</option>
-                <option value="local">Local Group Coach</option>
-                <option value="private">1-on-1 Private Coach</option>
-              </select>
-            </div>
+              </legend>
+              <div class="tool-tray grid grid-cols-2 gap-1 rounded-2xl p-1 sm:grid-cols-4">
+                {COACH_OPTIONS.map((opt) => {
+                  const active = coachTier === opt.key;
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setCoachTier(opt.key)}
+                      class={`press-tactile flex min-h-[46px] cursor-pointer flex-col items-center justify-center rounded-xl px-2 py-1.5 text-center transition-all ${
+                        active ? 'tool-tray-active' : 'text-muted-ink hover:text-pine'
+                      }`}
+                    >
+                      <span class="text-xs font-semibold leading-tight">{opt.label}</span>
+                      <span class="mt-0.5 text-[10px] opacity-70">{opt.hint}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
           </div>
 
           {calc.govtUnavailable && (
-            <p class="rounded-xl border border-amber/30 bg-amber-soft px-3.5 py-2.5 text-xs font-medium text-amber">
+            <p class="rounded-2xl border border-amber/30 bg-amber-soft px-4 py-2.5 text-xs font-medium text-amber">
               Note: Kufri has no subsidized government ski institute — showing local coach baseline instead.
             </p>
           )}
         </div>
+      </div>
 
-        <div class="flex flex-col justify-between rounded-2xl border border-mist bg-glacier p-5 lg:col-span-5">
-          <div>
-            <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-muted-ink">
-              Estimated per person (excl. flights)
-            </p>
-            <p class="mt-1 font-display text-4xl font-extrabold tracking-tight text-pine font-data">
-              {formatInr(calc.total)}
-            </p>
-            <p class="mt-0.5 text-xs text-slate-ink">
-              {calc.label}, {calc.state} · Group total ({groupSize}): <strong class="font-data text-pine">{formatInr(calc.groupTotal)}</strong>
-            </p>
-
-            {/* Stacked visual share bar */}
-            <div class="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-mist">
-              {calc.items.map((item) => {
-                const pct = calc.total ? (item.amount / calc.total) * 100 : 0;
-                return pct > 0 ? (
-                  <div key={item.name} class={`${item.color} h-full`} style={{ width: `${pct.toFixed(1)}%` }} title={`${item.name}: ${formatInr(item.amount)}`} />
-                ) : null;
-              })}
+      {/* RIGHT 5 COLS: Atmospheric Dark Receipt Card (matches hero & DestinationStage instruments) */}
+      <div class="topo-dark flex flex-col justify-between rounded-[24px] p-6 text-white shadow-float ring-1 ring-inset ring-white/12 sm:p-7 lg:col-span-5">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-data text-[11px] font-semibold uppercase tracking-[0.08em] text-white/60">
+                Per person · excl. flights
+              </p>
+              <p class="mt-1 font-display text-4xl font-bold tracking-tight text-white font-data sm:text-[2.75rem] sm:leading-none">
+                {formatInr(calc.total)}
+              </p>
             </div>
+            <span class="shrink-0 rounded-full border border-white/16 bg-white/10 px-3 py-1 font-data text-[11px] font-semibold text-gold backdrop-blur-md">
+              {calc.label}
+            </span>
+          </div>
 
-            <ul class="mt-4 space-y-2 text-sm">
-              {calc.items.map((item) => (
-                <li key={item.name} class="flex items-center justify-between gap-2">
-                  <span class="flex items-center gap-2 text-slate-ink">
-                    <span class={`inline-block h-2.5 w-2.5 shrink-0 rounded-sm ${item.color}`} />
+          <p class="mt-2 text-xs text-white/70">
+            {calc.state} · Group total ({groupSize}): <strong class="font-data text-white">{formatInr(calc.groupTotal)}</strong>
+          </p>
+
+          {/* Harmonious theme-reactive proportion bar */}
+          <div class="mt-5 flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-white/10 p-0.5">
+            {calc.items.map((item) => {
+              const pct = calc.total ? (item.amount / calc.total) * 100 : 0;
+              return pct > 0 ? (
+                <div
+                  key={item.name}
+                  class="h-full rounded-full transition-all duration-300"
+                  style={{
+                    width: `${pct.toFixed(1)}%`,
+                    backgroundColor: item.useGold ? 'var(--t-gold)' : '#FFFFFF',
+                    opacity: item.opacity,
+                  }}
+                  title={`${item.name}: ${formatInr(item.amount)}`}
+                />
+              ) : null;
+            })}
+          </div>
+
+          {/* Crisp hairline ledger */}
+          <ul class="mt-5 divide-y divide-white/10 text-sm">
+            {calc.items.map((item) => {
+              const share = calc.total ? Math.round((item.amount / calc.total) * 100) : 0;
+              return (
+                <li key={item.name} class="flex items-center justify-between gap-3 py-2.5">
+                  <span class="flex min-w-0 items-center gap-2.5 text-white/82">
+                    <span
+                      class="inline-block h-2 w-2 shrink-0 rounded-full"
+                      style={{
+                        backgroundColor: item.useGold ? 'var(--t-gold)' : '#FFFFFF',
+                        opacity: item.opacity,
+                      }}
+                    />
                     <span class="truncate">{item.name}</span>
                   </span>
-                  <span class="font-data font-semibold text-pine">{formatInr(item.amount)}</span>
+                  <span class="flex shrink-0 items-baseline gap-2">
+                    <span class="font-data text-[10px] text-white/45">{share}%</span>
+                    <span class="font-data font-semibold text-white">{formatInr(item.amount)}</span>
+                  </span>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
+        </div>
 
-          <div class="mt-5 space-y-2 border-t border-ridge/60 pt-4">
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={handleCopy}
-                class="btn-glow press-tactile min-h-[42px] cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold"
-              >
-                {copied ? 'Copied summary' : 'Copy breakdown'}
-              </button>
-              <a
-                href={`https://wa.me/?text=${encodeURIComponent(
-                  `Ski Budget Estimate for ${calc.label} (${days} days, ${groupSize} ppl): ${formatInr(calc.total)}/person excl. flights. Built on https://travinfo.fun/tools/ski-cost-calculator/`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="press-tactile inline-flex min-h-[42px] items-center justify-center rounded-xl border border-moss/30 bg-moss-soft px-3 py-2 text-xs font-semibold text-moss hover:bg-moss hover:text-white"
-              >
-                Share on WhatsApp
-              </a>
-            </div>
-            <p class="text-[11px] leading-snug text-muted-ink">
-              Indicative planning estimate; peak New Year &amp; Feb surges add 15–35%. Ref:{' '}
-              <a href={calc.sourceUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-cobalt">
-                {calc.sourceLabel}
-              </a>.
-            </p>
+        <div class="mt-6 space-y-3 border-t border-white/12 pt-5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={handleCopy}
+              class="btn-glow press-tactile min-h-[44px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold"
+            >
+              {copied ? '✓ Copied summary' : 'Copy breakdown'}
+            </button>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(
+                `Ski Budget Estimate for ${calc.label} (${days} days, ${groupSize} ppl): ${formatInr(calc.total)}/person excl. flights. Built on https://travinfo.fun/tools/ski-cost-calculator/`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="press-tactile inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/22 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/18"
+            >
+              Share on WhatsApp
+            </a>
           </div>
+          <p class="text-[11px] leading-snug text-white/55">
+            Peak New Year &amp; Feb surges add 15–35%. Ref:{' '}
+            <a href={calc.sourceUrl} target="_blank" rel="noopener noreferrer" class="underline text-gold/90 hover:text-white">
+              {calc.sourceLabel}
+            </a>.
+          </p>
         </div>
       </div>
     </div>

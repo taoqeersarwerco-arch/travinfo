@@ -124,21 +124,13 @@ if (data.faqs.length > 0) {
       <div class="min-w-0 space-y-7 lg:col-span-8">
         <!-- Header -->
         <header>
-          <div class="mb-3 flex flex-wrap items-center gap-2">
-            <span class="pill-chip bg-cobalt-soft text-cobalt uppercase">
-              {data.pillar}
-            </span>
-            <span class="font-data text-xs text-muted-ink">
-              {data.readingMinutes} min read · {data.wordCount.toLocaleString('en-IN')} words
-            </span>
-            <span class="font-data text-xs text-muted-ink">
-              · Updated {data.updatedAt}
-            </span>
-          </div>
-
           <h1 class="font-display text-3xl font-bold leading-[1.08] tracking-tight text-pine sm:text-4xl lg:text-[2.65rem]">
             {data.title}
           </h1>
+
+          <p class="mt-3 font-data text-xs text-muted-ink">
+            {data.readingMinutes} min read · {data.wordCount.toLocaleString('en-IN')} words · Updated {data.updatedAt}
+          </p>
 
           <p class="mt-4 max-w-[65ch] text-base leading-relaxed text-slate-ink sm:text-lg">
             {data.description}

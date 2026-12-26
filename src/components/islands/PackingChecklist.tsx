@@ -71,11 +71,11 @@ export default function PackingChecklist() {
   };
 
   return (
-    <div class="sharp-card p-5 sm:p-7">
-      <div class="mb-5 flex flex-col gap-3 border-b border-mist pb-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="rounded-[24px] border border-mist/85 bg-paper/92 p-5 shadow-card backdrop-blur-xl sm:p-7">
+      <div class="mb-6 flex flex-col gap-4 border-b border-mist/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-cobalt">Interactive Checklist</p>
-          <h3 class="font-display text-2xl font-bold text-pine">Smart Ski Layering &amp; Packing List</h3>
+          <p class="font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-cobalt">Interactive Checklist</p>
+          <h3 class="mt-0.5 font-display text-2xl font-bold text-pine">Smart Ski Layering &amp; Packing List</h3>
           <p class="mt-1 text-sm text-muted-ink">Auto-saved in your browser — print or copy straight to WhatsApp.</p>
         </div>
 
@@ -83,21 +83,21 @@ export default function PackingChecklist() {
           <button
             type="button"
             onClick={copyText}
-            class="min-h-[40px] rounded-lg bg-pine px-3.5 text-xs font-semibold text-white hover:bg-cobalt"
+            class="btn-glow press-tactile min-h-[40px] cursor-pointer rounded-full px-4 text-xs font-semibold"
           >
             {copied ? '✓ Copied!' : 'Copy for WhatsApp'}
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            class="min-h-[40px] rounded-lg border border-mist bg-snow px-3.5 text-xs font-semibold text-pine hover:bg-glacier"
+            class="press-tactile min-h-[40px] cursor-pointer rounded-full border border-mist bg-snow px-4 text-xs font-semibold text-pine hover:border-ridge hover:bg-glacier"
           >
             Print List
           </button>
           <button
             type="button"
             onClick={resetAll}
-            class="min-h-[40px] rounded-lg px-2.5 text-xs font-medium text-muted-ink hover:text-crimson"
+            class="press-tactile min-h-[40px] cursor-pointer rounded-full px-3 text-xs font-medium text-muted-ink hover:text-crimson"
           >
             Reset
           </button>
@@ -105,17 +105,15 @@ export default function PackingChecklist() {
       </div>
 
       <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between no-print">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-data text-xs font-semibold uppercase text-muted-ink">Month:</span>
+        <div class="tool-tray inline-flex w-fit items-center gap-1 rounded-full p-1">
           {(['dec', 'jan', 'feb', 'mar'] as MonthKey[]).map((m) => (
             <button
               key={m}
               type="button"
+              aria-pressed={month === m}
               onClick={() => setMonth(m)}
-              class={`min-h-[38px] rounded-lg border px-3 text-xs font-semibold uppercase transition-colors ${
-                month === m
-                  ? 'border-cobalt bg-cobalt text-white'
-                  : 'border-mist bg-snow text-pine hover:bg-glacier'
+              class={`press-tactile min-h-[36px] cursor-pointer rounded-full px-3.5 text-xs font-semibold uppercase transition-all ${
+                month === m ? 'tool-tray-active' : 'text-muted-ink hover:text-pine'
               }`}
             >
               {m}
@@ -123,7 +121,7 @@ export default function PackingChecklist() {
           ))}
         </div>
 
-        <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-ink">
+        <label class="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-mist/80 bg-snow/75 px-3.5 py-2 text-xs font-semibold text-slate-ink">
           <input
             type="checkbox"
             checked={hideRentable}
@@ -134,40 +132,43 @@ export default function PackingChecklist() {
         </label>
       </div>
 
-      <div class="mb-6">
-        <div class="mb-1.5 flex items-center justify-between text-xs font-data">
-          <span class="font-semibold text-pine">Packing Progress</span>
-          <span class="font-bold text-moss">{doneCount} / {totalCount} ({pct}%)</span>
+      <div class="topo-dark mb-6 rounded-2xl p-4 text-white">
+        <div class="mb-2 flex items-center justify-between text-xs font-data">
+          <span class="font-medium text-white/75">Packing Progress</span>
+          <span class="font-bold text-gold">{doneCount} / {totalCount} ({pct}%)</span>
         </div>
-        <div class="h-2.5 w-full overflow-hidden rounded-full bg-glacier">
-          <div class="h-full rounded-full bg-moss transition-all duration-300" style={{ width: `${pct}%` }} />
+        <div class="h-2 w-full overflow-hidden rounded-full bg-white/15">
+          <div
+            class="h-full rounded-full transition-all duration-300"
+            style={{ width: `${pct}%`, backgroundColor: 'var(--t-gold)' }}
+          />
         </div>
       </div>
 
-      <div class="grid gap-5 md:grid-cols-2">
+      <div class="grid gap-4 md:grid-cols-2">
         {filtered.map((group) => (
-          <div key={group.id} class="rounded-xl border border-mist bg-snow/70 p-4">
+          <div key={group.id} class="rounded-2xl border border-mist/80 bg-snow/70 p-4 sm:p-5">
             <h4 class="mb-3 font-display text-base font-bold text-pine">{group.category}</h4>
-            <ul class="space-y-2">
+            <ul class="space-y-1.5">
               {group.items.map((item) => {
                 const isDone = Boolean(checked[item.id]);
                 return (
                   <li key={item.id}>
-                    <label class="flex cursor-pointer items-start gap-3 rounded-lg p-1.5 transition-colors hover:bg-paper">
+                    <label class="flex cursor-pointer items-start gap-3 rounded-xl p-2 transition-colors hover:bg-paper">
                       <input
                         type="checkbox"
                         checked={isDone}
                         onChange={() => toggle(item.id)}
-                        class="mt-1 h-4 w-4 shrink-0 accent-moss"
+                        class="mt-1 h-4 w-4 shrink-0 accent-cobalt"
                       />
                       <span class="flex-1 text-sm leading-snug">
                         <span class={isDone ? 'text-muted-ink line-through' : 'font-medium text-pine'}>
                           {item.label}
                         </span>
                         <span class="mt-1 flex flex-wrap items-center gap-1.5 font-data text-[11px]">
-                          <span class="rounded bg-glacier px-1.5 py-0.5 text-slate-ink">Qty: {item.qty}</span>
+                          <span class="rounded-full bg-glacier px-2 py-0.5 text-slate-ink">Qty: {item.qty}</span>
                           {item.rentable && (
-                            <span class="rounded bg-cobalt-soft px-1.5 py-0.5 text-cobalt">Rentable</span>
+                            <span class="rounded-full bg-cobalt-soft px-2 py-0.5 font-medium text-cobalt">Rentable</span>
                           )}
                         </span>
                       </span>
