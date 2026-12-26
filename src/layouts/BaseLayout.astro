@@ -13,6 +13,7 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noIndex?: boolean;
+  overlayHeader?: boolean;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   ogType = 'website',
   jsonLd,
   noIndex = false,
+  overlayHeader = false,
 } = Astro.props;
 
 const fullTitle = title.includes('Travinfo') ? title : `${title} | Travinfo`;
@@ -84,7 +86,7 @@ const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true'
     >
       Skip to content
     </a>
-    <Header />
+    <Header overlay={overlayHeader} />
     <main id="main-content" class="flex-1">
       <slot />
     </main>

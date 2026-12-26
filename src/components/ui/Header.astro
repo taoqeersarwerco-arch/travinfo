@@ -1,6 +1,11 @@
 ---
 import ThemeSwitcher from '@/components/ui/ThemeSwitcher.astro';
 
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
 const pathname = Astro.url.pathname;
 
 const navLinks = [
@@ -17,27 +22,36 @@ const isActive = (href: string) =>
 
 <div id="scroll-rail" class="scroll-rail no-print" aria-hidden="true"></div>
 
-<header class="site-header no-print sticky top-0 z-40">
-  <div class="site-container flex h-16 items-center justify-between gap-4">
-    <a href="/" class="group flex shrink-0 items-center gap-2.5" aria-label="Travinfo Home">
-      <span class="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-[10px] bg-pine shadow-xs transition-transform duration-300 group-hover:scale-105">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+<header
+  id="site-header"
+  data-overlay={overlay ? 'true' : 'false'}
+  class:list={[
+    'no-print z-40 px-3 pt-3 transition-all duration-300 sm:px-6 lg:px-8',
+    overlay ? 'fixed inset-x-0 top-0 pointer-events-none' : 'sticky top-0 pointer-events-none',
+  ]}
+>
+  <div class="site-header-pill pointer-events-auto mx-auto flex h-14 max-w-[1216px] items-center justify-between gap-3 rounded-full px-3 sm:px-4">
+    <!-- Brand Mark -->
+    <a href="/" class="group flex shrink-0 items-center gap-2.5 pl-1" aria-label="Travinfo Home">
+      <span class="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-pine shadow-xs ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105">
+        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 19L10.5 6l4 7 2.5-4 4 10H3z" style="fill: var(--t-gold)" />
           <circle cx="17.5" cy="6.5" r="2.2" style="fill: var(--t-secondary)" />
         </svg>
       </span>
-      <span class="font-display text-lg font-bold tracking-[-0.03em] text-pine">Travinfo</span>
+      <span class="font-display text-[1.06rem] font-bold tracking-[-0.03em] text-pine">Travinfo</span>
     </a>
 
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
+    <!-- Recessed Center Navigation Pill Track -->
+    <nav class="hidden items-center gap-0.5 rounded-full p-1 lg:flex" aria-label="Primary Navigation">
       {navLinks.map((link) => (
         <a
           href={link.href}
           class:list={[
-            'whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
+            'whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.84rem] font-medium transition-all duration-200',
             isActive(link.href)
-              ? 'bg-cobalt-soft font-semibold text-cobalt'
-              : 'text-slate-ink hover:bg-glacier/80 hover:text-pine',
+              ? 'bg-paper font-semibold text-pine shadow-xs ring-1 ring-mist/80'
+              : 'text-slate-ink hover:bg-paper/65 hover:text-pine',
           ]}
           aria-current={isActive(link.href) ? 'page' : undefined}
         >
@@ -46,14 +60,15 @@ const isActive = (href: string) =>
       ))}
     </nav>
 
-    <div class="flex items-center gap-2.5">
+    <!-- Right Utilities -->
+    <div class="flex items-center gap-2">
       <div class="hidden sm:block">
         <ThemeSwitcher />
       </div>
 
       <a
         href="/search/"
-        class="press-tactile inline-flex h-9 w-9 items-center justify-center rounded-full border border-mist bg-paper/90 text-slate-ink shadow-xs hover:border-ridge hover:text-pine"
+        class="press-tactile inline-flex h-9 w-9 items-center justify-center rounded-full border border-mist/85 bg-paper/85 text-slate-ink shadow-xs transition-colors hover:border-ridge hover:bg-paper hover:text-pine"
         aria-label="Search guides and destinations"
         title="Search"
       >
@@ -65,7 +80,7 @@ const isActive = (href: string) =>
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="press-tactile inline-flex h-9 w-9 items-center justify-center rounded-full border border-mist bg-paper/90 text-pine lg:hidden"
+        class="press-tactile inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-mist/85 bg-paper/85 text-pine lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
         aria-label="Toggle menu"
@@ -77,9 +92,13 @@ const isActive = (href: string) =>
     </div>
   </div>
 
-  <div id="mobile-nav-drawer" class="hidden border-t border-mist bg-paper/95 backdrop-blur-lg lg:hidden">
-    <div class="site-container space-y-4 py-4">
-      <div class="space-y-1.5 sm:hidden">
+  <!-- Floating Mobile Drawer Card -->
+  <div
+    id="mobile-nav-drawer"
+    class="pointer-events-auto mx-auto mt-2 hidden max-w-[1216px] overflow-hidden rounded-[24px] border border-mist/90 bg-paper/95 p-4 shadow-float backdrop-blur-2xl lg:hidden"
+  >
+    <div class="space-y-4">
+      <div class="space-y-2 sm:hidden">
         <p class="label-meta">Choose world</p>
         <ThemeSwitcher />
       </div>
@@ -88,7 +107,7 @@ const isActive = (href: string) =>
           <a
             href={link.href}
             class:list={[
-              'flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2 text-base font-medium',
+              'flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-2 text-base font-medium transition-colors',
               isActive(link.href) ? 'bg-cobalt-soft font-semibold text-cobalt' : 'text-pine hover:bg-glacier',
             ]}
           >
@@ -109,8 +128,16 @@ const isActive = (href: string) =>
 <script>
   const btn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
+  const header = document.getElementById('site-header');
+
   btn?.addEventListener('click', () => {
     const isHidden = drawer?.classList.toggle('hidden');
     btn.setAttribute('aria-expanded', String(!isHidden));
   });
+
+  const syncScrollState = () => {
+    header?.setAttribute('data-scrolled', window.scrollY > 28 ? 'true' : 'false');
+  };
+  syncScrollState();
+  window.addEventListener('scroll', syncScrollState, { passive: true });
 </script>
