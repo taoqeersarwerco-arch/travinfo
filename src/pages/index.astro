@@ -596,17 +596,25 @@ const websiteLd = {
        ========================================================================= -->
   <section class="topo-dark py-16 text-white sm:py-24">
     <div class="site-container">
-      <div class="reveal mb-8 max-w-xl">
-        <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">
-          When Indian slopes hold real snow
-        </h2>
-        <p class="mt-2.5 text-base text-white/78">
-          Pair historical snowpack timing with our live <a href="/conditions/" class="underline text-gold hover:text-white">Conditions Board</a> before booking flights.
-        </p>
+      <div class="reveal mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-xl">
+          <h2 class="font-display text-3xl font-bold text-white sm:text-4xl lg:text-[2.65rem]">
+            When Indian slopes hold real snow
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-white/75 sm:text-base">
+            Pair historical snowpack timing with live advisories before booking winter flights.
+          </p>
+        </div>
+        <a
+          href="/conditions/"
+          class="press-tactile inline-flex min-h-[42px] w-fit shrink-0 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/18 whitespace-nowrap"
+        >
+          Conditions Board →
+        </a>
       </div>
 
-      <div class="reveal rounded-[20px] border border-white/15 bg-paper p-5 shadow-2xl sm:p-7">
-        <SeasonHeatmap />
+      <div class="reveal">
+        <SeasonHeatmap variant="dark" />
       </div>
     </div>
   </section>

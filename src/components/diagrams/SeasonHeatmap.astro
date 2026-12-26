@@ -1,69 +1,209 @@
 ---
 import { getCollection } from 'astro:content';
 
+interface Props {
+  variant?: 'light' | 'dark';
+}
+
+const { variant = 'light' } = Astro.props;
+const isDark = variant === 'dark';
+
 const destinations = (await getCollection('destinations')).sort(
   (a, b) => b.data.snowReliability - a.data.snowReliability
 );
 
 const months = [
-  { key: 'dec', label: 'Dec' },
-  { key: 'jan', label: 'Jan' },
-  { key: 'feb', label: 'Feb' },
-  { key: 'mar', label: 'Mar' },
-  { key: 'apr', label: 'Apr' },
+  { key: 'dec', label: 'Dec', peak: false },
+  { key: 'jan', label: 'Jan', peak: true },
+  { key: 'feb', label: 'Feb', peak: true },
+  { key: 'mar', label: 'Mar', peak: false },
+  { key: 'apr', label: 'Apr', peak: false },
 ] as const;
 
-const statusStyles = {
-  peak: { label: 'Golden Window', cls: 'bg-cobalt text-white shadow-xs' },
-  good: { label: 'Good Snow', cls: 'bg-cobalt-soft text-cobalt border border-cobalt/20' },
-  thin: { label: 'Early / Thin', cls: 'bg-amber-soft text-amber border border-amber/25' },
-  slush: { label: 'Soft / Slush', cls: 'bg-flare-soft text-flare-dark border border-flare/20' },
-  closed: { label: '—', cls: 'bg-glacier text-muted-ink' },
-} as const;
+type StatusKey = 'peak' | 'good' | 'thin' | 'slush' | 'closed';
+
+const statusMeta: Record<StatusKey, { label: string; dotStyle: string; cellStyle: string; cellCls: string }> = isDark
+  ? {
+      peak: {
+        label: 'Golden Window',
+        dotStyle: 'background-color: var(--t-gold);',
+        cellStyle: 'background-color: var(--t-gold); color: var(--t-dark); box-shadow: 0 6px 20px -8px var(--t-gold);',
+        cellCls: 'font-bold',
+      },
+      good: {
+        label: 'Good Snow',
+        dotStyle: 'background-color: transparent; border: 1.5px solid var(--t-gold);',
+        cellStyle: 'background-color: color-mix(in srgb, var(--t-gold) 15%, transparent); color: var(--t-gold); border: 1px solid color-mix(in srgb, var(--t-gold) 36%, transparent);',
+        cellCls: 'font-semibold',
+      },
+      thin: {
+        label: 'Early / Thin',
+        dotStyle: 'background-color: transparent; border: 1.5px dashed rgba(255,255,255,0.45);',
+        cellStyle: 'background-color: rgba(255,255,255,0.05); color: rgba(255,255,255,0.72); border: 1px dashed rgba(255,255,255,0.22);',
+        cellCls: 'font-medium',
+      },
+      slush: {
+        label: 'Soft / Slush',
+        dotStyle: 'background-color: rgba(251, 191, 36, 0.55);',
+        cellStyle: 'background-color: rgba(251, 191, 36, 0.12); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.28);',
+        cellCls: 'font-medium',
+      },
+      closed: {
+        label: '—',
+        dotStyle: '',
+        cellStyle: 'background-color: rgba(255,255,255,0.025); color: rgba(255,255,255,0.24); border: 1px solid rgba(255,255,255,0.05);',
+        cellCls: 'font-normal',
+      },
+    }
+  : {
+      peak: {
+        label: 'Golden Window',
+        dotStyle: 'background-color: var(--t-accent);',
+        cellStyle: 'background-color: var(--t-accent); color: #FFFFFF; box-shadow: 0 6px 16px -8px var(--t-accent-glow);',
+        cellCls: 'font-bold',
+      },
+      good: {
+        label: 'Good Snow',
+        dotStyle: 'background-color: var(--t-accent-soft); border: 1px solid color-mix(in srgb, var(--t-accent) 40%, transparent);',
+        cellStyle: 'background-color: var(--t-accent-soft); color: var(--t-accent); border: 1px solid color-mix(in srgb, var(--t-accent) 24%, transparent);',
+        cellCls: 'font-semibold',
+      },
+      thin: {
+        label: 'Early / Thin',
+        dotStyle: 'background-color: transparent; border: 1.5px dashed var(--t-ridge);',
+        cellStyle: 'background-color: var(--t-page); color: var(--t-slate); border: 1px dashed var(--t-ridge);',
+        cellCls: 'font-medium',
+      },
+      slush: {
+        label: 'Soft / Slush',
+        dotStyle: 'background-color: var(--t-amber);',
+        cellStyle: 'background-color: var(--t-amber-soft); color: var(--t-amber); border: 1px solid color-mix(in srgb, var(--t-amber) 30%, transparent);',
+        cellCls: 'font-medium',
+      },
+      closed: {
+        label: '—',
+        dotStyle: '',
+        cellStyle: 'background-color: color-mix(in srgb, var(--t-alt) 65%, transparent); color: var(--t-muted);',
+        cellCls: 'font-normal opacity-60',
+      },
+    };
 ---
 
-<div class="overflow-x-auto">
-  <table class="w-full min-w-[560px] border-separate border-spacing-y-2 text-left text-sm font-data">
-    <thead>
-      <tr>
-        <th class="pb-1 pr-4 text-xs font-semibold uppercase tracking-[0.06em] text-muted-ink">Destination</th>
-        {months.map((m) => (
-          <th class="px-1 pb-1 text-center text-xs font-semibold uppercase tracking-[0.06em] text-muted-ink">{m.label}</th>
-        ))}
-      </tr>
-    </thead>
-    <tbody>
-      {destinations.map(({ data }) => (
-        <tr class="group">
-          <td class="pr-4">
-            <a href={`/${data.guideSlug}/`} class="font-display text-base font-bold text-pine transition-colors group-hover:text-cobalt">
-              {data.name}
-            </a>
-            <p class="text-xs text-muted-ink">{data.state}</p>
-          </td>
-          {months.map((m) => {
-            const st = statusStyles[data.seasonMonths[m.key]];
-            return (
-              <td class="px-1">
-                <div class={`flex h-11 items-center justify-center rounded-xl px-2 text-center text-xs font-semibold leading-none transition-transform duration-200 hover:scale-[1.03] ${st.cls}`}>
-                  {st.label}
-                </div>
-              </td>
-            );
-          })}
+<div
+  class:list={[
+    'rounded-[24px] p-5 sm:p-8',
+    isDark
+      ? 'border border-white/12 bg-white/[0.045] text-white shadow-float backdrop-blur-xl ring-1 ring-inset ring-white/8'
+      : 'border border-mist/85 bg-paper/92 text-pine shadow-card backdrop-blur-xl',
+  ]}
+>
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[600px] border-separate border-spacing-y-2.5 text-left text-sm font-data">
+      <thead>
+        <tr>
+          <th
+            class:list={[
+              'pb-2 pr-5 text-[11px] font-semibold uppercase tracking-[0.08em]',
+              isDark ? 'text-white/55' : 'text-muted-ink',
+            ]}
+          >
+            Destination
+          </th>
+          {months.map((m) => (
+            <th class="px-1.5 pb-2 text-center">
+              <span
+                class:list={[
+                  'inline-flex items-center justify-center rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]',
+                  m.peak
+                    ? isDark
+                      ? 'bg-white/10 text-gold'
+                      : 'bg-cobalt-soft text-cobalt'
+                    : isDark
+                      ? 'text-white/55'
+                      : 'text-muted-ink',
+                ]}
+              >
+                {m.label}
+              </span>
+            </th>
+          ))}
         </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
-<div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-mist pt-4 text-xs text-muted-ink">
-  <div class="flex flex-wrap gap-3">
-    {Object.values(statusStyles).filter((s) => s.label !== '—').map((s) => (
-      <span class="inline-flex items-center gap-1.5">
-        <span class={`inline-block h-3 w-3 rounded-[4px] ${s.cls}`}></span>
-        <span>{s.label}</span>
-      </span>
-    ))}
+      </thead>
+      <tbody>
+        {destinations.map(({ data }) => (
+          <tr class="group">
+            <td class="pr-5">
+              <a
+                href={`/${data.guideSlug}/`}
+                class:list={[
+                  'flex items-baseline justify-between gap-3 rounded-xl px-2 py-1.5 transition-colors -ml-2',
+                  isDark ? 'hover:bg-white/[0.06]' : 'hover:bg-glacier/80',
+                ]}
+              >
+                <div>
+                  <span
+                    class:list={[
+                      'font-display text-base font-bold transition-colors',
+                      isDark ? 'text-white group-hover:text-gold' : 'text-pine group-hover:text-cobalt',
+                    ]}
+                  >
+                    {data.name}
+                  </span>
+                  <p class:list={['text-xs', isDark ? 'text-white/55' : 'text-muted-ink']}>
+                    {data.state} · <span class="font-data">{data.elevationTopM.toLocaleString('en-IN')} m</span>
+                  </p>
+                </div>
+              </a>
+            </td>
+            {months.map((m) => {
+              const st = statusMeta[data.seasonMonths[m.key]];
+              return (
+                <td class="px-1.5">
+                  <div
+                    class={`flex h-12 items-center justify-center rounded-[14px] px-2.5 text-center text-xs leading-none transition-all duration-200 hover:-translate-y-0.5 ${st.cellCls}`}
+                    style={st.cellStyle}
+                  >
+                    {st.label}
+                  </div>
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   </div>
-  <span>Always check 72-hour forecasts on <a href="/conditions/" class="font-semibold text-cobalt underline">Conditions</a>.</span>
+
+  <div
+    class:list={[
+      'mt-5 flex flex-wrap items-center justify-between gap-4 border-t pt-5 text-xs',
+      isDark ? 'border-white/10 text-white/68' : 'border-mist/80 text-muted-ink',
+    ]}
+  >
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      {(Object.keys(statusMeta) as StatusKey[])
+        .filter((k) => k !== 'closed')
+        .map((k) => {
+          const s = statusMeta[k];
+          return (
+            <span class="inline-flex items-center gap-2">
+              <span class="inline-block h-2.5 w-2.5 rounded-full" style={s.dotStyle}></span>
+              <span>{s.label}</span>
+            </span>
+          );
+        })}
+    </div>
+    <span>
+      Always check 72-hour snowpack updates on{' '}
+      <a
+        href="/conditions/"
+        class:list={[
+          'font-semibold underline underline-offset-2',
+          isDark ? 'text-gold hover:text-white' : 'text-cobalt hover:text-cobalt-dark',
+        ]}
+      >
+        Conditions
+      </a>.
+    </span>
+  </div>
 </div>
