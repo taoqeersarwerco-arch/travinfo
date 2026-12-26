@@ -342,36 +342,55 @@ Gentle base meadows steps from resort hotels with slow Poma and baby lifts — a
 
 <div class="glacial-planning-wrapper">
 
-<!-- Section Header -->
+<div class="gear-head">
 <div>
 <h2 id="gulmarg-gear-guidelines">Gulmarg Gear Guidelines</h2>
-<p>Crucial packing and rental checklist steps before heading to the Kashmir slopes.</p>
+<p>What to rent at the base, what to pack from home (zero cotton), and what is mandatory above Phase 1.</p>
+</div>
+<a href="/tools/packing-checklist/" class="gear-cta-pill">Open Packing Checklist →</a>
 </div>
 
-<!-- Segmented Waypoints List -->
-<ul class="waypoint-bullet-list">
+<div class="gear-bento-grid">
+<div class="gear-card">
+<div class="gear-card-top">
+<span class="gear-step-num">01</span>
+<span class="gear-tag is-moss">Rent Locally</span>
+</div>
+<h3>Rent Skis, Boots &amp; Poles</h3>
+<p>Base rental shops in Gulmarg stock carving and wider powder skis plus boots and poles. Test binding release and heel lock at the shop before walking to the Gondola.</p>
+<a href="/skiing-equipment-beginners/" class="gear-link">Equipment guide →</a>
+</div>
 
-<li>
-<strong class="list-title">Rent Skis, Boots, and Poles Locally</strong>
-<span class="list-desc">All base rental shops in Gulmarg provide standard carving and powder skis. Check your boot bindings carefully at the government rental shop before leaving for the Gondola.</span>
-</li>
+<div class="gear-card">
+<div class="gear-card-top">
+<span class="gear-step-num">02</span>
+<span class="gear-tag is-amber">Bring From Home</span>
+</div>
+<h3>Zero-Cotton Layering &amp; Shell</h3>
+<p>Pack merino or synthetic thermals, grid fleece, waterproof ski gloves, UV400 goggles, and a breathable shell (<strong>≥10,000 mm</strong> waterproof rating). Avoid cotton socks or jeans completely.</p>
+<a href="/what-to-wear-for-skiing/" class="gear-link">3-layer specs →</a>
+</div>
 
-<li>
-<strong class="list-title">Buy Waterproof Outerwear in Advance</strong>
-<span class="list-desc">Himalayan weather turns quickly at high altitudes. Invest in a windproof, waterproof ski jacket and insulated ski pants before arriving in Kashmir.</span>
-</li>
+<div class="gear-card is-critical">
+<div class="gear-card-top">
+<span class="gear-step-num">03</span>
+<span class="gear-tag is-gold">Phase 2 Mandatory</span>
+</div>
+<h3>Avalanche Safety Kit</h3>
+<p>Never ski off-piste above Phase 1 (Kongdoori) without a <strong>transceiver, probe, and shovel</strong> — and know how to use all three. Rent the kit locally in Gulmarg if not flying with your own.</p>
+<a href="/is-skiing-safe/" class="gear-link">Safety briefing →</a>
+</div>
 
-<li>
-<strong class="list-title">Carry Avalanche Safety Gear</strong>
-<span class="list-desc">Never ride off-piste in the Phase 2 backcountry zone without a transceiver, probe, and shovel. We recommend renting these safety tools locally if you are not traveling with your own.</span>
-</li>
-
-<li>
-<strong class="list-title">Pre-Book a Certified Mountain Guide</strong>
-<span class="list-desc">Reserve your guide via the <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" target="_blank" rel="sponsored noopener noreferrer">winter ski course in Gulmarg</a> by Olixora Travels to secure certified avalanche training and proper equipment mapping before you arrive.</span>
-</li>
-
-</ul>
+<div class="gear-card">
+<div class="gear-card-top">
+<span class="gear-step-num">04</span>
+<span class="gear-tag is-neutral">Guide &amp; Course</span>
+</div>
+<h3>Pre-Book Certified Instruction</h3>
+<p>Check subsidized <a href="https://www.iismgulmarg.in/" target="_blank" rel="noopener noreferrer">IISM Gulmarg</a> batches first. For flexible private dates, compare vetted guides or the <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" target="_blank" rel="sponsored noopener noreferrer">Gulmarg winter ski course</a> by Olixora Travels (disclosed referral).</p>
+<a href="/compare/" class="gear-link">Compare institutes →</a>
+</div>
+</div>
 
 </div>
 

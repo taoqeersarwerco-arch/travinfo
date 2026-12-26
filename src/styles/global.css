@@ -1795,6 +1795,189 @@
   color: var(--t-slate);
 }
 
+/* Remodeled Gear Guidelines 2x2 Tactical Bento */
+.manual-prose .glacial-planning-wrapper {
+  margin-top: 2.5rem;
+}
+
+.manual-prose .gear-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .manual-prose .gear-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.manual-prose .gear-head p {
+  margin: 0.4rem 0 0;
+  color: var(--t-slate);
+  font-size: 0.96rem;
+  max-width: 60ch;
+}
+
+.manual-prose a.gear-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 92%, transparent);
+  background: var(--t-card);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--t-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.manual-prose a.gear-cta-pill:hover {
+  background: var(--t-dark);
+  border-color: var(--t-dark);
+  color: var(--t-gold);
+}
+
+.manual-prose .gear-bento-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.35rem;
+  padding: 0.45rem;
+  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 88%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 68%, var(--t-card));
+}
+
+@media (min-width: 640px) {
+  .manual-prose .gear-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.manual-prose .gear-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: var(--t-card);
+  box-shadow: 0 1px 2px rgba(var(--t-shadow-rgb), 0.04);
+}
+
+.manual-prose .gear-card.is-critical {
+  background-color: var(--t-dark);
+  background-image:
+    radial-gradient(55% 65% at 90% 12%, color-mix(in srgb, var(--t-gold) 20%, transparent), transparent 65%),
+    radial-gradient(50% 60% at 10% 88%, color-mix(in srgb, var(--t-accent) 22%, transparent), transparent 65%);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.manual-prose .gear-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.manual-prose .gear-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--t-alt) 85%, var(--t-card));
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.manual-prose .gear-card.is-critical .gear-step-num {
+  background: var(--t-gold);
+  border-color: transparent;
+  color: var(--t-dark);
+}
+
+.manual-prose .gear-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.22rem 0.68rem;
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.manual-prose .gear-tag.is-moss { background: #e7f6ec; color: #166534; }
+.manual-prose .gear-tag.is-amber { background: #fef3c7; color: #92400e; }
+.manual-prose .gear-tag.is-gold { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); color: var(--t-gold); }
+.manual-prose .gear-tag.is-neutral { background: var(--t-alt); color: var(--t-ink); }
+
+.manual-prose .gear-card h3 {
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.manual-prose .gear-card.is-critical h3 {
+  color: #ffffff;
+}
+
+.manual-prose .gear-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--t-slate);
+  flex: 1;
+}
+
+.manual-prose .gear-card.is-critical p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.manual-prose .gear-card.is-critical strong {
+  color: #ffffff;
+}
+
+.manual-prose a.gear-link {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  width: fit-content;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--t-accent);
+  text-decoration: none;
+}
+
+.manual-prose a.gear-link:hover {
+  text-decoration: underline;
+}
+
+.manual-prose .gear-card.is-critical a.gear-link {
+  color: var(--t-gold);
+}
+
 .manual-prose .glacial-timeline-container {
   margin-top: 1rem;
   padding: 0.45rem;
