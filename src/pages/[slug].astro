@@ -38,9 +38,9 @@ for (const m of rawBody.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)
   }
 }
 if (data.faqs.length > 0 && !tocHeadings.some((h) => h.slug === 'faq')) {
-  tocHeadings.push({ slug: 'faq', text: 'Frequently Asked Questions' });
+  tocHeadings.push({ slug: 'faq', text: 'FAQs' });
 }
-const limitedToc = tocHeadings.slice(0, 12);
+const limitedToc = tocHeadings.slice(0, 10);
 
 const allDestinations = await getCollection('destinations');
 const allGuides = await getCollection('guides');
@@ -110,91 +110,193 @@ if (data.faqs.length > 0) {
   ogType="article"
   ogImage={data.heroImage}
   jsonLd={jsonLd}
+  overlayHeader={true}
 >
-  <article class="site-container py-10 sm:py-14" data-pagefind-body>
+  <article data-pagefind-body>
     <span class="sr-only" data-pagefind-filter={`type:${data.pillar}`}>{data.pillar}</span>
     <span class="sr-only" data-pagefind-meta="reading">{data.readingMinutes} min read</span>
     <span class="sr-only" data-pagefind-meta="updated">{data.updatedAt}</span>
-    <!-- Breadcrumbs -->
-    <nav data-pagefind-ignore class="mb-6 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-mist bg-paper/85 px-3.5 py-1.5 font-data text-xs text-muted-ink" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-cobalt">Home</a>
-      <span class="opacity-50">/</span>
-      <a href={data.pillar === 'destination' ? '/destinations/' : '/guides/'} class="capitalize hover:text-cobalt">
-        {data.pillar === 'destination' ? 'Destinations' : 'Guides'}
-      </a>
-      <span class="opacity-50">/</span>
-      <span class="truncate font-semibold text-pine">{data.title}</span>
-    </nav>
 
-    <!-- Single aligned 12-col editorial grid (eliminates header/hero overhang over body column) -->
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
-      <div class="min-w-0 space-y-7 lg:col-span-8">
-        <!-- Header -->
-        <header>
-          <h1 data-pagefind-weight="10" class="font-display text-3xl font-bold leading-[1.08] tracking-tight text-pine sm:text-4xl lg:text-[2.65rem]">
+    <!-- FULL-BLEED CINEMATIC GUIDE HERO (Fluid Island floats overhead, scrubbed GSAP parallax) -->
+    <header
+      id="guide-hero"
+      class="topo-dark relative flex min-h-[72dvh] flex-col justify-end overflow-hidden pt-28 pb-12 sm:min-h-[76dvh] sm:pt-36 sm:pb-16 lg:min-h-[80dvh]"
+    >
+      {data.heroImage && (
+        <img
+          id="guide-hero-img"
+          src={data.heroImage}
+          alt={data.heroAlt || data.title}
+          data-pagefind-meta="image[src]"
+          loading="eager"
+          decoding="async"
+          class="absolute inset-0 h-full w-full scale-[1.06] object-cover object-center will-change-transform"
+        />
+      )}
+
+      <!-- Multi-layered atmospheric scrim (guarantees WCAG contrast on every hero photo + harmonizes with active theme) -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0"
+        style="background: linear-gradient(180deg, color-mix(in srgb, var(--t-dark) 62%, rgba(0,0,0,0.36)) 0%, color-mix(in srgb, var(--t-dark) 30%, rgba(0,0,0,0.2)) 36%, color-mix(in srgb, var(--t-dark) 82%, rgba(0,0,0,0.45)) 78%, var(--t-dark) 100%);"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0"
+        style="background: radial-gradient(60% 55% at 15% 85%, color-mix(in srgb, var(--t-accent) 28%, transparent), transparent 65%);"
+      />
+
+      <!-- Hero Content Anchored to Site Container -->
+      <div class="site-container relative z-10">
+        <div class="mx-auto max-w-5xl space-y-5 sm:space-y-6">
+          <!-- Clean Breadcrumb Pill (functional nav, zero eyebrow above H1) -->
+          <nav
+            data-pagefind-ignore
+            data-guide-hero-item
+            aria-label="Breadcrumb"
+            class="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-white/18 bg-black/28 px-3.5 py-1.5 font-data text-xs text-white/80 backdrop-blur-md"
+          >
+            <a href="/" class="hover:text-white">Home</a>
+            <span class="opacity-45">/</span>
+            <a href={data.pillar === 'destination' ? '/destinations/' : '/guides/'} class="capitalize hover:text-white">
+              {data.pillar === 'destination' ? 'Destinations' : 'Guides'}
+            </a>
+            <span class="opacity-45">/</span>
+            <span class="truncate font-semibold text-white">{data.title}</span>
+          </nav>
+
+          <!-- Monumental Editorial Title -->
+          <h1
+            data-pagefind-weight="10"
+            data-guide-hero-item
+            class="max-w-4xl font-display text-[2.25rem] font-bold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.85rem]"
+          >
             {data.title}
           </h1>
 
-          <p data-pagefind-ignore class="mt-3 font-data text-xs text-muted-ink">
-            {data.readingMinutes} min read · {data.wordCount.toLocaleString('en-IN')} words · Updated {data.updatedAt}
-          </p>
-
-          <p data-pagefind-meta="description" data-pagefind-weight="5" class="mt-4 max-w-[65ch] text-base leading-relaxed text-slate-ink sm:text-lg">
+          <!-- Sharp Excerpt / Lead -->
+          <p
+            data-pagefind-meta="description"
+            data-pagefind-weight="5"
+            data-guide-hero-item
+            class="max-w-[58ch] text-base leading-relaxed text-white/85 sm:text-lg lg:text-[1.18rem]"
+          >
             {data.description}
           </p>
 
-          <div data-pagefind-ignore class="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted-ink">
-            <span class="inline-flex items-center gap-2 rounded-full border border-mist bg-paper px-3 py-1.5 font-medium text-pine">
-              <span class="inline-block h-2 w-2 rounded-full bg-moss"></span>
-              By <a href="/about/" class="underline hover:text-cobalt">Travinfo Field Desk</a>
-            </span>
-            {data.mergedFrom.length > 0 && (
-              <span class="rounded-full bg-glacier px-3 py-1.5 font-data text-[11px]">
-                Consolidated with {data.mergedFrom.join(', ')}
+          <!-- Metadata + Jump Action Bar -->
+          <div
+            data-pagefind-ignore
+            data-guide-hero-item
+            class="flex flex-col gap-4 border-t border-white/16 pt-5 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div class="flex flex-wrap items-center gap-2.5 text-xs text-white/82">
+              <span class="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/10 px-3 py-1.5 font-medium text-white backdrop-blur-md">
+                <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-gold)]"></span>
+                By <a href="/about/" class="underline decoration-white/40 underline-offset-2 hover:text-[var(--t-gold)]">Travinfo Field Desk</a>
               </span>
-            )}
+              <span class="rounded-full border border-white/14 bg-white/[0.06] px-3 py-1.5 font-data">
+                {data.readingMinutes} min read
+              </span>
+              <span class="rounded-full border border-white/14 bg-white/[0.06] px-3 py-1.5 font-data">
+                {data.wordCount.toLocaleString('en-IN')} words
+              </span>
+              <span class="rounded-full border border-white/14 bg-white/[0.06] px-3 py-1.5 font-data">
+                Updated {data.updatedAt}
+              </span>
+              {data.mergedFrom.length > 0 && (
+                <span class="rounded-full border border-white/14 bg-white/[0.06] px-3 py-1.5 font-data text-[11px]">
+                  Consolidated with {data.mergedFrom.join(', ')}
+                </span>
+              )}
+            </div>
+
+            <a
+              href="#quick-answer"
+              class="group inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full bg-[var(--t-gold)] py-1.5 pl-5 pr-1.5 text-xs font-bold text-[var(--t-dark)] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
+            >
+              <span>Read Guide</span>
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-black/12 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true">
+                ↓
+              </span>
+            </a>
           </div>
-        </header>
+        </div>
+      </div>
+    </header>
 
-        <!-- Quick Answer above the fold -->
-        <QuickAnswer
-          summary={data.quickAnswer.summary}
-          budgetInr={data.quickAnswer.budgetInr}
-          bestWindow={data.quickAnswer.bestWindow}
-          difficulty={data.quickAnswer.difficulty}
-          skipIf={data.quickAnswer.skipIf}
-          confidence={data.confidence}
-          lastFieldVerified={data.lastFieldVerified}
-        />
-
-        {data.heroImage && (
-          <figure class="rounded-[26px] border border-mist/80 bg-paper/70 p-1.5 shadow-card backdrop-blur-xl">
-            <img
-              src={data.heroImage}
-              alt={data.heroAlt || data.title}
-              data-pagefind-meta="image[src]"
-              class="aspect-[16/9] w-full rounded-[20px] object-cover"
-              loading="eager"
-              decoding="async"
-            />
-          </figure>
+    <!-- FULL-SPREAD EDITORIAL WORKSPACE (No right sidebar — full breathing room!) -->
+    <div id="quick-answer" class="site-container scroll-mt-24 py-10 sm:py-14">
+      <div class="mx-auto max-w-5xl space-y-8 sm:space-y-10">
+        <!-- Floating Sticky Horizontal Chapter Bar (replaces space-stealing right sidebar!) -->
+        {limitedToc.length > 2 && (
+          <nav
+            data-pagefind-ignore
+            aria-label="Guide chapters"
+            class="no-print sticky top-[5.5rem] z-30 rounded-full border border-mist/85 bg-paper/82 p-1.5 shadow-card backdrop-blur-xl sm:top-[6.1rem]"
+          >
+            <div class="flex items-center gap-2">
+              <div
+                class="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+                data-guide-toc
+              >
+                {limitedToc.map((h) => (
+                  <a
+                    href={`#${h.slug}`}
+                    data-toc-link={h.slug}
+                    class="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-ink transition-colors hover:bg-glacier hover:text-pine"
+                  >
+                    {h.text}
+                  </a>
+                ))}
+              </div>
+              <span
+                id="guide-read-pct"
+                class="hidden shrink-0 rounded-full border border-mist bg-glacier px-2.5 py-1 font-data text-[11px] font-bold text-pine sm:inline-flex"
+              >
+                0%
+              </span>
+            </div>
+            <div class="mt-1 h-[2px] w-full overflow-hidden rounded-full bg-mist/60">
+              <div id="guide-read-bar" class="h-full w-0 rounded-full bg-cobalt transition-[width] duration-150"></div>
+            </div>
+          </nav>
         )}
 
-        <!-- Contextual Visual Diagrams & Interactive Islands -->
+        <!-- Quick Answer (now full-spread!) -->
+        <div class="guide-reveal">
+          <QuickAnswer
+            summary={data.quickAnswer.summary}
+            budgetInr={data.quickAnswer.budgetInr}
+            bestWindow={data.quickAnswer.bestWindow}
+            difficulty={data.quickAnswer.difficulty}
+            skipIf={data.quickAnswer.skipIf}
+            confidence={data.confidence}
+            lastFieldVerified={data.lastFieldVerified}
+          />
+        </div>
+
+        <!-- Contextual Visual Diagrams & Interactive Islands (full-spread!) -->
         {matchedDest && (
-          <ElevationProfile name={matchedDest.data.name} stages={matchedDest.data.elevationStages} />
+          <div class="guide-reveal">
+            <ElevationProfile name={matchedDest.data.name} stages={matchedDest.data.elevationStages} />
+          </div>
         )}
 
         {data.slug === 'what-to-wear-for-skiing' && (
-          <LayeringDiagram />
+          <div class="guide-reveal">
+            <LayeringDiagram />
+          </div>
         )}
 
         {data.slug === 'how-long-to-learn-skiing' && (
-          <ProgressionTimeline />
+          <div class="guide-reveal">
+            <ProgressionTimeline />
+          </div>
         )}
 
         {(data.pros?.length || data.cons?.length) && (
-          <div class="grid gap-4 sm:grid-cols-2">
+          <div class="guide-reveal grid gap-4 sm:grid-cols-2">
             {data.pros && data.pros.length > 0 && (
               <div class="rounded-[24px] border border-mist/80 bg-paper/70 p-1.5 shadow-xs backdrop-blur-xl">
                 <div class="h-full rounded-[18px] border border-moss/20 bg-moss-soft/65 p-5 sm:p-6">
@@ -229,49 +331,41 @@ if (data.faqs.length > 0) {
         )}
 
         {data.embedTool === 'cost-calculator' && (
-          <CostCalculator client:visible />
+          <div class="guide-reveal">
+            <CostCalculator client:visible />
+          </div>
         )}
 
         {data.embedTool === 'packing-checklist' && (
-          <PackingChecklist client:visible />
+          <div class="guide-reveal">
+            <PackingChecklist client:visible />
+          </div>
         )}
 
         {data.embedTool === 'compare-matrix' && (
-          <CompareMatrix client:visible destinations={compareDests} />
+          <div class="guide-reveal">
+            <CompareMatrix client:visible destinations={compareDests} />
+          </div>
         )}
 
         {data.embedTool === 'resort-quiz' && (
-          <ResortQuiz client:visible />
+          <div class="guide-reveal">
+            <ResortQuiz client:visible />
+          </div>
         )}
 
         {data.embedTool === 'season-heatmap' && (
-          <div class="topo-dark rounded-[26px] p-5 text-white shadow-float ring-1 ring-inset ring-white/12 sm:p-6">
+          <div class="guide-reveal topo-dark rounded-[26px] p-5 text-white shadow-float ring-1 ring-inset ring-white/12 sm:p-7">
             <SeasonHeatmap variant="dark" />
           </div>
         )}
 
-        <!-- Mobile collapsible TOC -->
-        {limitedToc.length > 2 && (
-          <details data-pagefind-ignore class="rounded-[22px] border border-mist/80 bg-paper/85 p-4 shadow-xs backdrop-blur-lg lg:hidden">
-            <summary class="flex cursor-pointer list-none items-center justify-between font-display text-sm font-bold text-pine">
-              <span>Jump to section ({limitedToc.length})</span>
-              <span class="font-data text-xs text-cobalt">↓</span>
-            </summary>
-            <ul class="mt-3 space-y-2 border-t border-mist pt-3 text-sm">
-              {limitedToc.map((h) => (
-                <li>
-                  <a href={`#${h.slug}`} class="text-slate-ink hover:text-cobalt">{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-
+        <!-- Main Full-Spread Article Body (cards/grids/tables stretch wide, paragraphs keep comfortable reading measure) -->
         <div class="manual-prose max-w-none" set:html={rawBody} />
 
-        <!-- Balanced Operator / Official Directory (fixes single-vendor funnel) -->
+        <!-- Balanced Operator / Official Directory -->
         {showOperators && (
-          <section class="rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+          <section class="guide-reveal rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
             <div class="rounded-[22px] bg-paper p-5 sm:p-7">
               <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-moss">
                 Neutral Reference Directory
@@ -279,10 +373,10 @@ if (data.faqs.length > 0) {
               <h2 class="mt-1 font-display text-2xl font-bold text-pine">
                 Official Institutes, Boards &amp; Disclosed Partners
               </h2>
-              <p class="mt-1.5 text-sm leading-relaxed text-slate-ink">
+              <p class="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-slate-ink">
                 Compare subsidized government options alongside private operators before paying anyone. Referral links are labeled clearly.
               </p>
-              <div class="mt-5 grid gap-3.5 sm:grid-cols-2">
+              <div class="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
                 {operators.map(({ data: op }) => (
                   <div class="flex flex-col justify-between rounded-[18px] border border-mist/80 bg-glacier/55 p-4 transition-colors hover:bg-glacier">
                     <div>
@@ -311,7 +405,7 @@ if (data.faqs.length > 0) {
                     </a>
                   </div>
                 ))}
-                {operators.length % 2 === 1 && (
+                {operators.length % 3 === 2 && (
                   <div class="topo-dark flex flex-col justify-between rounded-[18px] p-4 text-white ring-1 ring-inset ring-white/12">
                     <div>
                       <span class="pill-chip inline-block border border-white/18 bg-white/10 text-[var(--t-gold)]">
@@ -334,9 +428,47 @@ if (data.faqs.length > 0) {
           </section>
         )}
 
+        <!-- Inline Horizontal Planning Tools Strip (replaces old sidebar card!) -->
+        <section data-pagefind-ignore class="no-print guide-reveal rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+          <div class="topo-dark flex flex-col gap-5 rounded-[22px] p-5 text-white ring-1 ring-inset ring-white/12 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-md">
+              <span class="pill-chip inline-block border border-white/18 bg-white/10 text-[var(--t-gold)]">
+                Interactive Tools
+              </span>
+              <h2 class="mt-3 font-display text-xl font-bold text-white sm:text-2xl">
+                Plan this trip in 60 seconds
+              </h2>
+              <p class="mt-1 text-xs leading-relaxed text-white/72">
+                Zero sign-up walls. Built to run fast on mountain 4G.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href="/tools/ski-cost-calculator/"
+                class="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[var(--t-gold)] py-1.5 pl-5 pr-1.5 text-xs font-semibold text-[var(--t-dark)] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
+              >
+                <span>Cost Calculator</span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-black/12 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+              </a>
+              <a
+                href="/tools/packing-checklist/"
+                class="press-tactile inline-flex min-h-[44px] items-center rounded-full border border-white/18 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/18"
+              >
+                Layering Checklist
+              </a>
+              <a
+                href="/tools/resort-finder/"
+                class="press-tactile inline-flex min-h-[44px] items-center rounded-full border border-white/18 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/18"
+              >
+                Play Summit Run
+              </a>
+            </div>
+          </div>
+        </section>
+
         <!-- Structured FAQ Accordion -->
         {data.faqs.length > 0 && (
-          <section id="faq" class="scroll-mt-28 rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+          <section id="faq" class="guide-reveal scroll-mt-40 rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
             <div class="rounded-[22px] bg-paper p-5 sm:p-7">
               <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-cobalt">Common Questions</p>
               <h2 class="mt-1 font-display text-2xl font-bold text-pine">Frequently Asked Questions</h2>
@@ -349,7 +481,7 @@ if (data.faqs.length > 0) {
                         +
                       </span>
                     </summary>
-                    <p class="mt-3 max-w-[65ch] text-sm leading-relaxed text-slate-ink">{faq.a}</p>
+                    <p class="mt-3 max-w-[70ch] text-sm leading-relaxed text-slate-ink">{faq.a}</p>
                   </details>
                 ))}
               </div>
@@ -357,53 +489,54 @@ if (data.faqs.length > 0) {
           </section>
         )}
 
-        <!-- Balanced Neutral Next-Steps & Booking Options (replaces invisible WP booking cards) -->
-        <section data-pagefind-ignore class="no-print rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
-          <div class="rounded-[22px] bg-paper p-5 sm:p-7">
-            <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-moss">Planning Next Steps</p>
-            <h2 class="mt-1 font-display text-xl font-bold text-pine sm:text-2xl">
-              Compare official institutes before booking a private trip
-            </h2>
-            <p class="mt-1.5 max-w-[62ch] text-sm leading-relaxed text-slate-ink">
-              Government courses (IISM, GMVN, ABVIMAS) offer subsidized seats that sell out early. If batches are full or you prefer flexible dates, compare vetted private operators below.
-            </p>
-            <div class="mt-5 flex flex-wrap items-center gap-3">
-              <a
-                href="/compare/"
-                class="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-pine py-1.5 pl-5 pr-1.5 text-xs font-semibold text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
-              >
-                <span>Compare Govt. &amp; Private</span>
-                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/14 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-              </a>
-              <a
-                href="https://olixoratravels.com/"
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                class="press-tactile inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist bg-glacier px-4 text-xs font-semibold text-pine hover:border-cobalt hover:text-cobalt"
-              >
-                <span>Guided Partner (Referral)</span>
-                <span class="text-muted-ink">↗</span>
-              </a>
+        <!-- Balanced Neutral Next-Steps & Winter Brief Split (2-col balanced!) -->
+        <div data-pagefind-ignore class="no-print guide-reveal grid gap-5 lg:grid-cols-12">
+          <section class="rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl lg:col-span-6">
+            <div class="flex h-full flex-col justify-between rounded-[22px] bg-paper p-5 sm:p-6">
+              <div>
+                <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-moss">Planning Next Steps</p>
+                <h2 class="mt-1 font-display text-xl font-bold text-pine">
+                  Compare institutes before booking
+                </h2>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-ink">
+                  Government courses (IISM, GMVN, ABVIMAS) offer subsidized seats. If batches are full or you prefer private dates, compare vetted options side by side.
+                </p>
+              </div>
+              <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                <a
+                  href="/compare/"
+                  class="group inline-flex min-h-[42px] items-center gap-2 rounded-full bg-pine py-1.5 pl-4 pr-1.5 text-xs font-semibold text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
+                >
+                  <span>Compare All</span>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/14 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </a>
+                <a
+                  href="https://olixoratravels.com/"
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  class="press-tactile inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-mist bg-glacier px-4 text-xs font-semibold text-pine hover:border-cobalt hover:text-cobalt"
+                >
+                  <span>Guided Partner (Referral)</span>
+                  <span class="text-muted-ink">↗</span>
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- Working Winter Brief Signup (replaces 17 dead MC4WP "Stay Inspired" cards) -->
-        <section data-pagefind-ignore class="no-print rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
-          <div class="topo-dark rounded-[22px] p-5 text-white ring-1 ring-inset ring-white/12 sm:p-7">
-            <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div class="max-w-md">
+          <section class="rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl lg:col-span-6">
+            <div class="topo-dark flex h-full flex-col justify-between rounded-[22px] p-5 text-white ring-1 ring-inset ring-white/12 sm:p-6">
+              <div>
                 <p class="pill-chip inline-block border border-white/18 bg-white/10 text-[var(--t-gold)]">
                   Winter Brief
                 </p>
-                <h2 class="mt-3 font-display text-xl font-bold text-white sm:text-2xl">
-                  Get snowpack &amp; course window alerts
+                <h2 class="mt-3 font-display text-xl font-bold text-white">
+                  Snowpack &amp; batch alerts
                 </h2>
                 <p class="mt-1 text-xs leading-relaxed text-white/72">
                   One short seasonal note covering Gondola rules, road delays, and IISM batch openings. Zero spam.
                 </p>
               </div>
-              <form id="guide-brief-form" class="flex w-full flex-col gap-2 sm:w-auto sm:min-w-[290px]" novalidate>
+              <form id="guide-brief-form" class="mt-5 flex flex-col gap-2" novalidate>
                 <div class="flex items-center gap-2">
                   <label for="guide-brief-email" class="sr-only">Email address</label>
                   <input
@@ -424,11 +557,11 @@ if (data.faqs.length > 0) {
                 <p id="guide-brief-status" class="min-h-[1rem] font-data text-[11px] text-white/75" role="status" aria-live="polite"></p>
               </form>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <!-- Sources & Affiliate Transparency -->
-        <section class="rounded-[26px] border border-mist/80 bg-paper/70 p-2 backdrop-blur-xl">
+        <section class="guide-reveal rounded-[26px] border border-mist/80 bg-paper/70 p-2 backdrop-blur-xl">
           <div class="rounded-[20px] bg-glacier/75 p-5 text-xs text-slate-ink sm:p-6">
             <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-pine">
               Sources, Verification &amp; Disclosures
@@ -450,7 +583,7 @@ if (data.faqs.length > 0) {
                 ))}
               </ul>
             )}
-            <p class="mt-3.5 leading-relaxed">
+            <p class="mt-3.5 max-w-[75ch] leading-relaxed">
               <strong class="text-pine">Transparency note:</strong> Travinfo is an independent informational publication — not a tour operator. Some links to private agencies (such as Olixora Travels) are referral links labeled <code class="rounded bg-paper px-1 py-0.5 font-data text-[11px]">rel="sponsored"</code>. Read our <a href="/editorial-policy/" class="font-semibold text-cobalt underline">Editorial &amp; Affiliate Policy</a>.
             </p>
             <p class="mt-1.5 text-[11px] text-muted-ink">
@@ -459,99 +592,34 @@ if (data.faqs.length > 0) {
           </div>
         </section>
       </div>
-
-      <!-- Sticky Right Rail (Desktop — flush with article top) -->
-      <aside data-pagefind-ignore class="no-print hidden lg:col-span-4 lg:block">
-        <div class="sticky top-24 space-y-5">
-          {limitedToc.length > 2 && (
-            <div class="rounded-[26px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
-              <div class="rounded-[20px] bg-paper p-5">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-muted-ink">On This Page</p>
-                  <span id="guide-read-pct" class="font-data text-[10px] font-bold text-cobalt">0%</span>
-                </div>
-                <div class="mt-2 h-1 w-full overflow-hidden rounded-full bg-mist/70">
-                  <div id="guide-read-bar" class="h-full w-0 rounded-full bg-cobalt transition-[width] duration-150"></div>
-                </div>
-                <ul class="mt-3 space-y-1 text-sm" data-guide-toc>
-                  {limitedToc.map((h) => (
-                    <li>
-                      <a
-                        href={`#${h.slug}`}
-                        data-toc-link={h.slug}
-                        class="block rounded-lg px-2.5 py-1.5 leading-snug text-slate-ink transition-colors hover:bg-glacier hover:text-pine"
-                      >
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          )}
-
-          <div class="rounded-[26px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
-            <div class="topo-dark rounded-[20px] p-5 text-white ring-1 ring-inset ring-white/12 sm:p-6">
-              <p class="pill-chip inline-block border border-white/18 bg-white/10 text-[var(--t-gold)]">
-                Interactive Tools
-              </p>
-              <h3 class="mt-3 font-display text-lg font-bold text-white">
-                Plan faster in 60 seconds
-              </h3>
-              <p class="mt-1 text-xs leading-relaxed text-white/70">
-                Zero sign-up walls. Built to run fast on mountain 4G.
-              </p>
-              <div class="mt-4 grid gap-2.5">
-                <a
-                  href="/tools/ski-cost-calculator/"
-                  class="group flex min-h-[44px] items-center justify-between rounded-full bg-[var(--t-gold)] py-1.5 pl-5 pr-1.5 text-xs font-semibold text-[var(--t-dark)] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
-                >
-                  <span>Open Cost Calculator</span>
-                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-black/12 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                </a>
-                <a
-                  href="/tools/packing-checklist/"
-                  class="press-tactile flex min-h-[42px] items-center justify-center rounded-full border border-white/18 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/18"
-                >
-                  Layering Checklist
-                </a>
-                <a
-                  href="/tools/resort-finder/"
-                  class="press-tactile flex min-h-[42px] items-center justify-center rounded-full border border-white/18 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/18"
-                >
-                  Play Summit Run Matcher
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </aside>
     </div>
 
-    <!-- Related Manuals -->
+    <!-- Related Manuals (full site-container width) -->
     {relatedGuides.length > 0 && (
-      <section data-pagefind-ignore class="no-print mt-16 border-t border-mist pt-12">
-        <div class="mb-6 flex items-end justify-between gap-4">
-          <h2 class="font-display text-2xl font-bold text-pine sm:text-3xl">Read next</h2>
-          <a
-            href="/guides/"
-            class="press-tactile inline-flex min-h-[38px] items-center rounded-full border border-mist bg-paper px-4 text-xs font-semibold text-pine hover:border-cobalt hover:text-cobalt"
-          >
-            All guides →
-          </a>
-        </div>
-        <div class="grid gap-6 md:grid-cols-3">
-          {relatedGuides.map((g) => (
-            <GuideCard
-              slug={g.data.slug}
-              title={g.data.title}
-              description={g.data.description}
-              pillar={g.data.pillar}
-              readingMinutes={g.data.readingMinutes}
-              lastFieldVerified={g.data.lastFieldVerified}
-              heroImage={g.data.heroImage}
-            />
-          ))}
+      <section data-pagefind-ignore class="no-print site-container pb-16 pt-4 sm:pb-20">
+        <div class="mx-auto max-w-5xl border-t border-mist pt-12">
+          <div class="mb-6 flex items-end justify-between gap-4">
+            <h2 class="font-display text-2xl font-bold text-pine sm:text-3xl">Read next</h2>
+            <a
+              href="/guides/"
+              class="press-tactile inline-flex min-h-[38px] items-center rounded-full border border-mist bg-paper px-4 text-xs font-semibold text-pine hover:border-cobalt hover:text-cobalt"
+            >
+              All guides →
+            </a>
+          </div>
+          <div class="grid gap-6 md:grid-cols-3">
+            {relatedGuides.map((g) => (
+              <GuideCard
+                slug={g.data.slug}
+                title={g.data.title}
+                description={g.data.description}
+                pillar={g.data.pillar}
+                readingMinutes={g.data.readingMinutes}
+                lastFieldVerified={g.data.lastFieldVerified}
+                heroImage={g.data.heroImage}
+              />
+            ))}
+          </div>
         </div>
       </section>
     )}
@@ -559,11 +627,84 @@ if (data.faqs.length > 0) {
 </BaseLayout>
 
 <script>
-  // Sticky TOC scroll-spy + reading progress bar
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Cinematic Hero Mount Entrance + Scrubbed Parallax Depth
+  const heroItems = document.querySelectorAll<HTMLElement>('[data-guide-hero-item]');
+  const heroImg = document.getElementById('guide-hero-img');
+  const heroEl = document.getElementById('guide-hero');
+
+  if (!reduced) {
+    if (heroItems.length > 0) {
+      gsap.fromTo(
+        heroItems,
+        { opacity: 0, y: 26 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.78,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+    }
+
+    if (heroImg && heroEl) {
+      gsap.fromTo(
+        heroImg,
+        { yPercent: 0, scale: 1.04 },
+        {
+          yPercent: 14,
+          scale: 1.1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroEl,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        }
+      );
+    }
+
+    // 2. Smooth Batched ScrollTrigger Reveals inside full-spread guide body
+    const revealTargets = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '.guide-reveal, .manual-prose .table-scroll, .manual-prose figure:not(.wp-block-table), .manual-prose .glacial-profiler-plaque, .manual-prose .glacial-dest-card, .manual-prose .progress-card, .manual-prose .custom-premium-card, .manual-prose .factor-card, .manual-prose .gulmarg-card, .manual-prose .final-thoughts-box'
+      )
+    );
+
+    if (revealTargets.length > 0) {
+      gsap.set(revealTargets, { opacity: 0, y: 22 });
+      ScrollTrigger.batch(revealTargets, {
+        start: 'top 88%',
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            duration: 0.62,
+            stagger: 0.06,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          });
+        },
+      });
+    }
+  }
+
+  // 3. Horizontal Chapter Bar Scroll-Spy + Reading Progress Hairline
   const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const tocScroller = document.querySelector<HTMLElement>('[data-guide-toc]');
   const readBar = document.getElementById('guide-read-bar');
   const readPct = document.getElementById('guide-read-pct');
-  const prose = document.querySelector<HTMLElement>('article');
+  const articleEl = document.querySelector<HTMLElement>('article');
 
   if (tocLinks.length > 0) {
     const targets = tocLinks
@@ -573,9 +714,13 @@ if (data.faqs.length > 0) {
     const setActive = (id: string) => {
       for (const a of tocLinks) {
         const active = a.dataset.tocLink === id;
-        a.classList.toggle('bg-glacier', active);
-        a.classList.toggle('font-semibold', active);
-        a.classList.toggle('text-pine', active);
+        a.classList.toggle('bg-pine', active);
+        a.classList.toggle('text-white', active);
+        a.classList.toggle('text-slate-ink', !active);
+        if (active && tocScroller) {
+          const left = a.offsetLeft - tocScroller.clientWidth / 2 + a.offsetWidth / 2;
+          tocScroller.scrollTo({ left: Math.max(0, left), behavior: reduced ? 'auto' : 'smooth' });
+        }
       }
     };
 
@@ -586,16 +731,16 @@ if (data.faqs.length > 0) {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]?.target?.id) setActive(visible[0].target.id);
       },
-      { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
+      { rootMargin: '-22% 0px -65% 0px', threshold: 0 }
     );
     targets.forEach((t) => observer.observe(t.el));
     if (targets[0]) setActive(targets[0].el.id);
   }
 
-  if (readBar && readPct && prose) {
+  if (readBar && readPct && articleEl) {
     const updateProgress = () => {
-      const rect = prose.getBoundingClientRect();
-      const total = Math.max(1, prose.offsetHeight - window.innerHeight * 0.7);
+      const rect = articleEl.getBoundingClientRect();
+      const total = Math.max(1, articleEl.offsetHeight - window.innerHeight * 0.75);
       const pct = Math.max(0, Math.min(100, Math.round(((-rect.top) / total) * 100)));
       readBar.style.width = `${pct}%`;
       readPct.textContent = `${pct}%`;
@@ -604,7 +749,7 @@ if (data.faqs.length > 0) {
     updateProgress();
   }
 
-  // Guide Winter Brief signup form (uses trailing-slash /api/subscribe/)
+  // 4. Guide Winter Brief signup form (uses trailing-slash /api/subscribe/)
   const briefForm = document.getElementById('guide-brief-form') as HTMLFormElement | null;
   const briefStatus = document.getElementById('guide-brief-status');
   const briefEmail = document.getElementById('guide-brief-email') as HTMLInputElement | null;

@@ -880,7 +880,16 @@
 }
 
 .manual-prose p {
-  max-width: 72ch;
+  max-width: 74ch;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .manual-prose p + p {
@@ -907,7 +916,7 @@
   margin-bottom: 0.75rem;
   padding-top: 1.35rem;
   border-top: 1px solid var(--t-mist);
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: 9.75rem;
 }
 
 .manual-prose h3 {
@@ -916,7 +925,7 @@
   line-height: 1.28;
   margin-top: 1.85rem;
   margin-bottom: 0.45rem;
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: 9.75rem;
 }
 
 .manual-prose h4 {
