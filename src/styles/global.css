@@ -459,6 +459,45 @@
   z-index: -5;
 }
 
+/* Interactive Destination Stage cross-fade layers */
+.dest-stage-img {
+  opacity: 0;
+  transform: scale(1.045);
+  filter: blur(3px);
+  transition: opacity 520ms var(--ease-spring), transform 780ms var(--ease-spring), filter 460ms var(--ease-spring);
+  pointer-events: none;
+}
+
+.dest-stage-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+}
+
+.dest-stage-panel {
+  display: none;
+}
+
+.dest-stage-panel.is-active {
+  display: flex;
+}
+
+.stage-rail-btn .stage-active-bar {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.stage-rail-btn.is-active {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--t-accent);
+  background-color: var(--t-card);
+}
+
+.stage-rail-btn.is-active .stage-active-bar {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
 /* ============================================================================
    HERO LAYERS, KEN BURNS, MARQUEE, REVEALS & TOOL DECK TABS
    ============================================================================ */

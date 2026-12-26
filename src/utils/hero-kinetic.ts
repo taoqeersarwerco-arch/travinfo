@@ -436,4 +436,80 @@ export function initHeroKinetic() {
       });
     }
   });
+
+  // ---------------------------------------------------------------------------
+  // 6. INTERACTIVE DESTINATION STAGE (GSAP switch + SVG elevation draw + ScrollTrigger)
+  // ---------------------------------------------------------------------------
+  const stage = document.querySelector<HTMLElement>('[data-dest-stage]');
+  if (stage) {
+    const railBtns = stage.querySelectorAll<HTMLButtonElement>('[data-stage-tab]');
+    const imgs = stage.querySelectorAll<HTMLImageElement>('[data-stage-img]');
+    const panels = stage.querySelectorAll<HTMLElement>('[data-stage-panel]');
+
+    const activateDest = (slug: string) => {
+      railBtns.forEach((btn) => {
+        const active = btn.dataset.stageTab === slug;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      imgs.forEach((img) => {
+        img.classList.toggle('is-active', img.dataset.stageImg === slug);
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.stagePanel === slug;
+        panel.classList.toggle('is-active', active);
+        if (active && !prefersReduce) {
+          gsap.fromTo(
+            panel.querySelectorAll(':scope > div'),
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.44, stagger: 0.06, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
+          );
+          const spark = panel.querySelector<SVGPathElement>('.stage-spark-line');
+          if (spark && typeof spark.getTotalLength === 'function') {
+            const len = spark.getTotalLength();
+            gsap.fromTo(
+              spark,
+              { strokeDasharray: len, strokeDashoffset: len },
+              { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out', overwrite: 'auto' }
+            );
+          }
+        }
+      });
+    };
+
+    railBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.stageTab) activateDest(btn.dataset.stageTab);
+      });
+      if (finePointer) {
+        btn.addEventListener('mouseenter', () => {
+          if (btn.dataset.stageTab && !btn.classList.contains('is-active')) {
+            activateDest(btn.dataset.stageTab);
+          }
+        });
+      }
+    });
+
+    if (!prefersReduce) {
+      const atlasHeader = document.querySelector('[data-atlas-header]');
+      if (atlasHeader) {
+        gsap.from(atlasHeader, {
+          y: 24,
+          opacity: 0,
+          duration: 0.68,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '#destination-atlas', start: 'top 82%', once: true },
+        });
+      }
+      gsap.from(stage.querySelectorAll('.stage-rail-btn'), {
+        x: 22,
+        opacity: 0,
+        duration: 0.56,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: stage, start: 'top 82%', once: true },
+      });
+    }
+  }
 }
