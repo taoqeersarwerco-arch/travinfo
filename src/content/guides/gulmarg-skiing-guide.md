@@ -282,27 +282,61 @@ Gentle base meadows steps from resort hotels with slow Poma and baby lifts — a
 
 <div class="glacial-transit-section">
 
-<!-- Heading -->
-<div>
+<div class="transit-head">
 <h2 id="transit-logistics-to-gulmarg">Transit &amp; Logistics to Gulmarg</h2>
-<p>How to reach Kashmir’s premier high-altitude ski field.</p>
+<p>Fly into <strong>Srinagar International Airport (SXR)</strong>, then drive <strong>~56 km (35 mi, 2–2.5 hrs)</strong> via Tangmarg — switching to snow-chained 4×4 taxis on the final 13 km climb during heavy snowfall.</p>
 </div>
 
-<p>
-Traveling to Gulmarg requires flying into Srinagar International Airport. Most travelers then book a winter taxi for the scenic 60 km drive to the base resort.
-</p>
+<!-- Ordered 3-Leg Route Stepper (semantic <ol> for AEO/AI Overviews) -->
+<ol class="transit-route-grid">
+<li class="transit-leg-card">
+<div class="transit-leg-top">
+<span class="transit-step-num">01</span>
+<span class="transit-leg-meta">1,664 m (5,460 ft)</span>
+</div>
+<h3>Srinagar Airport (SXR)</h3>
+<p>Nearest commercial airport with direct winter flights from Delhi, Mumbai, and Bengaluru. Stock up on INR cash and confirm winter taxi transfers before departing the city.</p>
+</li>
 
-<!-- Subsection 1 -->
-<h4>Winter Road Safety</h4>
-<p>
-During winter storm periods, standard vehicles must stop at Tangmarg to install tire chains. Alternatively, you can hire a local four-wheel-drive vehicle to navigate the final steep ascent safely. Doing so ensures you avoid slipping on slick black ice.
-</p>
+<li class="transit-leg-card">
+<div class="transit-leg-top">
+<span class="transit-step-num">02</span>
+<span class="transit-leg-meta">~43 km (27 mi) · 1h 15m</span>
+</div>
+<h3>Tangmarg Checkpoint</h3>
+<p>Last plains-to-mountain staging town. During active snow or icy road alerts, standard vehicles stop here and local union rules require snow-chained taxis onward.</p>
+</li>
 
-<!-- Subsection 2 -->
-<h4>High-Altitude Currency Tips</h4>
-<p>
-Before leaving Srinagar, withdraw sufficient cash for your trip. Carrying extra cash is highly recommended because high-altitude ATMs in Gulmarg frequently freeze or run out of currency during heavy blizzard weeks. Prepared travelers can secure meals and guides without payment delays.
-</p>
+<li class="transit-leg-card is-peak">
+<div class="transit-leg-top">
+<span class="transit-step-num">03</span>
+<span class="transit-leg-meta">~13 km (8 mi) · 45 min</span>
+</div>
+<h3>Gulmarg Base Resort</h3>
+<p>Steep pine-forest switchbacks climb to <strong>2,650 m (8,694 ft)</strong>. Most ski hotels, rental counters, and nursery bowls sit within a short walk or sled ride of the Gondola base.</p>
+</li>
+</ol>
+
+<!-- Query Fan-Out Practical Logistics Strip (balanced 3-col cards) -->
+<div class="transit-notes-grid">
+<div class="transit-note-card">
+<span class="transit-note-label">Winter Road Safety</span>
+<h4>Chains &amp; Union Rule</h4>
+<p>Keep snow chains or a local 4×4 ready between Tangmarg and Gulmarg during storms. Non-local cabs are routinely turned back on black-ice mornings.</p>
+</div>
+
+<div class="transit-note-card">
+<span class="transit-note-label">Payments</span>
+<h4>Withdraw Cash in Srinagar</h4>
+<p>ATMs in Gulmarg frequently run dry or freeze during blizzard weeks, and UPI drops on weak 4G. Carry enough INR cash for meals, sleds, tips, and local guides.</p>
+</div>
+
+<div class="transit-note-card">
+<span class="transit-note-label">Return Planning</span>
+<h4>Add a Fog &amp; Snow Buffer</h4>
+<p>Morning freezing fog and heavy snowfall regularly delay flights at SXR. Schedule an overnight Srinagar buffer before tight domestic or international connections.</p>
+</div>
+</div>
 
 </div>
 

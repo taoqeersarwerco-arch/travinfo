@@ -1623,7 +1623,176 @@
 .manual-prose .glacial-transit-section,
 .manual-prose .glacial-matrix-wrapper,
 .manual-prose .glacial-takeaways-wrapper {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
+}
+
+/* Remodeled Transit Route Stepper & Practical Notes Grid */
+.manual-prose .transit-head > p {
+  max-width: 74ch;
+  margin-top: 0.45rem;
+  font-size: 1rem;
+  line-height: 1.66;
+  color: var(--t-slate);
+}
+
+.manual-prose ol.transit-route-grid {
+  list-style: none;
+  padding: 0;
+  margin: 1.35rem 0 0;
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .manual-prose ol.transit-route-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.manual-prose .transit-leg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.25rem;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  background: var(--t-card);
+  box-shadow: var(--shadow-card);
+}
+
+.manual-prose .transit-leg-card.is-peak {
+  background-color: var(--t-dark);
+  background-image:
+    radial-gradient(60% 70% at 90% 10%, color-mix(in srgb, var(--t-gold) 20%, transparent), transparent 65%),
+    radial-gradient(50% 60% at 10% 90%, color-mix(in srgb, var(--t-accent) 22%, transparent), transparent 65%);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.manual-prose .transit-leg-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.manual-prose .transit-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--t-alt) 85%, var(--t-card));
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.manual-prose .transit-leg-card.is-peak .transit-step-num {
+  background: var(--t-gold);
+  border-color: transparent;
+  color: var(--t-dark);
+}
+
+.manual-prose .transit-leg-meta {
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--t-muted);
+}
+
+.manual-prose .transit-leg-card.is-peak .transit-leg-meta {
+  color: var(--t-gold);
+}
+
+.manual-prose .transit-leg-card h3 {
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.manual-prose .transit-leg-card.is-peak h3 {
+  color: #ffffff;
+}
+
+.manual-prose .transit-leg-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--t-slate);
+}
+
+.manual-prose .transit-leg-card.is-peak p,
+.manual-prose .transit-leg-card.is-peak strong {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.manual-prose .transit-leg-card.is-peak strong {
+  color: #ffffff;
+}
+
+.manual-prose .transit-notes-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+  margin-top: 0.9rem;
+  padding: 0.45rem;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 88%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 68%, var(--t-card));
+}
+
+@media (min-width: 768px) {
+  .manual-prose .transit-notes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.manual-prose .transit-note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 80%, transparent);
+  background: var(--t-card);
+}
+
+.manual-prose .transit-note-label {
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+}
+
+.manual-prose .transit-note-card h4 {
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.manual-prose .transit-note-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: var(--t-slate);
 }
 
 .manual-prose .glacial-timeline-container {
