@@ -7,63 +7,131 @@ interface Props {
   skipIf: string;
   confidence: 'field-tested' | 'operator-verified' | 'desk-researched';
   lastFieldVerified: string;
+  variant?: 'light' | 'dark';
 }
 
-const { summary, budgetInr, bestWindow, difficulty, skipIf, confidence, lastFieldVerified } = Astro.props;
+const {
+  summary,
+  budgetInr,
+  bestWindow,
+  difficulty,
+  skipIf,
+  confidence,
+  lastFieldVerified,
+  variant = 'light',
+} = Astro.props;
+
+const isDark = variant === 'dark';
 
 const badgeMap = {
-  'field-tested': { label: 'Field-Tested', cls: 'bg-moss-soft text-moss border-moss/25' },
-  'operator-verified': { label: 'Operator-Verified', cls: 'bg-cobalt-soft text-cobalt border-cobalt/25' },
-  'desk-researched': { label: 'Desk-Researched', cls: 'bg-amber-soft text-amber border-amber/30' },
+  'field-tested': {
+    label: 'Field-Tested',
+    light: 'bg-moss-soft text-moss border-moss/25',
+    dark: 'bg-emerald-400/12 text-emerald-300 border-emerald-400/25',
+  },
+  'operator-verified': {
+    label: 'Operator-Verified',
+    light: 'bg-cobalt-soft text-cobalt border-cobalt/25',
+    dark: 'bg-sky-400/12 text-sky-200 border-sky-400/25',
+  },
+  'desk-researched': {
+    label: 'Desk-Researched',
+    light: 'bg-amber-soft text-amber border-amber/30',
+    dark: 'bg-amber-300/12 text-amber-200 border-amber-300/28',
+  },
 };
 const badge = badgeMap[confidence];
 const hasSpecs = Boolean(budgetInr || bestWindow || difficulty);
 ---
 
 <section
-  class="rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl"
+  class:list={[
+    'rounded-[28px] p-2 backdrop-blur-xl',
+    isDark
+      ? 'border border-white/12 bg-white/[0.04] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]'
+      : 'border border-mist/80 bg-paper/70 shadow-card',
+  ]}
   aria-label="Quick Answer Summary"
 >
   <div class:list={['grid gap-2', hasSpecs && 'lg:grid-cols-12 lg:items-stretch']}>
-    <!-- Left 7 Cols: Crisp Light BLUF Answer + Skip If -->
-    <div class:list={['flex flex-col justify-between gap-4 rounded-[22px] bg-paper p-5 sm:p-6', hasSpecs && 'lg:col-span-7']}>
+    <!-- Left 7 Cols: Crisp BLUF Answer + Skip If -->
+    <div
+      class:list={[
+        'flex flex-col justify-between gap-4 rounded-[22px] p-5 sm:p-6',
+        isDark
+          ? 'bg-white/[0.05] text-white ring-1 ring-inset ring-white/10'
+          : 'bg-paper text-pine',
+        hasSpecs && 'lg:col-span-7',
+      ]}
+    >
       <div class="space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="pill-chip bg-cobalt-soft text-cobalt">
+          <span
+            class:list={[
+              'pill-chip',
+              isDark
+                ? 'border border-white/16 bg-white/10 text-[var(--t-gold)]'
+                : 'bg-cobalt-soft text-cobalt',
+            ]}
+          >
             Quick Answer
           </span>
           <div class="flex flex-wrap items-center gap-2">
-            <span class={`rounded-full border px-2.5 py-0.5 font-data text-[10px] font-bold uppercase tracking-wide ${badge.cls}`}>
+            <span class={`rounded-full border px-2.5 py-0.5 font-data text-[10px] font-bold uppercase tracking-wide ${isDark ? badge.dark : badge.light}`}>
               {badge.label}
             </span>
             <time
               datetime={lastFieldVerified}
-              class="font-data text-[11px] text-muted-ink"
+              class:list={['font-data text-[11px]', isDark ? 'text-white/60' : 'text-muted-ink']}
             >
               Checked {lastFieldVerified}
             </time>
           </div>
         </div>
 
-        <p class="text-[1.02rem] font-semibold leading-relaxed text-pine sm:text-[1.08rem]">
+        <p
+          class:list={[
+            'text-[1.02rem] font-semibold leading-relaxed sm:text-[1.08rem]',
+            isDark ? 'text-white' : 'text-pine',
+          ]}
+        >
           {summary}
         </p>
       </div>
 
-      <div class="flex items-start gap-2.5 rounded-[14px] border border-flare/25 bg-flare-soft/75 px-3.5 py-2.5 text-sm text-pine">
-        <span class="mt-0.5 shrink-0 font-data text-[10px] font-bold uppercase tracking-wider text-flare-dark">
+      <div
+        class:list={[
+          'flex items-start gap-2.5 rounded-[14px] border px-3.5 py-2.5 text-sm',
+          isDark
+            ? 'border-amber-300/22 bg-amber-300/[0.08] text-white/88'
+            : 'border-flare/25 bg-flare-soft/75 text-pine',
+        ]}
+      >
+        <span
+          class:list={[
+            'mt-0.5 shrink-0 font-data text-[10px] font-bold uppercase tracking-wider',
+            isDark ? 'text-amber-300' : 'text-flare-dark',
+          ]}
+        >
           Skip if
         </span>
         <span class="leading-snug">{skipIf}</span>
       </div>
     </div>
 
-    <!-- Right 5 Cols: .topo-dark Hairline Spec Sheet (<dl> for humans + AI Overviews) -->
+    <!-- Right 5 Cols: Hairline Spec Sheet (<dl> for humans + AI Overviews) -->
     {hasSpecs && (
-      <dl class="topo-dark flex flex-col justify-center divide-y divide-white/12 rounded-[22px] p-5 text-white ring-1 ring-inset ring-white/12 sm:p-6 lg:col-span-5">
+      <dl
+        class:list={[
+          'flex flex-col justify-center divide-y rounded-[22px] p-5 text-white ring-1 ring-inset sm:p-6 lg:col-span-5',
+          isDark
+            ? 'divide-white/10 bg-black/28 ring-white/10'
+            : 'topo-dark divide-white/12 ring-white/12',
+        ]}
+      >
         {budgetInr && (
           <div class="flex items-baseline justify-between gap-4 pb-3.5">
-            <dt class="shrink-0 font-data text-[10px] font-bold uppercase tracking-[0.08em] text-white/60">
+            <dt class="shrink-0 font-data text-[10px] font-bold uppercase tracking-[0.08em] text-white/58">
               Est. Budget
             </dt>
             <dd class="text-right font-data text-sm font-bold text-[var(--t-gold)] sm:text-[0.95rem]">
@@ -73,7 +141,7 @@ const hasSpecs = Boolean(budgetInr || bestWindow || difficulty);
         )}
         {bestWindow && (
           <div class:list={['flex items-baseline justify-between gap-4', budgetInr ? 'py-3.5' : 'pb-3.5']}>
-            <dt class="shrink-0 font-data text-[10px] font-bold uppercase tracking-[0.08em] text-white/60">
+            <dt class="shrink-0 font-data text-[10px] font-bold uppercase tracking-[0.08em] text-white/58">
               Peak Window
             </dt>
             <dd class="text-right font-display text-sm font-bold text-white sm:text-[0.95rem]">
@@ -83,7 +151,7 @@ const hasSpecs = Boolean(budgetInr || bestWindow || difficulty);
         )}
         {difficulty && (
           <div class="flex items-baseline justify-between gap-4 pt-3.5">
-            <dt class="shrink-0 font-data text-[10px] font-bold uppercase tracking-[0.08em] text-white/60">
+            <dt class="shrink-0 font-data text-[10px] font-bold uppercase tracking-[0.08em] text-white/58">
               Level
             </dt>
             <dd class="text-right text-sm font-semibold text-white/90">

@@ -1284,47 +1284,62 @@
 }
 
 .manual-prose .glacial-profiler-plaque {
-  margin: 1.5rem 0 2rem;
-  padding: 0.45rem;
-  border-radius: 24px;
-  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
-  background: color-mix(in srgb, var(--t-card) 72%, transparent);
+  margin: 0.75rem 0 2rem;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  background: var(--t-card);
   box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
 
-.manual-prose .profiler-columns,
+.manual-prose .profiler-columns {
+  display: block;
+}
+
 .manual-prose .stats-col {
   display: grid;
-  gap: 0.7rem;
+  grid-template-columns: 1fr;
 }
 
-.manual-prose .stats-col {
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  padding: 0.5rem;
-  border-radius: 18px;
-  background: var(--t-card);
+@media (min-width: 640px) {
+  .manual-prose .stats-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .manual-prose .contour-stat-card {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.9rem 1rem;
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
-  background: color-mix(in srgb, var(--t-alt) 60%, var(--t-card));
+  gap: 0.9rem;
+  padding: 1.15rem 1.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--t-mist) 82%, transparent);
+  background: transparent;
+}
+
+.manual-prose .contour-stat-card:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 640px) {
+  .manual-prose .contour-stat-card {
+    border-bottom: none;
+    border-right: 1px solid color-mix(in srgb, var(--t-mist) 82%, transparent);
+  }
+  .manual-prose .contour-stat-card:last-child {
+    border-right: none;
+  }
 }
 
 .manual-prose .stat-card-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.5rem;
+  height: 2.5rem;
   flex-shrink: 0;
-  border-radius: 12px;
-  background: var(--t-card);
-  border: 1px solid var(--t-mist);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--t-alt) 85%, var(--t-card));
+  border: 1px solid color-mix(in srgb, var(--t-mist) 88%, transparent);
   font-size: 1.15rem;
   line-height: 1;
 }
@@ -1346,34 +1361,78 @@
 
 .manual-prose .stat-card-value {
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--t-ink);
   line-height: 1.25;
   margin-top: 0.15rem;
 }
 
-/* Highlight rule note inside intro (no border-left side accent) */
+/* Balanced 2-Column Editorial Lead + Dark Safety Protocol Callout */
+.manual-prose .glacial-intro-minimalist {
+  display: grid;
+  gap: 1.25rem 2.25rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .manual-prose .glacial-intro-minimalist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.manual-prose .glacial-intro-minimalist > p {
+  max-width: none;
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: var(--t-slate);
+}
+
 .manual-prose .glacial-intro-minimalist > div {
-  margin-top: 1.5rem;
-  padding: 1.1rem 1.3rem;
-  border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--t-gold) 38%, var(--t-mist));
-  background: color-mix(in srgb, var(--t-gold) 12%, var(--t-card));
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  padding: 1.35rem 1.6rem;
+  border-radius: 22px;
+  background-color: var(--t-dark);
+  background-image:
+    radial-gradient(50% 80% at 92% 18%, color-mix(in srgb, var(--t-gold) 18%, transparent), transparent 65%),
+    repeating-radial-gradient(
+      ellipse 120% 70% at 15% 120%,
+      transparent 0,
+      transparent 34px,
+      rgba(255, 255, 255, 0.04) 35px,
+      rgba(255, 255, 255, 0.04) 36px
+    );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow-card);
 }
 
 .manual-prose .glacial-intro-minimalist > div h4 {
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--t-ink);
-  margin-bottom: 0.35rem;
+  color: var(--t-gold);
+  margin: 0 0 0.75rem;
 }
 
 .manual-prose .glacial-intro-minimalist > div p {
-  font-size: 0.94rem;
-  line-height: 1.6;
+  max-width: 78ch;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
   margin: 0;
 }
 

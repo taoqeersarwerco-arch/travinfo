@@ -99,7 +99,7 @@ The resort boasts the highest ski lift in India, accessing pristine backcountry 
 <div>
 <h4>The Avalanche Safety Rule</h4>
 <p>
-Therefore, never venture past the Phase 1 tree line without proper safety equipment and certified local support. For instance, hire a registered avalanche guide and check the daily snow stability reports before taking the Phase 2 Gondola.
+Never venture past the Phase 1 tree line without proper avalanche safety equipment and certified local support. Hire a registered avalanche guide and check daily snow stability reports before riding the Phase 2 Gondola.
 </p>
 </div>
 

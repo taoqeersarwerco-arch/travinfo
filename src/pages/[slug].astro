@@ -241,143 +241,161 @@ if (data.faqs.length > 0) {
       </div>
     </header>
 
-    <!-- FULL-SPREAD EDITORIAL WORKSPACE (No right sidebar — full breathing room!) -->
-    <div id="quick-answer" class="site-container scroll-mt-24 py-10 sm:py-14">
-      <div class="mx-auto max-w-5xl space-y-8 sm:space-y-10">
-        <!-- Floating Sticky Horizontal Chapter Bar (clipped inner progress hairline, zero corner leak!) -->
-        {limitedToc.length > 2 && (
-          <nav
-            data-pagefind-ignore
-            aria-label="Guide chapters"
-            class="no-print sticky top-[5.5rem] z-30 overflow-hidden rounded-[22px] border border-mist/85 bg-paper/84 shadow-card backdrop-blur-xl sm:top-[6.1rem]"
-          >
-            <div class="flex items-center gap-2 px-2 py-1.5">
-              <div
-                class="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
-                data-guide-toc
-              >
-                {limitedToc.map((h) => (
-                  <a
-                    href={`#${h.slug}`}
-                    data-toc-link={h.slug}
-                    class="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-ink transition-colors hover:bg-glacier hover:text-pine"
-                  >
-                    {h.text}
-                  </a>
-                ))}
-              </div>
-              <span
-                id="guide-read-pct"
-                class="hidden shrink-0 rounded-full border border-mist bg-glacier px-2.5 py-1 font-data text-[11px] font-bold tabular-nums text-pine sm:inline-flex"
-              >
-                0%
-              </span>
-            </div>
-            <div class="h-[2.5px] w-full bg-mist/45">
-              <div id="guide-read-bar" class="h-full w-0 bg-cobalt transition-[width] duration-150"></div>
-            </div>
-          </nav>
-        )}
+    <!-- CONTINUOUS DARK ALPINE BRIEFING BAND (flows seamlessly out of hero — zero sharp white cliff!) -->
+    <section
+      id="quick-answer"
+      class="relative scroll-mt-24 overflow-hidden pb-16 pt-2 text-white sm:pb-24 sm:pt-4"
+      style="background-color: var(--t-dark); background-image: radial-gradient(55% 45% at 86% 18%, color-mix(in srgb, var(--t-accent) 20%, transparent), transparent 65%), radial-gradient(45% 40% at 12% 82%, color-mix(in srgb, var(--t-gold) 10%, transparent), transparent 65%);"
+    >
+      <div class="site-container relative z-10">
+        <div class="mx-auto max-w-5xl space-y-6 sm:space-y-8">
+          <!-- Executive Brief (dark smoked-glass Double-Bezel split) -->
+          <div class="guide-reveal">
+            <QuickAnswer
+              summary={data.quickAnswer.summary}
+              budgetInr={data.quickAnswer.budgetInr}
+              bestWindow={data.quickAnswer.bestWindow}
+              difficulty={data.quickAnswer.difficulty}
+              skipIf={data.quickAnswer.skipIf}
+              confidence={data.confidence}
+              lastFieldVerified={data.lastFieldVerified}
+              variant="dark"
+            />
+          </div>
 
-        <!-- Quick Answer (now full-spread!) -->
-        <div class="guide-reveal">
-          <QuickAnswer
-            summary={data.quickAnswer.summary}
-            budgetInr={data.quickAnswer.budgetInr}
-            bestWindow={data.quickAnswer.bestWindow}
-            difficulty={data.quickAnswer.difficulty}
-            skipIf={data.quickAnswer.skipIf}
-            confidence={data.confidence}
-            lastFieldVerified={data.lastFieldVerified}
-          />
+          <!-- Dark Elevation Instrument (seamless on dark alpine surface!) -->
+          {matchedDest && (
+            <div class="guide-reveal rounded-[28px] border border-white/12 bg-white/[0.04] p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+              <ElevationProfile name={matchedDest.data.name} stages={matchedDest.data.elevationStages} variant="dark" />
+            </div>
+          )}
+
+          <!-- Key Strengths & Honest Trade-Offs (dark frosted glass cards!) -->
+          {(data.pros?.length || data.cons?.length) && (
+            <div class="guide-reveal grid gap-4 sm:grid-cols-2">
+              {data.pros && data.pros.length > 0 && (
+                <div class="rounded-[26px] border border-white/12 bg-white/[0.03] p-2 backdrop-blur-xl">
+                  <div class="h-full rounded-[20px] border border-emerald-400/20 bg-emerald-400/[0.07] p-5 sm:p-6">
+                    <p class="pill-chip inline-block border border-emerald-400/25 bg-emerald-400/12 text-emerald-300">
+                      Key Strengths
+                    </p>
+                    <ul class="mt-3.5 space-y-2.5 text-sm leading-snug text-white/86">
+                      {data.pros.map((item) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/16 text-xs font-bold text-emerald-300" aria-hidden="true">+</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+              {data.cons && data.cons.length > 0 && (
+                <div class="rounded-[26px] border border-white/12 bg-white/[0.03] p-2 backdrop-blur-xl">
+                  <div class="h-full rounded-[20px] border border-rose-400/20 bg-rose-400/[0.07] p-5 sm:p-6">
+                    <p class="pill-chip inline-block border border-rose-400/25 bg-rose-400/12 text-rose-200">
+                      Honest Trade-Offs
+                    </p>
+                    <ul class="mt-3.5 space-y-2.5 text-sm leading-snug text-white/86">
+                      {data.cons.map((item) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-400/16 text-xs font-bold text-rose-300" aria-hidden="true">−</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
+      </div>
+    </section>
 
-        <!-- Contextual Visual Diagrams & Interactive Islands (full-spread!) -->
-        {matchedDest && (
-          <div class="guide-reveal rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
-            <ElevationProfile name={matchedDest.data.name} stages={matchedDest.data.elevationStages} variant="dark" />
-          </div>
-        )}
-
-        {data.slug === 'what-to-wear-for-skiing' && (
-          <div class="guide-reveal">
-            <LayeringDiagram />
-          </div>
-        )}
-
-        {data.slug === 'how-long-to-learn-skiing' && (
-          <div class="guide-reveal">
-            <ProgressionTimeline />
-          </div>
-        )}
-
-        {(data.pros?.length || data.cons?.length) && (
-          <div class="guide-reveal grid gap-4 sm:grid-cols-2">
-            {data.pros && data.pros.length > 0 && (
-              <div class="rounded-[24px] border border-mist/80 bg-paper/70 p-1.5 shadow-xs backdrop-blur-xl">
-                <div class="h-full rounded-[18px] border border-moss/20 bg-moss-soft/65 p-5 sm:p-6">
-                  <p class="pill-chip inline-block bg-moss/12 text-moss">Key Strengths</p>
-                  <ul class="mt-3 space-y-2 text-sm leading-snug text-slate-ink">
-                    {data.pros.map((item) => (
-                      <li class="flex items-start gap-2">
-                        <span class="mt-0.5 shrink-0 font-bold text-moss" aria-hidden="true">+</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+    <!-- LIGHT EDITORIAL FIELD-MANUAL SHEET (soft architectural rise out of dark alpine band) -->
+    <div class="relative z-10 -mt-8 rounded-t-[34px] bg-snow shadow-[0_-24px_60px_-16px_rgba(0,0,0,0.28)] sm:-mt-10 sm:rounded-t-[48px]">
+      <div class="site-container py-10 sm:py-14">
+        <div class="mx-auto max-w-5xl space-y-8 sm:space-y-10">
+          <!-- Floating Sticky Horizontal Chapter Bar (clipped inner progress hairline, zero corner leak!) -->
+          {limitedToc.length > 2 && (
+            <nav
+              data-pagefind-ignore
+              aria-label="Guide chapters"
+              class="no-print sticky top-[5.5rem] z-30 overflow-hidden rounded-[22px] border border-mist/85 bg-paper/86 shadow-card backdrop-blur-xl sm:top-[6.1rem]"
+            >
+              <div class="flex items-center gap-2 px-2 py-1.5">
+                <div
+                  class="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+                  data-guide-toc
+                >
+                  {limitedToc.map((h) => (
+                    <a
+                      href={`#${h.slug}`}
+                      data-toc-link={h.slug}
+                      class="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-ink transition-colors hover:bg-glacier hover:text-pine"
+                    >
+                      {h.text}
+                    </a>
+                  ))}
                 </div>
+                <span
+                  id="guide-read-pct"
+                  class="hidden shrink-0 rounded-full border border-mist bg-glacier px-2.5 py-1 font-data text-[11px] font-bold tabular-nums text-pine sm:inline-flex"
+                >
+                  0%
+                </span>
               </div>
-            )}
-            {data.cons && data.cons.length > 0 && (
-              <div class="rounded-[24px] border border-mist/80 bg-paper/70 p-1.5 shadow-xs backdrop-blur-xl">
-                <div class="h-full rounded-[18px] border border-crimson/20 bg-crimson-soft/65 p-5 sm:p-6">
-                  <p class="pill-chip inline-block bg-crimson/12 text-crimson">Honest Trade-Offs</p>
-                  <ul class="mt-3 space-y-2 text-sm leading-snug text-slate-ink">
-                    {data.cons.map((item) => (
-                      <li class="flex items-start gap-2">
-                        <span class="mt-0.5 shrink-0 font-bold text-crimson" aria-hidden="true">−</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div class="h-[2.5px] w-full bg-mist/45">
+                <div id="guide-read-bar" class="h-full w-0 bg-cobalt transition-[width] duration-150"></div>
               </div>
-            )}
-          </div>
-        )}
+            </nav>
+          )}
 
-        {data.embedTool === 'cost-calculator' && (
-          <div class="guide-reveal">
-            <CostCalculator client:visible />
-          </div>
-        )}
+          {data.slug === 'what-to-wear-for-skiing' && (
+            <div class="guide-reveal">
+              <LayeringDiagram />
+            </div>
+          )}
 
-        {data.embedTool === 'packing-checklist' && (
-          <div class="guide-reveal">
-            <PackingChecklist client:visible />
-          </div>
-        )}
+          {data.slug === 'how-long-to-learn-skiing' && (
+            <div class="guide-reveal">
+              <ProgressionTimeline />
+            </div>
+          )}
 
-        {data.embedTool === 'compare-matrix' && (
-          <div class="guide-reveal">
-            <CompareMatrix client:visible destinations={compareDests} />
-          </div>
-        )}
+          {data.embedTool === 'cost-calculator' && (
+            <div class="guide-reveal">
+              <CostCalculator client:visible />
+            </div>
+          )}
 
-        {data.embedTool === 'resort-quiz' && (
-          <div class="guide-reveal">
-            <ResortQuiz client:visible />
-          </div>
-        )}
+          {data.embedTool === 'packing-checklist' && (
+            <div class="guide-reveal">
+              <PackingChecklist client:visible />
+            </div>
+          )}
 
-        {data.embedTool === 'season-heatmap' && (
-          <div class="guide-reveal topo-dark rounded-[26px] p-5 text-white shadow-float ring-1 ring-inset ring-white/12 sm:p-7">
-            <SeasonHeatmap variant="dark" />
-          </div>
-        )}
+          {data.embedTool === 'compare-matrix' && (
+            <div class="guide-reveal">
+              <CompareMatrix client:visible destinations={compareDests} />
+            </div>
+          )}
 
-        <!-- Main Full-Spread Article Body (cards/grids/tables stretch wide, paragraphs keep comfortable reading measure) -->
-        <div class="manual-prose max-w-none" set:html={rawBody} />
+          {data.embedTool === 'resort-quiz' && (
+            <div class="guide-reveal">
+              <ResortQuiz client:visible />
+            </div>
+          )}
+
+          {data.embedTool === 'season-heatmap' && (
+            <div class="guide-reveal topo-dark rounded-[26px] p-5 text-white shadow-float ring-1 ring-inset ring-white/12 sm:p-7">
+              <SeasonHeatmap variant="dark" />
+            </div>
+          )}
+
+          <!-- Main Full-Spread Article Body (cards/grids/tables stretch wide, intro paragraphs balance cleanly) -->
+          <div class="manual-prose max-w-none" set:html={rawBody} />
 
         <!-- Balanced Operator / Official Directory -->
         {showOperators && (
@@ -607,10 +625,10 @@ if (data.faqs.length > 0) {
             </p>
           </div>
         </section>
+        </div>
       </div>
-    </div>
 
-    <!-- Related Manuals (full site-container width) -->
+    <!-- Related Manuals (full site-container width inside light sheet) -->
     {relatedGuides.length > 0 && (
       <section data-pagefind-ignore class="no-print site-container pb-16 pt-4 sm:pb-20">
         <div class="mx-auto max-w-5xl border-t border-mist pt-12">
@@ -639,6 +657,7 @@ if (data.faqs.length > 0) {
         </div>
       </section>
     )}
+    </div>
   </article>
 </BaseLayout>
 
