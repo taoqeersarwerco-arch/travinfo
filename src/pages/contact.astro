@@ -1,90 +1,212 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const topics = [
+  'Rate / Guide Correction',
+  'General Travel Inquiry',
+  'Operator / Institute Submission',
+  'Privacy / Data Request',
+  'Affiliate / Editorial Query',
+];
 ---
 
 <BaseLayout
   title="Contact Travinfo Field Desk"
   description="Send guide corrections, rate sheet updates, safety tips, or partnership inquiries to Travinfo Field Desk in Giridih, Jharkhand, India."
 >
-  <div class="site-container py-12 sm:py-16">
-    <div class="grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-5 space-y-6">
+  <div class="site-container py-10 sm:py-16">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+      <!-- Left 5 Cols: Header + Atmospheric Dark Field Desk Card -->
+      <div class="space-y-6 lg:col-span-5">
         <header>
-          <h1 class="font-display text-4xl font-extrabold text-pine">Get in Touch</h1>
-          <p class="mt-3 text-sm leading-relaxed text-slate-ink">
+          <h1 class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
+            Get in Touch
+          </h1>
+          <p class="mt-3 max-w-[44ch] text-base leading-relaxed text-slate-ink">
             Found an outdated lift pass rate, a winter road advisory change, or a factual error in one of our guides? We welcome sourced corrections.
           </p>
         </header>
 
-        <div class="space-y-3 text-sm">
-          <div class="rounded-[18px] border border-mist bg-paper p-5">
-            <p class="font-data text-[10px] font-bold uppercase tracking-wider text-muted-ink">Email Support</p>
-            <a href="mailto:support@travinfo.fun" class="mt-0.5 block font-display text-lg font-bold text-cobalt hover:underline">
-              support@travinfo.fun
-            </a>
-            <p class="mt-1 text-xs text-muted-ink">Target reply within 24 business hours.</p>
-          </div>
+        <div class="reveal rounded-[28px] border border-mist/80 bg-paper/65 p-2 shadow-card backdrop-blur-xl">
+          <div class="topo-dark space-y-6 rounded-[22px] p-6 text-white ring-1 ring-inset ring-white/12 sm:p-7">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="font-data text-[10px] font-semibold uppercase tracking-[0.08em] text-gold">Email Desk</p>
+                <a
+                  href="mailto:support@travinfo.fun"
+                  class="mt-1 block font-display text-xl font-bold text-white transition-colors hover:text-gold"
+                >
+                  support@travinfo.fun
+                </a>
+                <p class="mt-1 text-xs text-white/65">Target reply within 24 business hours.</p>
+              </div>
+              <button
+                type="button"
+                id="copy-email-btn"
+                data-email="support@travinfo.fun"
+                class="press-tactile shrink-0 cursor-pointer rounded-full border border-white/18 bg-white/10 px-3 py-1.5 font-data text-[11px] font-semibold text-white/90 hover:bg-white/18"
+              >
+                Copy
+              </button>
+            </div>
 
-          <div class="rounded-[18px] border border-mist bg-paper p-5">
-            <p class="font-data text-[10px] font-bold uppercase tracking-wider text-muted-ink">Headquarters</p>
-            <p class="mt-0.5 font-display text-lg font-bold text-pine">Giridih, Jharkhand, India</p>
-            <p class="mt-1 text-xs text-muted-ink">Operating as an independent travel information directory.</p>
+            <div class="border-t border-white/12 pt-5">
+              <p class="font-data text-[10px] font-semibold uppercase tracking-[0.08em] text-white/55">Headquarters</p>
+              <p class="mt-1 font-display text-lg font-bold text-white">Giridih, Jharkhand, India</p>
+              <p class="mt-1 text-xs leading-relaxed text-white/65">
+                Independent Himalayan travel directory — not a tour booking agency.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 border-t border-white/12 pt-5">
+              <a
+                href="/editorial-policy/"
+                class="press-tactile inline-flex min-h-[40px] items-center justify-between rounded-full border border-white/16 bg-white/[0.06] px-4 text-xs font-semibold text-white/85 hover:bg-white/14 hover:text-white"
+              >
+                <span>Editorial Policy</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="/about/"
+                class="press-tactile inline-flex min-h-[40px] items-center justify-between rounded-full border border-white/16 bg-white/[0.06] px-4 text-xs font-semibold text-white/85 hover:bg-white/14 hover:text-white"
+              >
+                <span>About Desk</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="lg:col-span-7">
-        <form id="contact-form" class="space-y-4 rounded-[18px] border border-mist bg-paper p-6 shadow-xs sm:p-7" novalidate>
+      <!-- Right 7 Cols: Double-Bezel Contact Form -->
+      <div class="reveal reveal-delay-1 rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl lg:col-span-7">
+        <form id="contact-form" class="space-y-5 rounded-[22px] bg-paper p-6 sm:p-8" novalidate>
           <input type="text" name="website" id="c-website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-          <div>
-            <label for="c-name" class="mb-1 block text-sm font-semibold text-pine">Full Name</label>
-            <input id="c-name" name="name" type="text" required placeholder="Your name" class="min-h-[44px] w-full rounded-xl border border-mist bg-snow px-3.5 text-sm text-pine focus:border-cobalt focus:outline-none" />
+          <input type="hidden" id="c-topic" name="topic" value={topics[0]} />
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="c-name" class="mb-1.5 block font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">
+                Full Name
+              </label>
+              <input
+                id="c-name"
+                name="name"
+                type="text"
+                required
+                placeholder="Your name"
+                class="min-h-[46px] w-full rounded-2xl border border-mist bg-snow px-4 text-sm text-pine placeholder:text-muted-ink/70 transition-colors focus:border-cobalt focus:bg-paper focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="c-email" class="mb-1.5 block font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">
+                Email Address
+              </label>
+              <input
+                id="c-email"
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="min-h-[46px] w-full rounded-2xl border border-mist bg-snow px-4 text-sm text-pine placeholder:text-muted-ink/70 transition-colors focus:border-cobalt focus:bg-paper focus:outline-none"
+              />
+            </div>
           </div>
 
-          <div>
-            <label for="c-email" class="mb-1 block text-sm font-semibold text-pine">Email Address</label>
-            <input id="c-email" name="email" type="email" required placeholder="you@example.com" class="min-h-[44px] w-full rounded-xl border border-mist bg-snow px-3.5 text-sm text-pine focus:border-cobalt focus:outline-none" />
-          </div>
+          <!-- Tactile Topic Pill Selector -->
+          <fieldset>
+            <legend class="mb-2 block font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">
+              Topic
+            </legend>
+            <div class="flex flex-wrap gap-2">
+              {topics.map((topic, idx) => (
+                <button
+                  type="button"
+                  data-topic-btn={topic}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class={`press-tactile cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
+                    idx === 0
+                      ? 'bg-cobalt text-white shadow-xs'
+                      : 'border border-mist bg-snow text-slate-ink hover:border-ridge hover:text-pine'
+                  }`}
+                >
+                  {topic}
+                </button>
+              ))}
+            </div>
+          </fieldset>
 
           <div>
-            <label for="c-topic" class="mb-1 block text-sm font-semibold text-pine">Topic</label>
-            <select id="c-topic" name="topic" class="min-h-[44px] w-full rounded-xl border border-mist bg-snow px-3.5 text-sm text-pine focus:border-cobalt focus:outline-none">
-              <option>Rate / Guide Correction</option>
-              <option>General Travel Inquiry</option>
-              <option>Operator / Institute Submission</option>
-              <option>Privacy / Data Request</option>
-              <option>Affiliate / Editorial Query</option>
-            </select>
+            <label for="c-msg" class="mb-1.5 block font-data text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-ink">
+              Message
+            </label>
+            <textarea
+              id="c-msg"
+              name="message"
+              rows="5"
+              required
+              placeholder="Share your question, source link, or correction details..."
+              class="w-full rounded-2xl border border-mist bg-snow p-4 text-sm leading-relaxed text-pine placeholder:text-muted-ink/70 transition-colors focus:border-cobalt focus:bg-paper focus:outline-none"
+            ></textarea>
           </div>
 
-          <div>
-            <label for="c-msg" class="mb-1 block text-sm font-semibold text-pine">Message</label>
-            <textarea id="c-msg" name="message" rows="5" required placeholder="Share your question, source link, or correction details..." class="w-full rounded-xl border border-mist bg-snow p-3.5 text-sm text-pine focus:border-cobalt focus:outline-none"></textarea>
-          </div>
-
-          <label class="flex items-start gap-2.5 text-xs text-slate-ink">
-            <input id="c-consent" type="checkbox" required class="mt-0.5 h-4 w-4 accent-cobalt" />
+          <label class="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-slate-ink">
+            <input id="c-consent" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-cobalt" />
             <span>I understand Travinfo uses these details solely to reply to this inquiry per the <a href="/privacy-policy/" class="underline hover:text-cobalt">Privacy Policy</a>.</span>
           </label>
 
-          <button type="submit" class="min-h-[46px] w-full rounded-xl bg-cobalt px-5 text-sm font-bold text-white transition-colors hover:bg-cobalt-dark">
-            Send Message
+          <button
+            type="submit"
+            class="btn-glow group flex min-h-[48px] w-full cursor-pointer items-center justify-between rounded-full py-1.5 pl-6 pr-1.5 text-sm font-semibold active:scale-[0.98]"
+          >
+            <span>Send Message</span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/18 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-[1px]" aria-hidden="true">↗</span>
           </button>
 
-          <p id="contact-status" class="hidden rounded-xl px-4 py-3 text-xs font-medium"></p>
+          <p id="contact-status" class="hidden rounded-2xl px-4 py-3 text-xs font-medium" aria-live="polite"></p>
         </form>
       </div>
     </div>
   </div>
 
   <script>
+    // Copy email shortcut
+    const copyBtn = document.getElementById('copy-email-btn');
+    copyBtn?.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') || 'support@travinfo.fun';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+      } catch {}
+    });
+
+    // Interactive topic pill selector synced to hidden #c-topic input
+    const topicInput = document.getElementById('c-topic') as HTMLInputElement | null;
+    const topicBtns = document.querySelectorAll<HTMLButtonElement>('[data-topic-btn]');
+    topicBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.topicBtn || '';
+        if (topicInput) topicInput.value = val;
+        topicBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = active
+            ? 'press-tactile cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition-all bg-cobalt text-white shadow-xs'
+            : 'press-tactile cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition-all border border-mist bg-snow text-slate-ink hover:border-ridge hover:text-pine';
+        });
+      });
+    });
+
+    // Live /api/contact/ submission
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
     const status = document.getElementById('contact-status');
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = (document.getElementById('c-name') as HTMLInputElement)?.value.trim();
       const email = (document.getElementById('c-email') as HTMLInputElement)?.value.trim();
-      const topic = (document.getElementById('c-topic') as HTMLSelectElement)?.value;
+      const topic = topicInput?.value || 'Rate / Guide Correction';
       const message = (document.getElementById('c-msg') as HTMLTextAreaElement)?.value.trim();
       const consent = (document.getElementById('c-consent') as HTMLInputElement)?.checked;
       const website = (document.getElementById('c-website') as HTMLInputElement)?.value.trim();
@@ -93,7 +215,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       if (!name || !email.includes('@') || message.length < 10 || !consent) {
         if (status) {
           status.textContent = 'Please enter your name, a valid email, a message (10+ characters), and check consent.';
-          status.className = 'rounded-xl bg-crimson-soft px-4 py-3 text-xs font-medium text-crimson';
+          status.className = 'rounded-2xl bg-crimson-soft px-4 py-3 text-xs font-medium text-crimson';
         }
         return;
       }
@@ -109,21 +231,30 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         if (res.ok) {
           if (status) {
             status.textContent = data.message || 'Message sent!';
-            status.className = 'rounded-xl bg-moss-soft px-4 py-3 text-xs font-medium text-moss';
+            status.className = 'rounded-2xl bg-moss-soft px-4 py-3 text-xs font-medium text-moss';
           }
           form.reset();
+          if (topicInput && topicBtns[0]) {
+            topicInput.value = topicBtns[0].dataset.topicBtn || '';
+            topicBtns.forEach((b, i) => {
+              b.setAttribute('aria-pressed', String(i === 0));
+              b.className = i === 0
+                ? 'press-tactile cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition-all bg-cobalt text-white shadow-xs'
+                : 'press-tactile cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition-all border border-mist bg-snow text-slate-ink hover:border-ridge hover:text-pine';
+            });
+          }
         } else if (data.code === 'NOT_CONFIGURED') {
           const subject = encodeURIComponent(`[Travinfo] ${topic} — ${name}`);
           const body = encodeURIComponent(`From: ${name} (${email})\nTopic: ${topic}\n\n${message}`);
           window.location.href = `mailto:support@travinfo.fun?subject=${subject}&body=${body}`;
           if (status) {
             status.textContent = 'Opening your email client to send directly to support@travinfo.fun (add RESEND_API_KEY & MAIL_FROM on Vercel to enable direct submission).';
-            status.className = 'rounded-xl bg-amber-soft px-4 py-3 text-xs font-medium text-amber';
+            status.className = 'rounded-2xl bg-amber-soft px-4 py-3 text-xs font-medium text-amber';
           }
         } else {
           if (status) {
             status.textContent = data.error || 'Could not send message right now. Email support@travinfo.fun directly.';
-            status.className = 'rounded-xl bg-crimson-soft px-4 py-3 text-xs font-medium text-crimson';
+            status.className = 'rounded-2xl bg-crimson-soft px-4 py-3 text-xs font-medium text-crimson';
           }
         }
       } catch {
@@ -132,7 +263,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         window.location.href = `mailto:support@travinfo.fun?subject=${subject}&body=${body}`;
         if (status) {
           status.textContent = 'Opening your email client to send directly to support@travinfo.fun.';
-          status.className = 'rounded-xl bg-moss-soft px-4 py-3 text-xs font-medium text-moss';
+          status.className = 'rounded-2xl bg-moss-soft px-4 py-3 text-xs font-medium text-moss';
         }
       } finally {
         if (btn) btn.disabled = false;
