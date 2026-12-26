@@ -4,7 +4,7 @@ import ElevationProfile from '@/components/diagrams/ElevationProfile.astro';
 import { getCollection } from 'astro:content';
 
 const destinations = (await getCollection('destinations')).sort(
-  (a, b) => b.data.snowReliability - a.data.snowReliability
+  (a, b) => b.data.elevationTopM - a.data.elevationTopM
 );
 ---
 
@@ -12,92 +12,189 @@ const destinations = (await getCollection('destinations')).sort(
   title="Indian Ski Destinations — Elevation, Snow & Honest Trade-Offs"
   description="Compare Gulmarg, Auli, Solang Valley, and Kufri with elevation profiles, typical 6-day INR budgets, best windows, pros, cons, and 'Skip if' verdicts."
 >
-  <div class="site-container py-12 sm:py-16" data-pagefind-body>
-    <header class="max-w-3xl">
-      <h1 class="font-display text-4xl font-extrabold text-pine sm:text-5xl">
-        India’s 4 Major Ski Destinations
-      </h1>
-      <p class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
-        Each valley suits a very different traveler. Compare vertical stages, ground budgets, and honest drawbacks side by side before locking in flights.
-      </p>
+  <div class="site-container py-10 sm:py-16" data-pagefind-body>
+    <!-- Header + Recessed Smooth-Scroll Quick Jump Bar -->
+    <header class="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <h1 class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
+          India’s 4 Major Ski Destinations
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
+          Compare vertical stages, ground budgets, and honest drawbacks side by side before locking in winter flights.
+        </p>
+      </div>
+
+      <nav
+        aria-label="Jump to destination"
+        class="tool-tray inline-flex flex-wrap items-center gap-1 rounded-full p-1.5 w-fit"
+      >
+        {destinations.map(({ data }) => (
+          <a
+            href={`#${data.slug}`}
+            class="press-tactile rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-ink transition-colors hover:bg-paper hover:text-pine hover:shadow-xs whitespace-nowrap"
+          >
+            {data.name}
+            <span class="ml-1 font-data font-normal text-muted-ink">
+              {data.elevationTopM.toLocaleString('en-IN')}m
+            </span>
+          </a>
+        ))}
+      </nav>
     </header>
 
-    <div class="mt-10 space-y-10">
+    <!-- Editorial Showcase Cards (Full-Bleed Cover + Logistics + Dark Elevation Instrument) -->
+    <div class="space-y-10 sm:space-y-14">
       {destinations.map(({ data }) => (
-        <section id={data.slug} class="rounded-[20px] border border-mist bg-paper p-5 shadow-xs sm:p-8">
-          <div class="grid gap-8 lg:grid-cols-12">
-            <div class="lg:col-span-6 space-y-4">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded-full bg-cobalt-soft px-3 py-1 font-data text-[11px] font-bold uppercase text-cobalt">
-                  {data.state}
-                </span>
-                <span class="rounded-full bg-glacier px-3 py-1 font-data text-[11px] font-semibold text-pine">
-                  {data.bestWindow}
-                </span>
-                <span class="rounded-full bg-moss-soft px-3 py-1 font-data text-[11px] font-bold text-moss">
-                  ~₹{data.avgBudget6DayInr.toLocaleString('en-IN')} / 6d
-                </span>
-              </div>
-
-              <h2 class="font-display text-3xl font-extrabold text-pine">{data.name}</h2>
-              <p class="text-sm leading-relaxed text-slate-ink sm:text-base">{data.tagline}</p>
-
-              <dl class="grid gap-2.5 text-xs sm:grid-cols-2">
-                <div class="rounded-xl bg-snow p-3 border border-mist">
-                  <dt class="font-data uppercase text-muted-ink">Nearest Airport</dt>
-                  <dd class="mt-0.5 font-medium text-pine">{data.nearestAirport}</dd>
-                </div>
-                <div class="rounded-xl bg-snow p-3 border border-mist">
-                  <dt class="font-data uppercase text-muted-ink">Lifts</dt>
-                  <dd class="mt-0.5 font-medium text-pine">{data.liftInfrastructure}</dd>
-                </div>
-              </dl>
-
-              <div class="grid gap-3 sm:grid-cols-2">
-                <div class="rounded-xl bg-moss-soft/60 p-3.5 border border-moss/20">
-                  <p class="font-data text-[10px] font-bold uppercase text-moss">Pros</p>
-                  <ul class="mt-1.5 space-y-1 text-xs text-slate-ink">
-                    {data.pros.map((p) => <li>+ {p}</li>)}
-                  </ul>
-                </div>
-                <div class="rounded-xl bg-crimson-soft/60 p-3.5 border border-crimson/20">
-                  <p class="font-data text-[10px] font-bold uppercase text-crimson">Cons</p>
-                  <ul class="mt-1.5 space-y-1 text-xs text-slate-ink">
-                    {data.cons.map((c) => <li>− {c}</li>)}
-                  </ul>
-                </div>
-              </div>
-
-              <p class="rounded-xl border border-flare/25 bg-flare-soft/80 px-3.5 py-2.5 text-xs text-pine">
-                <strong class="font-data uppercase text-flare-dark">Skip if:</strong> {data.skipIf}
-              </p>
-
-              <div class="flex flex-wrap gap-2.5 pt-1">
-                <a
-                  href={`/${data.guideSlug}/`}
-                  class="inline-flex min-h-[42px] items-center rounded-xl bg-cobalt px-4 text-sm font-semibold text-white hover:bg-cobalt-dark"
-                >
-                  Read Full {data.name} Manual →
-                </a>
-                <a
-                  href={`/tools/ski-cost-calculator/?dest=${data.slug}`}
-                  class="inline-flex min-h-[42px] items-center rounded-xl border border-mist bg-snow px-4 text-sm font-semibold text-pine hover:bg-glacier"
-                >
-                  Budget Calculator
-                </a>
-              </div>
-            </div>
-
-            <div class="lg:col-span-6 space-y-4">
+        <section
+          id={data.slug}
+          class="reveal scroll-mt-28 rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl sm:p-2.5"
+        >
+          <div class="overflow-hidden rounded-[22px] bg-paper">
+            <!-- Top Full-Bleed Photographic Hero Banner -->
+            <div class="relative min-h-[290px] overflow-hidden bg-pine sm:min-h-[340px]">
               {data.heroImage && (
                 <img
                   src={data.heroImage}
-                  alt={`${data.name} winter ski terrain`}
+                  alt={`${data.name} winter ski terrain in ${data.state}`}
+                  data-parallax="8"
                   loading="lazy"
-                  class="aspect-[16/9] w-full rounded-[18px] border border-mist object-cover"
+                  decoding="async"
+                  class="absolute inset-x-0 -top-[6%] h-[114%] w-full object-cover will-change-transform"
                 />
               )}
-              <ElevationProfile name={data.name} stages={data.elevationStages} />
+              <div
+                class="pointer-events-none absolute inset-0"
+                style="background: linear-gradient(180deg, rgba(9,15,22,0.42) 0%, rgba(9,15,22,0.12) 38%, rgba(9,15,22,0.82) 84%, rgba(9,15,22,0.94) 100%);"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative z-10 flex h-full min-h-[290px] flex-col justify-between p-5 text-white sm:min-h-[340px] sm:p-8">
+                <!-- Top Chips + 6-Day Budget Glass Pill -->
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="pill-chip border border-white/22 bg-black/38 text-white backdrop-blur-md">
+                      {data.state} · {data.bestWindow}
+                    </span>
+                    {data.govtInstitute && (
+                      <span class="pill-chip border border-white/18 bg-white/12 text-gold backdrop-blur-md">
+                        Govt. Institute
+                      </span>
+                    )}
+                  </div>
+
+                  <div class="rounded-2xl border border-white/18 bg-black/42 px-4 py-2 text-right backdrop-blur-md">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.08em] text-white/65">6-Day Est.</p>
+                    <p class="font-display text-xl font-bold leading-tight text-white font-data">
+                      ₹{data.avgBudget6DayInr.toLocaleString('en-IN')}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Bottom Title, Tagline & Quick Ratings Strip -->
+                <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                  <div class="max-w-xl">
+                    <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+                      {data.name}
+                    </h2>
+                    <p class="mt-2 text-sm leading-relaxed text-white/84 sm:text-base">
+                      {data.tagline}
+                    </p>
+                  </div>
+
+                  <div class="grid shrink-0 grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/16 bg-black/38 px-3 py-2.5 text-center backdrop-blur-md">
+                    <div class="px-3">
+                      <p class="text-[10px] text-white/60">Snow</p>
+                      <p class="font-data text-sm font-bold text-gold">{data.snowReliability}/5</p>
+                    </div>
+                    <div class="px-3">
+                      <p class="text-[10px] text-white/60">Beginner</p>
+                      <p class="font-data text-sm font-bold text-white">{data.beginnerFriendliness}/5</p>
+                    </div>
+                    <div class="px-3">
+                      <p class="text-[10px] text-white/60">Crowd</p>
+                      <p class="text-sm font-bold text-white">{data.crowdLevel}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lower Split: Logistics, Pros/Cons, Skip If & CTAs (left) + Dark Elevation Instrument (right) -->
+            <div class="grid gap-6 p-5 sm:p-7 lg:grid-cols-12 lg:items-stretch">
+              <div class="flex flex-col justify-between gap-5 lg:col-span-6">
+                <div class="space-y-5">
+                  <!-- Clean Hairline Specs Row -->
+                  <dl class="grid gap-4 divide-y divide-mist/75 border-b border-mist/80 pb-5 text-xs sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                    <div>
+                      <dt class="font-data text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-ink">Nearest Airport</dt>
+                      <dd class="mt-1 text-sm font-semibold leading-snug text-pine">{data.nearestAirport}</dd>
+                    </div>
+                    <div class="pt-3 sm:pl-4 sm:pt-0">
+                      <dt class="font-data text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-ink">Lift Infrastructure</dt>
+                      <dd class="mt-1 text-sm font-semibold leading-snug text-pine">{data.liftInfrastructure}</dd>
+                    </div>
+                  </dl>
+
+                  <!-- Balanced Tonal Pros / Cons -->
+                  <div class="grid gap-3.5 sm:grid-cols-2">
+                    <div class="rounded-2xl bg-moss-soft/55 p-4">
+                      <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-moss">Key Strengths</p>
+                      <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-ink">
+                        {data.pros.map((p) => (
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-moss" aria-hidden="true"></span>
+                            <span>{p}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="rounded-2xl bg-crimson-soft/50 p-4">
+                      <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-crimson">Honest Drawbacks</p>
+                      <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-ink">
+                        {data.cons.map((c) => (
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" aria-hidden="true"></span>
+                            <span>{c}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Clean Skip-If Verdict Strip -->
+                  <div class="flex items-start gap-2.5 rounded-2xl border border-amber/22 bg-amber-soft/75 px-4 py-3 text-xs leading-relaxed text-pine">
+                    <span class="mt-0.5 inline-flex shrink-0 items-center gap-1.5 font-data text-[10px] font-bold uppercase tracking-[0.08em] text-amber">
+                      <span class="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true"></span>
+                      Skip if
+                    </span>
+                    <span class="text-slate-ink">{data.skipIf}</span>
+                  </div>
+                </div>
+
+                <!-- Button-in-Button CTA + Secondary Pill -->
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={`/${data.guideSlug}/`}
+                    class="btn-glow group inline-flex min-h-[46px] items-center gap-2.5 rounded-full py-1.5 pl-5 pr-1.5 text-sm font-semibold active:scale-[0.97]"
+                  >
+                    <span>Read {data.name} Manual</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/18 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-[1px]" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                  <a
+                    href={`/tools/ski-cost-calculator/?dest=${data.slug}`}
+                    class="press-tactile inline-flex min-h-[46px] items-center rounded-full border border-mist bg-snow px-5 text-sm font-semibold text-pine hover:border-ridge hover:bg-glacier"
+                  >
+                    Estimate Budget
+                  </a>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <ElevationProfile name={data.name} stages={data.elevationStages} variant="dark" />
+              </div>
             </div>
           </div>
         </section>
