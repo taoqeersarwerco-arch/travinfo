@@ -57,9 +57,13 @@ export function applyTheme(theme: TravelTheme, originEl?: HTMLElement | null) {
   } catch {}
 
   if (!prefersReduce && typeof docAny.startViewTransition === 'function') {
-    docAny.startViewTransition(() => syncDom(theme));
+    docAny.startViewTransition(() => {
+      syncDom(theme);
+      window.dispatchEvent(new CustomEvent('travinfo:themechange', { detail: { theme } }));
+    });
   } else {
     syncDom(theme);
+    window.dispatchEvent(new CustomEvent('travinfo:themechange', { detail: { theme } }));
   }
 
   showThemeToast(theme);

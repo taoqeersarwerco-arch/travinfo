@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ThemeSwitcher from '@/components/ui/ThemeSwitcher.astro';
+import HeroModeDock from '@/components/ui/HeroModeDock.astro';
 import GuideCard from '@/components/ui/GuideCard.astro';
 import SeasonHeatmap from '@/components/diagrams/SeasonHeatmap.astro';
 import CostCalculator from '@/components/islands/CostCalculator';
@@ -72,37 +72,42 @@ const websiteLd = {
   <!-- =========================================================================
        1. CINEMATIC PARALLAX HERO + FLOATING GLASS TELEMETRY CARD
        ========================================================================= -->
-  <section class="relative isolate flex min-h-[86svh] flex-col justify-between overflow-hidden bg-pine text-white">
-    <img
-      src="/images/heroes/trekking-hero.webp"
-      alt="Green and autumn ridge footpath in the Indian Himalayas"
-      data-hero-layer="trekking"
-      class="hero-layer absolute inset-0 -z-20 h-full w-full object-cover"
-      loading="eager"
-      decoding="async"
-    />
-    <img
-      src="/images/migrated/gulmarg-gondola-lift-mountain-kashmir.webp"
-      alt="Gulmarg Gondola crossing sunlit snow slopes in Kashmir"
-      data-hero-layer="ski"
-      class="hero-layer is-active absolute inset-0 -z-20 h-full w-full object-cover"
-      loading="eager"
-      decoding="async"
-    />
-    <img
-      src="/images/heroes/city-hero.webp"
-      alt="Golden-hour cobbled heritage lane in a Himalayan hill town"
-      data-hero-layer="city"
-      class="hero-layer absolute inset-0 -z-20 h-full w-full object-cover"
-      loading="eager"
-      decoding="async"
-    />
+  <section id="kinetic-hero" class="relative isolate flex min-h-[86svh] flex-col justify-between overflow-hidden bg-pine text-white">
+    <!-- Parallax photo stack -->
+    <div data-hero-photos class="absolute inset-0 -z-20 will-change-transform">
+      <img
+        src="/images/heroes/trekking-hero.webp"
+        alt="Green and autumn ridge footpath in the Indian Himalayas"
+        data-hero-layer="trekking"
+        class="hero-layer absolute inset-0 h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+      />
+      <img
+        src="/images/migrated/gulmarg-gondola-lift-mountain-kashmir.webp"
+        alt="Gulmarg Gondola crossing sunlit snow slopes in Kashmir"
+        data-hero-layer="ski"
+        class="hero-layer is-active absolute inset-0 h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+      />
+      <img
+        src="/images/heroes/city-hero.webp"
+        alt="Golden-hour cobbled heritage lane in a Himalayan hill town"
+        data-hero-layer="city"
+        class="hero-layer absolute inset-0 h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
     <div class="absolute inset-0 -z-10" style="background: var(--t-hero-scrim);" aria-hidden="true"></div>
+    <!-- Real Three.js WebGL atmospheric ridge wireframe & world-specific particles -->
+    <canvas id="hero-webgl-canvas" aria-hidden="true"></canvas>
 
     <!-- Main 2-column hero stage -->
     <div class="site-container grid flex-1 items-center gap-10 pb-12 pt-14 lg:grid-cols-12 lg:pt-16">
       <!-- Left: World-synced headline & CTAs -->
-      <div class="lg:col-span-7">
+      <div data-hero-copy class="lg:col-span-7 will-change-transform">
         <!-- Trekking -->
         <div class="mode-panel" data-mode="trekking">
           <span class="pill-chip mb-5 border border-white/20 bg-white/10 text-gold backdrop-blur-md">
@@ -170,9 +175,9 @@ const websiteLd = {
         </div>
       </div>
 
-      <!-- Right: Floating Frosted Glass Telemetry Card (morphs with active world!) -->
+      <!-- Right: Floating Frosted Glass Telemetry Card (3D pointer tilt + morphs with world) -->
       <div class="lg:col-span-5">
-        <div class="glass-dark-card rounded-[20px] p-6 sm:p-7">
+        <div data-hero-telemetry class="glass-dark-card rounded-[20px] p-6 sm:p-7 will-change-transform">
           <div class="mode-panel" data-mode="trekking">
             <div class="flex items-center justify-between border-b border-white/12 pb-3.5">
               <span class="text-xs font-semibold uppercase tracking-[0.08em] text-gold">Field Snapshot</span>
@@ -263,13 +268,17 @@ const websiteLd = {
       </div>
     </div>
 
-    <!-- Bottom interactive theme dock right inside hero -->
-    <div class="border-t border-white/12 bg-black/22 backdrop-blur-md">
-      <div class="site-container flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-xs font-medium text-white/80">
-          Switch the entire atlas palette &amp; atmosphere live:
-        </p>
-        <ThemeSwitcher dark={true} />
+    <!-- Bottom modern glass Mode Dock -->
+    <div data-hero-dock-bar class="border-t border-white/12 bg-black/28 backdrop-blur-md">
+      <div class="site-container flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-2.5 text-xs font-medium text-white/85">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-70"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-gold"></span>
+          </span>
+          <span>Switch the world — morphs palette, terrain mesh, particles &amp; photography live</span>
+        </div>
+        <HeroModeDock />
       </div>
     </div>
   </section>
@@ -548,4 +557,9 @@ const websiteLd = {
       </div>
     </div>
   </section>
+
+  <script>
+    import { initHeroKinetic } from '@/utils/hero-kinetic';
+    initHeroKinetic();
+  </script>
 </BaseLayout>

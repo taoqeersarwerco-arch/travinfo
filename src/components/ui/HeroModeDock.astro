@@ -1,0 +1,65 @@
+<div
+  data-hero-dock
+  class="hero-dock relative grid w-full grid-cols-3 gap-1.5 rounded-2xl border border-white/20 bg-black/35 p-1.5 backdrop-blur-xl shadow-2xl sm:w-auto sm:min-w-[460px]"
+  role="group"
+  aria-label="Switch Himalayan travel world"
+>
+  <!-- GSAP-animated sliding frosted-glow indicator -->
+  <span
+    data-dock-indicator
+    class="pointer-events-none absolute bottom-1.5 top-1.5 left-0 rounded-xl opacity-0 shadow-lg"
+    style="background: linear-gradient(135deg, var(--t-accent) 0%, var(--t-accent-dark) 100%); box-shadow: 0 8px 24px -6px var(--t-accent-glow);"
+    aria-hidden="true"
+  ></span>
+
+  <button
+    type="button"
+    data-theme-btn="trekking"
+    aria-pressed="false"
+    class="press-tactile relative z-10 flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-white/78 transition-colors hover:text-white aria-pressed:text-white sm:px-4"
+  >
+    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/12 ring-1 ring-white/15">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 20l6.5-11 4.5 6.5L17 11l4 9H3z" />
+      </svg>
+    </span>
+    <span class="min-w-0 leading-tight">
+      <span class="block truncate font-display text-xs font-bold sm:text-sm">Trekking</span>
+      <span class="hidden truncate text-[11px] text-white/70 sm:block">Forest &amp; Ridge</span>
+    </span>
+  </button>
+
+  <button
+    type="button"
+    data-theme-btn="ski"
+    aria-pressed="true"
+    class="press-tactile relative z-10 flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-white/78 transition-colors hover:text-white aria-pressed:text-white sm:px-4"
+  >
+    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/12 ring-1 ring-white/15">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+      </svg>
+    </span>
+    <span class="min-w-0 leading-tight">
+      <span class="block truncate font-display text-xs font-bold sm:text-sm">Ski &amp; Snow</span>
+      <span class="hidden truncate text-[11px] text-white/70 sm:block">Powder &amp; Lifts</span>
+    </span>
+  </button>
+
+  <button
+    type="button"
+    data-theme-btn="city"
+    aria-pressed="false"
+    class="press-tactile relative z-10 flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-white/78 transition-colors hover:text-white aria-pressed:text-white sm:px-4"
+  >
+    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/12 ring-1 ring-white/15">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" />
+      </svg>
+    </span>
+    <span class="min-w-0 leading-tight">
+      <span class="block truncate font-display text-xs font-bold sm:text-sm">City Trips</span>
+      <span class="hidden truncate text-[11px] text-white/70 sm:block">Short Escapes</span>
+    </span>
+  </button>
+</div>
