@@ -1,71 +1,189 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const sections = [
+  { id: 'collect', num: '01', label: 'Exact Information We Collect' },
+  { id: 'not-used', num: '02', label: 'How We Do Not Use Your Data' },
+  { id: 'opt-out', num: '03', label: 'Opt-Out & Manual Deletion' },
+  { id: 'external', num: '04', label: 'External Third-Party Links' },
+];
+
+const dataRows = [
+  {
+    feature: 'Packing Checklist',
+    data: 'Checkmark state only',
+    purpose: 'Strictly in your browser’s localStorage — never sent to our servers.',
+    badge: 'Local Only',
+    badgeCls: 'bg-moss-soft text-moss',
+  },
+  {
+    feature: 'Winter Brief Signup',
+    data: 'Email address + explicit consent',
+    purpose: 'Sent via /api/subscribe/ (Resend Audience when enabled) solely for seasonal snow/course advisories with 1-click unsubscribe.',
+    badge: 'Opt-In',
+    badgeCls: 'bg-cobalt-soft text-cobalt',
+  },
+  {
+    feature: 'Contact Desk',
+    data: 'Name, Email, Topic, Message',
+    purpose: 'Sent via /api/contact/ (or your mail client fallback) to support@travinfo.fun solely to respond to your inquiry.',
+    badge: 'Direct Reply',
+    badgeCls: 'bg-glacier text-pine',
+  },
+  {
+    feature: 'Site Analytics',
+    data: 'Anonymous aggregate page views',
+    purpose: 'Privacy-first, cookieless analytics (no advertising profiles or cross-site tracking).',
+    badge: 'Cookieless',
+    badgeCls: 'bg-moss-soft text-moss',
+  },
+];
 ---
 
 <BaseLayout
   title="Privacy Policy"
   description="Plain-English Privacy Policy for travinfo.fun matching the exact fields collected by our forms, browser storage, and cookieless analytics."
 >
-  <div class="site-container py-12 sm:py-16">
-    <div class="max-w-4xl space-y-8">
-    <header>
-      <h1 class="font-display text-4xl font-extrabold text-pine">Privacy Policy</h1>
-      <p class="mt-2 font-data text-xs text-muted-ink">Effective Date: December 26, 2026</p>
+  <div class="site-container space-y-10 py-10 sm:py-16" data-pagefind-body>
+    <!-- Header + Effective Date Pill -->
+    <header class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <h1 class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
+          Privacy Policy
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-slate-ink">
+          Plain-English breakdown matching the exact fields collected by our forms, browser storage, and cookieless analytics on <code class="rounded bg-glacier px-1.5 py-0.5 font-data text-sm text-pine">travinfo.fun</code>.
+        </p>
+      </div>
+      <span class="inline-flex w-fit shrink-0 items-center rounded-full border border-mist bg-paper/90 px-4 py-1.5 font-data text-xs font-semibold text-pine">
+        Effective December 26, 2026
+      </span>
     </header>
 
-    <div class="manual-prose max-w-none">
-      <h2>1. Exact Information We Collect</h2>
-      <p>Unlike legacy forms that contradict legal copy, here is the exact breakdown of every data input on <code>travinfo.fun</code>:</p>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>Data Provided</th>
-              <th>Where Stored / Purpose</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Packing Checklist</td>
-              <td>Checkmark state only</td>
-              <td><strong>Strictly in your browser’s <code>localStorage</code></strong> — never sent to our servers.</td>
-            </tr>
-            <tr>
-              <td>Winter Brief Signup</td>
-              <td>Email address + explicit consent</td>
-              <td>Sent via <code>/api/subscribe/</code> (Resend Audience when enabled) solely for seasonal snow/course advisories with 1-click unsubscribe.</td>
-            </tr>
-            <tr>
-              <td>Contact Desk</td>
-              <td>Name, Email, Topic, Message</td>
-              <td>Sent via <code>/api/contact/</code> (or your mail client fallback) to <code>support@travinfo.fun</code> solely to respond to your inquiry.</td>
-            </tr>
-            <tr>
-              <td>Site Analytics</td>
-              <td>Anonymous aggregate page views</td>
-              <td>Privacy-first, cookieless analytics (no advertising profiles or cross-site tracking).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <!-- Balanced 12-Col Privacy Workspace -->
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <!-- Left 8 Cols: Double-Bezel Privacy Document -->
+      <article class="reveal rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl lg:col-span-8">
+        <div class="divide-y divide-mist/75 rounded-[22px] bg-paper p-6 sm:p-9">
+          <section id="collect" class="scroll-mt-28 pb-8">
+            <div class="flex items-baseline gap-3">
+              <span class="font-data text-xs font-bold text-cobalt">01</span>
+              <h2 class="font-display text-2xl font-bold text-pine">Exact Information We Collect</h2>
+            </div>
+            <p class="mt-3 max-w-[65ch] text-[0.98rem] leading-relaxed text-slate-ink">
+              Unlike legacy forms that contradict legal copy, here is the exact breakdown of every data input on <code class="rounded bg-glacier px-1.5 py-0.5 font-data text-xs text-pine">travinfo.fun</code>:
+            </p>
 
-      <h2>2. How We Do NOT Use Your Data</h2>
-      <ul>
-        <li>We do <strong>not</strong> sell, rent, or trade email addresses or personal details to data brokers or travel agencies.</li>
-        <li>We do <strong>not</strong> transfer your details to affiliate partners such as Olixora Travels — any referral happens only if you actively click an external link.</li>
-      </ul>
+            <div class="mt-5 grid gap-3.5 sm:grid-cols-2">
+              {dataRows.map((row) => (
+                <div class="flex flex-col justify-between rounded-2xl border border-mist/80 bg-snow/75 p-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="font-display text-base font-bold text-pine">{row.feature}</h3>
+                      <span class={`shrink-0 rounded-full px-2.5 py-0.5 font-data text-[10px] font-bold uppercase tracking-[0.05em] ${row.badgeCls}`}>
+                        {row.badge}
+                      </span>
+                    </div>
+                    <p class="mt-2 font-data text-[11px] font-semibold text-cobalt">{row.data}</p>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-ink">{row.purpose}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
 
-      <h2>3. Opt-Out &amp; Manual Deletion</h2>
-      <p>
-        Every newsletter email includes an immediate 1-click unsubscribe link. To request complete deletion of any correspondence or email record, contact <a href="mailto:support@travinfo.fun">support@travinfo.fun</a>.
-      </p>
+          <section id="not-used" class="scroll-mt-28 py-7">
+            <div class="rounded-2xl border border-moss/20 bg-moss-soft/45 p-5 sm:p-6">
+              <div class="flex items-baseline gap-3">
+                <span class="font-data text-xs font-bold text-moss">02</span>
+                <h2 class="font-display text-2xl font-bold text-pine">How We Do NOT Use Your Data</h2>
+              </div>
+              <ul class="mt-4 space-y-2.5 text-[0.95rem] leading-relaxed text-slate-ink">
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-paper text-[11px] font-bold text-moss ring-1 ring-moss/20" aria-hidden="true">✕</span>
+                  <span>We do <strong class="font-semibold text-pine">not</strong> sell, rent, or trade email addresses or personal details to data brokers or travel agencies.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-paper text-[11px] font-bold text-moss ring-1 ring-moss/20" aria-hidden="true">✕</span>
+                  <span>We do <strong class="font-semibold text-pine">not</strong> transfer your details to affiliate partners such as Olixora Travels — any referral happens only if you actively click an external link.</span>
+                </li>
+              </ul>
+            </div>
+          </section>
 
-      <h2>4. External Third-Party Links</h2>
-      <p>
-        Our guides link to official tourism boards, weather services, government ski institutes, and disclosed private operators. Those websites operate under their own privacy policies.
-      </p>
-    </div>
+          <section id="opt-out" class="scroll-mt-28 py-7">
+            <div class="flex items-baseline gap-3">
+              <span class="font-data text-xs font-bold text-cobalt">03</span>
+              <h2 class="font-display text-2xl font-bold text-pine">Opt-Out &amp; Manual Deletion</h2>
+            </div>
+            <p class="mt-3 max-w-[65ch] text-[0.98rem] leading-relaxed text-slate-ink">
+              Every newsletter email includes an immediate 1-click unsubscribe link. To request complete deletion of any correspondence or email record, contact <a href="mailto:support@travinfo.fun" class="font-semibold text-cobalt underline underline-offset-2 hover:text-cobalt-dark">support@travinfo.fun</a>.
+            </p>
+          </section>
+
+          <section id="external" class="scroll-mt-28 pt-7">
+            <div class="flex items-baseline gap-3">
+              <span class="font-data text-xs font-bold text-cobalt">04</span>
+              <h2 class="font-display text-2xl font-bold text-pine">External Third-Party Links</h2>
+            </div>
+            <p class="mt-3 max-w-[65ch] text-[0.98rem] leading-relaxed text-slate-ink">
+              Our guides link to official tourism boards, weather services, government ski institutes, and disclosed private operators. Those websites operate under their own privacy policies.
+            </p>
+          </section>
+        </div>
+      </article>
+
+      <!-- Right 4 Cols: Sticky Index & Policy Suite -->
+      <aside class="space-y-5 lg:sticky lg:top-28 lg:col-span-4">
+        <div class="stage-rail-tray rounded-[24px] p-5">
+          <p class="mb-3 font-data text-[10px] font-bold uppercase tracking-[0.08em] text-muted-ink">
+            On This Page
+          </p>
+          <nav aria-label="Privacy policy sections" class="space-y-1">
+            {sections.map((s) => (
+              <a
+                href={`#${s.id}`}
+                class="flex items-baseline gap-2.5 rounded-xl px-3 py-2 text-sm text-slate-ink transition-colors hover:bg-paper hover:text-pine"
+              >
+                <span class="font-data text-[11px] font-bold text-cobalt">{s.num}</span>
+                <span>{s.label}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="rounded-[26px] border border-mist/80 bg-paper/65 p-2 shadow-card backdrop-blur-xl">
+          <div class="topo-dark space-y-5 rounded-[20px] p-5 text-white ring-1 ring-inset ring-white/12 sm:p-6">
+            <div>
+              <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-gold">
+                Related Standards
+              </p>
+              <div class="mt-3 space-y-1.5 text-sm">
+                <a href="/terms/" class="flex items-center justify-between rounded-xl px-3 py-2 text-white/82 transition-colors hover:bg-white/10 hover:text-white">
+                  <span>Terms of Service</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a href="/editorial-policy/" class="flex items-center justify-between rounded-xl px-3 py-2 text-white/82 transition-colors hover:bg-white/10 hover:text-white">
+                  <span>Editorial Policy</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a href="/about/" class="flex items-center justify-between rounded-xl px-3 py-2 text-white/82 transition-colors hover:bg-white/10 hover:text-white">
+                  <span>About the Desk</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+
+            <a
+              href="/contact/"
+              class="group flex min-h-[44px] w-full items-center justify-between rounded-full bg-[var(--t-gold)] py-1.5 pl-5 pr-1.5 text-xs font-semibold text-[var(--t-dark)] active:scale-[0.98]"
+            >
+              <span>Data Request? Contact Desk</span>
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/12 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-[1px]" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 </BaseLayout>
