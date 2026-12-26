@@ -1978,6 +1978,197 @@
   color: var(--t-gold);
 }
 
+/* Remodeled Takeaways Asymmetric Editorial Bento (Full-width lead + 5/7 split w/ lower-right captionless photo) */
+.manual-prose .takeaways-head p {
+  margin: 0.4rem 0 0;
+  color: var(--t-slate);
+  font-size: 0.96rem;
+  max-width: 60ch;
+}
+
+.manual-prose .takeaways-bento {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+  padding: 0.5rem;
+  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 88%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 68%, var(--t-card));
+}
+
+.manual-prose .takeaway-lead-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.35rem 1.45rem;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: var(--t-card);
+  box-shadow: 0 1px 2px rgba(var(--t-shadow-rgb), 0.04);
+}
+
+@media (min-width: 768px) {
+  .manual-prose .takeaway-lead-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.manual-prose .takeaway-lead-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.manual-prose .takeaway-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--t-alt) 85%, var(--t-card));
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.manual-prose .takeaway-rule-card.is-dark .takeaway-num {
+  background: var(--t-gold);
+  border-color: transparent;
+  color: var(--t-dark);
+}
+
+.manual-prose .takeaway-lead-card h3,
+.manual-prose .takeaway-rule-card h3 {
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.manual-prose .takeaway-rule-card.is-dark h3 {
+  color: #ffffff;
+}
+
+.manual-prose .takeaway-lead-card p,
+.manual-prose .takeaway-rule-card p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--t-slate);
+  max-width: 66ch;
+}
+
+.manual-prose .takeaway-rule-card.is-dark p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.manual-prose .takeaway-chip {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 88%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 75%, var(--t-card));
+  padding: 0.26rem 0.75rem;
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--t-ink);
+  white-space: nowrap;
+}
+
+.manual-prose .takeaway-chip.is-gold {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--t-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.64rem;
+}
+
+.manual-prose .takeaways-split-row {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .manual-prose .takeaways-split-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+  }
+}
+
+.manual-prose .takeaways-stack {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.manual-prose .takeaway-rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: var(--t-card);
+  box-shadow: 0 1px 2px rgba(var(--t-shadow-rgb), 0.04);
+}
+
+.manual-prose .takeaway-rule-card.is-dark {
+  background-color: var(--t-dark);
+  background-image:
+    radial-gradient(60% 70% at 92% 12%, color-mix(in srgb, var(--t-gold) 20%, transparent), transparent 65%),
+    radial-gradient(50% 60% at 10% 88%, color-mix(in srgb, var(--t-accent) 22%, transparent), transparent 65%);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.manual-prose .takeaway-rule-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.manual-prose .takeaways-photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--t-dark);
+  padding: 0.35rem;
+  box-shadow: var(--shadow-card);
+  min-height: 260px;
+}
+
+.manual-prose .takeaways-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 17px;
+  border: none;
+  display: block;
+  transition: transform 650ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.manual-prose .takeaways-photo-card:hover img {
+  transform: scale(1.04);
+}
+
 .manual-prose .glacial-timeline-container {
   margin-top: 1rem;
   padding: 0.45rem;

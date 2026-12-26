@@ -400,57 +400,52 @@ Gentle base meadows steps from resort hotels with slow Poma and baby lifts — a
 
 <div class="glacial-takeaways-wrapper">
 
-<!-- Section Header -->
-<div>
+<div class="takeaways-head">
 <h2 id="gulmarg-takeaways">Gulmarg Takeaways</h2>
-<p>Quick summary checklist of Gulmarg skiing rules.</p>
+<p>Three core rules before locking flights, lifts, or ski batches.</p>
 </div>
 
-<!-- Spacious Vertical Timeline -->
-<div class="glacial-timeline-container">
-
-<!-- Timeline Vertical Dash Line -->
-
-<!-- Takeaway 1 -->
-<div class="timeline-takeaway-item">
-<div class="timeline-marker">
-<span class="marker-dot"></span>
+<!-- Asymmetric Editorial Bento: Full-width rule 01 + 5/7 split with captionless photo in lower-right corner -->
+<div class="takeaways-bento">
+<div class="takeaway-lead-card">
+<div class="takeaway-lead-main">
+<span class="takeaway-num">01</span>
+<div>
+<h3 id="nursery-slopes-for-first-timers">Nursery Slopes for First-Timers</h3>
+<p>Skip the Gondola on day one if you are an absolute beginner. Start on the gentle base nursery bowls and slow Poma lifts until you can stop cleanly in a snowplough.</p>
 </div>
-<div class="timeline-item-content">
-<h3 class="takeaway-title" id="nursery-slopes-for-first-timers">Nursery Slopes for First-Timers</h3>
-<p class="takeaway-desc">Do not take the Gondola to ski if you are an absolute beginner; stick to the base nursery lift lines first.</p>
 </div>
+<span class="takeaway-chip">Base · 2,650 m (8,694 ft)</span>
 </div>
 
-<!-- Takeaway 2 -->
-<div class="timeline-takeaway-item">
-<div class="timeline-marker">
-<span class="marker-dot"></span>
+<div class="takeaways-split-row">
+<div class="takeaways-stack">
+<div class="takeaway-rule-card is-dark">
+<div class="takeaway-rule-top">
+<span class="takeaway-num">02</span>
+<span class="takeaway-chip is-gold">Phase 2 Rule</span>
 </div>
-<div class="timeline-item-content">
-<h3 class="takeaway-title" id="safety-gear-is-mandatory">Safety Gear is Mandatory</h3>
-<p class="takeaway-desc">Always ride with a beacon, shovel, probe, and a certified local avalanche guide in the Phase 2 zone.</p>
-</div>
+<h3 id="safety-gear-is-mandatory">Safety Gear Is Mandatory</h3>
+<p>Never ski off-piste above Phase 1 without a beacon, shovel, probe, and a certified local avalanche guide — ski patrol does not groom backcountry bowls.</p>
 </div>
 
-<!-- Takeaway 3 -->
-<div class="timeline-takeaway-item">
-<div class="timeline-marker">
-<span class="marker-dot"></span>
+<div class="takeaway-rule-card">
+<div class="takeaway-rule-top">
+<span class="takeaway-num">03</span>
+<span class="takeaway-chip">Peak Window</span>
 </div>
-<div class="timeline-item-content">
-<h3 class="takeaway-title" id="mid-winter-booking-is-best">Mid-Winter Booking is Best</h3>
-<p class="takeaway-desc">Secure your accommodation and ski courses in January or February to guarantee the best dry powder snow pack.</p>
+<h3 id="mid-winter-booking-is-best">Mid-Winter Booking Is Best</h3>
+<p>Target mid-January to late February for the most reliable dry powder snowpack, and book JKCCC Gondola tickets up to 60 days ahead online.</p>
 </div>
 </div>
 
+<div class="takeaways-photo-card">
+<img loading="lazy" decoding="async" width="1024" height="576" src="/images/migrated/skiers-loading-gondola-mid-station-gulmarg-1024x576.webp" alt="Skiers loading gear onto the Gondola at Kongdoori mid-station in Gulmarg" class="wp-image-366" />
+</div>
+</div>
 </div>
 
 </div>
-
-<!-- Styles for Waypoint Timeline -->
-
-<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" decoding="async" width="1024" height="576" src="/images/migrated/skiers-loading-gondola-mid-station-gulmarg-1024x576.webp" alt="Skiers loading gear onto the Gondola at Kongdoori mid-station in Gulmarg" class="wp-image-366"   /><figcaption class="wp-element-caption"><em><mark class="has-inline-color">Skiers loading gear onto the Gondola at Kongdoori mid-station in Gulmarg</mark></em></figcaption></figure>
 
 <div class="blog-ending-section">
 
