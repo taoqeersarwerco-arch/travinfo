@@ -1661,13 +1661,134 @@
   display: none;
 }
 
+/* Glacial Matrix Wrapper — Full Dark Green .topo-dark Alpine Card + Fixed Native Table Layout */
+.manual-prose .glacial-matrix-wrapper {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  border-radius: 28px;
+  background-color: var(--t-dark);
+  background-image:
+    radial-gradient(50% 60% at 88% 12%, color-mix(in srgb, var(--t-gold) 18%, transparent), transparent 62%),
+    radial-gradient(45% 55% at 10% 88%, color-mix(in srgb, var(--t-accent) 24%, transparent), transparent 62%),
+    repeating-radial-gradient(
+      ellipse 115% 68% at 72% 108%,
+      transparent 0,
+      transparent 38px,
+      rgba(255, 255, 255, 0.04) 39px,
+      rgba(255, 255, 255, 0.04) 40px
+    );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-float);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (min-width: 640px) {
+  .manual-prose .glacial-matrix-wrapper {
+    padding: 2rem 2.15rem;
+  }
+}
+
+.manual-prose .glacial-matrix-wrapper h2 {
+  border-top: none;
+  padding-top: 0;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  letter-spacing: -0.025em;
+  scroll-margin-top: 9.75rem;
+}
+
+.manual-prose .glacial-matrix-wrapper > div:first-child > p {
+  margin: 0.45rem 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.96rem;
+  max-width: 64ch;
+}
+
+.manual-prose .glacial-matrix-wrapper .table-container {
+  margin-top: 1.4rem;
+}
+
+.manual-prose .glacial-matrix-wrapper .table-scroll {
+  margin: 0;
+  padding: 0.45rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.manual-prose .glacial-matrix-wrapper table {
+  background: rgba(0, 0, 0, 0.24);
+  border-radius: 16px;
+  overflow: hidden;
+  min-width: 640px;
+}
+
+.manual-prose .glacial-matrix-wrapper thead th {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.68);
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
+
+.manual-prose .glacial-matrix-wrapper tbody.matrix-body {
+  display: table-row-group;
+}
+
+.manual-prose .glacial-matrix-wrapper tr.matrix-row {
+  display: table-row;
+  background: transparent;
+  border: none;
+}
+
+.manual-prose .glacial-matrix-wrapper tbody td {
+  padding: 1rem 1.1rem;
+  color: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: middle;
+  font-size: 0.92rem;
+  line-height: 1.48;
+}
+
+.manual-prose .glacial-matrix-wrapper tbody td:first-child {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.manual-prose .glacial-matrix-wrapper tbody td:nth-child(2) {
+  font-family: var(--font-data, var(--font-sans));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--t-gold);
+  white-space: nowrap;
+}
+
+.manual-prose .glacial-matrix-wrapper tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.manual-prose .glacial-matrix-wrapper tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .manual-prose .matrix-pill {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  padding: 0.2rem 0.65rem;
+  padding: 0.24rem 0.72rem;
   font-size: 0.7rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   background: var(--t-alt);
   border: 1px solid var(--t-mist);
   color: var(--t-ink);
@@ -1677,22 +1798,28 @@
 .manual-prose .matrix-pill.level-beginner { background: #e7f6ec; color: #166534; border-color: #bbf7d0; }
 .manual-prose .matrix-pill.level-advanced { background: var(--t-accent-soft); color: var(--t-accent); border-color: color-mix(in srgb, var(--t-accent) 25%, transparent); }
 
-.manual-prose .matrix-body {
-  display: grid;
-  gap: 0.65rem;
-  margin-top: 1rem;
+/* Dark frosted pill variants inside .glacial-matrix-wrapper */
+.manual-prose .glacial-matrix-wrapper .matrix-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
 }
 
-.manual-prose .matrix-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.85rem 1.05rem;
-  border-radius: 14px;
-  border: 1px solid var(--t-mist);
-  background: var(--t-card);
+.manual-prose .glacial-matrix-wrapper .matrix-pill.level-beginner {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #6ee7b7;
+}
+
+.manual-prose .glacial-matrix-wrapper .matrix-pill.level-advanced {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.32);
+  color: #fde68a;
+}
+
+.manual-prose .glacial-matrix-wrapper a {
+  color: var(--t-gold);
+  text-decoration-color: color-mix(in srgb, var(--t-gold) 45%, transparent);
 }
 
 /* --- Archetype B: Dashboard / Stepped Timeline / Progress / Mistakes vs Safety --- */

@@ -238,38 +238,38 @@ Gentle base meadows steps from resort hotels with slow Poma and baby lifts — a
 
 <tr class="matrix-row">
 <td>Gondola Lift Ticket (Phase 1 — Round Trip)</td>
-<td>~₹810 (official JKCCC)</td>
+<td>~₹810</td>
 <td>
 <span class="matrix-pill level-beginner">Intermediate Slopes</span>
 </td>
-<td>Book Online via J&amp;K Tourism</td>
+<td>Book 60 days ahead at <a href="https://etickets.jammukashmircablecar.com/" target="_blank" rel="noopener noreferrer">JKCCC portal</a></td>
 </tr>
 
 <tr class="matrix-row">
 <td>Gondola Lift Ticket (Phase 2 — Round Trip)</td>
-<td>~₹1,010 (official JKCCC)</td>
+<td>~₹1,010</td>
 <td>
 <span class="matrix-pill level-advanced">Advanced Alpine Bowls</span>
 </td>
-<td>Book Online (Weather Dependent)</td>
+<td>Requires Phase 1 ID · Closed 2nd &amp; 4th Mon</td>
 </tr>
 
 <tr class="matrix-row">
 <td>Standard Rental Ski Equipment</td>
-<td>₹1,000 – ₹2,000 per day</td>
+<td>₹1,000 – ₹2,000 / day</td>
 <td>
-<span class="matrix-pill level-beginner">Standard Skis, Boots, Poles</span>
+<span class="matrix-pill level-beginner">Skis, Boots &amp; Poles</span>
 </td>
-<td>Rent at Government Ski Shop</td>
+<td>Base rental shops or govt. ski shop</td>
 </tr>
 
 <tr class="matrix-row">
 <td>Certified Local Instructor / Guide</td>
-<td>₹3,000 – ₹5,000 per day</td>
+<td>₹3,000 – ₹5,000 / day</td>
 <td>
-<span class="matrix-pill level-beginner">Certified Avalanche Guide</span>
+<span class="matrix-pill level-advanced">Instructor / Avalanche Guide</span>
 </td>
-<td>Pre-Book to Ensure Availability</td>
+<td>Pre-book during peak Jan–Feb weeks</td>
 </tr>
 
 </tbody>
