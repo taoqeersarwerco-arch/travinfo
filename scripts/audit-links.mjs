@@ -17,9 +17,12 @@ async function walk(dir) {
 async function main() {
   const files = await walk(DIST_DIR);
   const brokenInternal = [];
+  const brokenImages = [];
   const deadPlaceholders = [];
   const staleOlixora = [];
   const missingRelSponsored = [];
+  const rawCodeBlocks = [];
+  const wpShortcodes = [];
   let totalLinks = 0;
 
   for (const file of files) {
@@ -29,6 +32,25 @@ async function main() {
     // Dead href="#" checks
     const dead = html.match(/href="#"/g);
     if (dead) deadPlaceholders.push({ file: rel, count: dead.length });
+
+    // Accidental Shiki code blocks from indented WP HTML
+    const preBlocks = html.match(/<pre\b[^>]*class="[^"]*astro-code/gi);
+    if (preBlocks) rawCodeBlocks.push({ file: rel, count: preBlocks.length });
+
+    // Leftover WordPress shortcodes
+    const sc = html.match(/\[mc4wp_form[^\]]*\]/gi);
+    if (sc) wpShortcodes.push({ file: rel, count: sc.length });
+
+    // Local image existence checks (src and og:image)
+    const imgRefs = html.matchAll(/(?:src|content)="(\/images\/[^"#?]+)"/gi);
+    for (const m of imgRefs) {
+      const target = m[1].replace(/^\/+/, '');
+      try {
+        await fs.access(path.join(DIST_DIR, target));
+      } catch {
+        brokenImages.push({ file: rel, image: m[1] });
+      }
+    }
 
     // Stale Olixora -2026 slugs
     if (/winter-ski-course-gulmarg-2026/i.test(html)) {
@@ -72,16 +94,30 @@ async function main() {
 
   console.log(`Audited ${files.length} HTML pages (${totalLinks} internal links checked).`);
   console.log(`Dead href="#": ${deadPlaceholders.length}`);
+  console.log(`Accidental raw HTML <pre> blocks: ${rawCodeBlocks.length}`);
+  console.log(`Leftover WP shortcodes: ${wpShortcodes.length}`);
+  console.log(`Broken local /images/ refs: ${brokenImages.length}`);
   console.log(`Stale Olixora -2026 links: ${staleOlixora.length}`);
   console.log(`Missing rel="sponsored" on affiliate links: ${missingRelSponsored.length}`);
   console.log(`Broken internal links: ${brokenInternal.length}`);
 
   if (deadPlaceholders.length) console.log('Dead:', deadPlaceholders);
+  if (rawCodeBlocks.length) console.log('Raw code blocks:', rawCodeBlocks);
+  if (wpShortcodes.length) console.log('Shortcodes:', wpShortcodes);
+  if (brokenImages.length) console.log('Broken images:', brokenImages.slice(0, 20));
   if (staleOlixora.length) console.log('Stale:', staleOlixora);
   if (missingRelSponsored.length) console.log('Missing sponsored:', missingRelSponsored.slice(0, 10));
   if (brokenInternal.length) console.log('Broken:', brokenInternal.slice(0, 20));
 
-  if (deadPlaceholders.length || staleOlixora.length || missingRelSponsored.length || brokenInternal.length) {
+  if (
+    deadPlaceholders.length ||
+    rawCodeBlocks.length ||
+    wpShortcodes.length ||
+    brokenImages.length ||
+    staleOlixora.length ||
+    missingRelSponsored.length ||
+    brokenInternal.length
+  ) {
     process.exit(1);
   }
 }

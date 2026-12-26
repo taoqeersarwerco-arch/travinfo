@@ -25,120 +25,120 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 ---
 
 <div class="glacial-hero-wrapper" style="
-  max-width: 900px;
-  margin: 65px auto;
-  font-family: 'Inter', system-ui, sans-serif;
-  box-sizing: border-box;
+max-width: 900px;
+margin: 65px auto;
+font-family: 'Inter', system-ui, sans-serif;
+box-sizing: border-box;
 ">
 
-  <!-- Responsive H1 Heading -->
-  
-<h1 class="glacial-blog-title"><span class="ez-toc-section" id="Beginner_Skiing_Course_in_Gulmarg_Packages_Syllabus_Booking"></span>Beginner Skiing Course in Gulmarg: Packages, Syllabus &#038; Booking<span class="ez-toc-section-end"></span></h1>
+<!-- Responsive H1 Heading -->
 
-  <!-- Interactive Curriculum Profiler Plaque -->
-  <div class="glacial-profiler-plaque">
-    
-    <div class="topographic-grid-bg"></div>
-    <div class="purple-radial-glow"></div>
-    <div class="plaque-inner-frame"></div>
+<h1 class="glacial-blog-title">Beginner Skiing Course in Gulmarg: Packages, Syllabus &#038; Booking</h1>
 
-    <div class="profiler-columns">
-      
-      <!-- Left Column: Syllabus Tiers Selection -->
-      <div class="syllabus-selection-col">
-        <div class="visual-tag-container">
-          <span class="visual-tag">🎓 Select Training Phase</span>
-        </div>
-        
-        <div class="syllabus-tiers-list">
-          
-          <!-- Level 1 (Active by default) -->
-          <div class="syllabus-tier-card active" onclick="switchSyllabus('beginner', this)">
-            <span class="tier-index">01</span>
-            <div class="tier-info">
-              <span class="tier-label">Phase 1: Nursery Slopes</span>
-              <strong class="tier-sub">Days 1–4 (Core Balance)</strong>
-            </div>
-            <div class="active-indicator-bar"></div>
-          </div>
+<!-- Interactive Curriculum Profiler Plaque -->
+<div class="glacial-profiler-plaque">
 
-          <!-- Level 2 -->
-          <div class="syllabus-tier-card" onclick="switchSyllabus('intermediate', this)">
-            <span class="tier-index">02</span>
-            <div class="tier-info">
-              <span class="tier-label">Phase 2: Kongdoori Mid</span>
-              <strong class="tier-sub">Days 5–10 (Link Turns)</strong>
-            </div>
-            <div class="active-indicator-bar"></div>
-          </div>
+<div class="topographic-grid-bg"></div>
+<div class="purple-radial-glow"></div>
+<div class="plaque-inner-frame"></div>
 
-          <!-- Level 3 -->
-          <div class="syllabus-tier-card" onclick="switchSyllabus('advanced', this)">
-            <span class="tier-index">03</span>
-            <div class="tier-info">
-              <span class="tier-label">Phase 3: Apharwat Peak</span>
-              <strong class="tier-sub">Days 11–14 (Backcountry)</strong>
-            </div>
-            <div class="active-indicator-bar"></div>
-          </div>
+<div class="profiler-columns">
 
-        </div>
-      </div>
+<!-- Left Column: Syllabus Tiers Selection -->
+<div class="syllabus-selection-col">
+<div class="visual-tag-container">
+<span class="visual-tag">🎓 Select Training Phase</span>
+</div>
 
-      <!-- Right Column: Interactive Curriculum Board -->
-      <div class="curriculum-board-col" id="curriculum-board">
-        
-        <!-- Header Row -->
-        <div class="board-header anim-stagger" style="--delay: 1;">
-          <span class="badge-duration" id="duration-badge">14-Day Camp</span>
-          <span class="badge-difficulty" id="difficulty-badge">Introductory</span>
-        </div>
+<div class="syllabus-tiers-list">
 
-        <!-- Course Title -->
-        <h3 class="board-course-title anim-stagger" id="course-title" style="--delay: 2;"><span class="ez-toc-section" id="Basic_Stance_Balance"></span>Basic Stance &#038; Balance<span class="ez-toc-section-end"></span></h3>
-        
-        <!-- Course Description -->
-        <p class="board-course-summary anim-stagger" id="course-summary" style="--delay: 3;">
-          Focuses entirely on the nursery slopes. Learn proper ski boot alignment, parallel weight shifts, walking on snow sheets, and controlled snowplough stopping.
-        </p>
+<!-- Level 1 (Active by default) -->
+<div class="syllabus-tier-card active" onclick="switchSyllabus('beginner', this)">
+<span class="tier-index">01</span>
+<div class="tier-info">
+<span class="tier-label">Phase 1: Nursery Slopes</span>
+<strong class="tier-sub">Days 1–4 (Core Balance)</strong>
+</div>
+<div class="active-indicator-bar"></div>
+</div>
 
-        <!-- Skill Checkpoints -->
-        <div class="board-skills-section anim-stagger" style="--delay: 4;">
-          <span class="skills-label">Core Target Masteries</span>
-          <ul class="skills-list" id="skills-list">
-            <li>Ski boot fitting and stance balance</li>
-            <li>Snowplough stopping control</li>
-            <li>Controlled sliding on flat slopes</li>
-          </ul>
-        </div>
+<!-- Level 2 -->
+<div class="syllabus-tier-card" onclick="switchSyllabus('intermediate', this)">
+<span class="tier-index">02</span>
+<div class="tier-info">
+<span class="tier-label">Phase 2: Kongdoori Mid</span>
+<strong class="tier-sub">Days 5–10 (Link Turns)</strong>
+</div>
+<div class="active-indicator-bar"></div>
+</div>
 
-        <!-- Board Footer: SVG Gauge & CTA -->
-        <div class="board-footer-row anim-stagger" style="--delay: 5;">
-          
-          <!-- Radial Progress Ring Gauge -->
-          <div class="radial-gauge-wrapper">
-            <div class="svg-container">
-              <svg width="68" height="68" viewBox="0 0 68 68">
-                <circle cx="34" cy="34" r="28" class="circle-track" />
-                <circle cx="34" cy="34" r="28" class="circle-progress" id="ring-progress" />
-              </svg>
-              <div class="gauge-percentage-text" id="gauge-text">25%</div>
-            </div>
-            <div class="gauge-label-col">
-              <span class="gauge-sub-label">STANCE COMPLEXITY</span>
-              <strong class="gauge-status-text" id="gauge-status">Beginner Skiing Stance</strong>
-            </div>
-          </div>
-          
-          <!-- Dynamic Action Button -->
-          <a href="/auli-skiing-guide/" class="curriculum-btn" id="curriculum-btn">Auli Slopes Guide ➔</a>
-        </div>
+<!-- Level 3 -->
+<div class="syllabus-tier-card" onclick="switchSyllabus('advanced', this)">
+<span class="tier-index">03</span>
+<div class="tier-info">
+<span class="tier-label">Phase 3: Apharwat Peak</span>
+<strong class="tier-sub">Days 11–14 (Backcountry)</strong>
+</div>
+<div class="active-indicator-bar"></div>
+</div>
 
-      </div>
+</div>
+</div>
 
-    </div>
+<!-- Right Column: Interactive Curriculum Board -->
+<div class="curriculum-board-col" id="curriculum-board">
 
-  </div>
+<!-- Header Row -->
+<div class="board-header anim-stagger" style="--delay: 1;">
+<span class="badge-duration" id="duration-badge">14-Day Camp</span>
+<span class="badge-difficulty" id="difficulty-badge">Introductory</span>
+</div>
+
+<!-- Course Title -->
+<h3 class="board-course-title anim-stagger" id="course-title" style="--delay: 2;">Basic Stance &#038; Balance</h3>
+
+<!-- Course Description -->
+<p class="board-course-summary anim-stagger" id="course-summary" style="--delay: 3;">
+Focuses entirely on the nursery slopes. Learn proper ski boot alignment, parallel weight shifts, walking on snow sheets, and controlled snowplough stopping.
+</p>
+
+<!-- Skill Checkpoints -->
+<div class="board-skills-section anim-stagger" style="--delay: 4;">
+<span class="skills-label">Core Target Masteries</span>
+<ul class="skills-list" id="skills-list">
+<li>Ski boot fitting and stance balance</li>
+<li>Snowplough stopping control</li>
+<li>Controlled sliding on flat slopes</li>
+</ul>
+</div>
+
+<!-- Board Footer: SVG Gauge & CTA -->
+<div class="board-footer-row anim-stagger" style="--delay: 5;">
+
+<!-- Radial Progress Ring Gauge -->
+<div class="radial-gauge-wrapper">
+<div class="svg-container">
+<svg width="68" height="68" viewBox="0 0 68 68">
+<circle cx="34" cy="34" r="28" class="circle-track" />
+<circle cx="34" cy="34" r="28" class="circle-progress" id="ring-progress" />
+</svg>
+<div class="gauge-percentage-text" id="gauge-text">25%</div>
+</div>
+<div class="gauge-label-col">
+<span class="gauge-sub-label">STANCE COMPLEXITY</span>
+<strong class="gauge-status-text" id="gauge-status">Beginner Skiing Stance</strong>
+</div>
+</div>
+
+<!-- Dynamic Action Button -->
+<a href="/auli-skiing-guide/" class="curriculum-btn" id="curriculum-btn">Auli Slopes Guide ➔</a>
+</div>
+
+</div>
+
+</div>
+
+</div>
 
 </div>
 
@@ -151,157 +151,157 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 <div class="glacial-intro-minimalist" style="
-  max-width: 900px;
-  margin: 65px auto;
-  font-family: 'Inter', system-ui, sans-serif; 
-  line-height: 1.7; 
-  color: #475569; 
-  font-size: 15px;
-  box-sizing: border-box;
+max-width: 900px;
+margin: 65px auto;
+font-family: 'Inter', system-ui, sans-serif; 
+line-height: 1.7; 
+color: #475569; 
+font-size: 15px;
+box-sizing: border-box;
 ">
-  
-  <p style="font-size: 17.5px; color: #0f172a; font-weight: 500; margin-bottom: 20px; line-height: 1.6;">
-    Enrolling in a beginner skiing course in Gulmarg offers access to some of the finest learning terrain in Asia. Specifically, the flat training zones at the base provide a safe space to practice balance stance drills.
-  </p>
 
-  <p style="margin-bottom: 28px;">
-    Specifically, the flat training zones at the base provide a safe space to practice basic balance stance drills. Consequently, first-time skiers can gain early confidence before heading to the active ski lifts. In addition, training under certified local instructors ensures you avoid common posture mistakes.
-  </p>
+<p style="font-size: 17.5px; color: #0f172a; font-weight: 500; margin-bottom: 20px; line-height: 1.6;">
+Enrolling in a beginner skiing course in Gulmarg offers access to some of the finest learning terrain in Asia. Specifically, the flat training zones at the base provide a safe space to practice balance stance drills.
+</p>
 
-  <!-- Elegant Minimalist Highlight Line (Indigo Accent) -->
-  <div style="
-    border-left: 2px solid #6366f1;
-    padding: 2px 0 2px 20px;
-    margin: 30px 0;
-  ">
-    <h4 style="margin: 0 0 6px 0 !important; font-size: 13px !important; font-weight: 700 !important; color: #4f46e5 !important; text-transform: uppercase !important; letter-spacing: 1px !important; border: none !important; padding: 0 !important; line-height: 1.2;"><span class="ez-toc-section" id="The_Stance_Rule"></span>The Stance Rule<span class="ez-toc-section-end"></span></h4>
-    <p style="margin: 0 !important; font-size: 14.5px !important; color: #334155 !important; line-height: 1.6 !important;">
-      Always hire a certified local coach registered with the Kashmir Ski School. For instance, doing so ensures you learn correct stance habits and stay safe on the nursery slopes.
-    </p>
-  </div>
+<p style="margin-bottom: 28px;">
+Specifically, the flat training zones at the base provide a safe space to practice basic balance stance drills. Consequently, first-time skiers can gain early confidence before heading to the active ski lifts. In addition, training under certified local instructors ensures you avoid common posture mistakes.
+</p>
+
+<!-- Elegant Minimalist Highlight Line (Indigo Accent) -->
+<div style="
+border-left: 2px solid #6366f1;
+padding: 2px 0 2px 20px;
+margin: 30px 0;
+">
+<h4 style="margin: 0 0 6px 0 !important; font-size: 13px !important; font-weight: 700 !important; color: #4f46e5 !important; text-transform: uppercase !important; letter-spacing: 1px !important; border: none !important; padding: 0 !important; line-height: 1.2;">The Stance Rule</h4>
+<p style="margin: 0 !important; font-size: 14.5px !important; color: #334155 !important; line-height: 1.6 !important;">
+Always hire a certified local coach registered with the Kashmir Ski School. For instance, doing so ensures you learn correct stance habits and stay safe on the nursery slopes.
+</p>
+</div>
 
 </div>
 
 
 
 <div class="glacial-explorer-wrapper" style="
-  max-width: 900px;
-  margin: 65px auto;
-  font-family: 'Inter', system-ui, sans-serif;
-  box-sizing: border-box;
+max-width: 900px;
+margin: 65px auto;
+font-family: 'Inter', system-ui, sans-serif;
+box-sizing: border-box;
 ">
 
-  <!-- Section Header -->
-  <div style="margin-bottom: 30px; border-left: 4px solid #6366f1; padding-left: 15px;">
-    <h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="beginner-skiing-lesson-packages"><span class="ez-toc-section" id="Beginner_Skiing_Lesson_Packages"></span>Beginner Skiing Lesson Packages<span class="ez-toc-section-end"></span></h2>
-    <p style="font-size: 14.5px; color: #64748b; margin: 0;">Explore certified training programs and choose your entry level.</p>
-  </div>
+<!-- Section Header -->
+<div style="margin-bottom: 30px; border-left: 4px solid #6366f1; padding-left: 15px;">
+<h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="beginner-skiing-lesson-packages">Beginner Skiing Lesson Packages</h2>
+<p style="font-size: 14.5px; color: #64748b; margin: 0;">Explore certified training programs and choose your entry level.</p>
+</div>
 
-  <!-- Dynamic Filter Row (Matched to Card Content) -->
-  <div class="filter-pills-row">
-    <button class="filter-pill active" onclick="filterDestinations('all')">Show All</button>
-    <button class="filter-pill" onclick="filterDestinations('government')">Government Academies</button>
-    <button class="filter-pill" onclick="filterDestinations('private')">Private Instructors</button>
-  </div>
+<!-- Dynamic Filter Row (Matched to Card Content) -->
+<div class="filter-pills-row">
+<button class="filter-pill active" onclick="filterDestinations('all')">Show All</button>
+<button class="filter-pill" onclick="filterDestinations('government')">Government Academies</button>
+<button class="filter-pill" onclick="filterDestinations('private')">Private Instructors</button>
+</div>
 
-  <!-- Locked 2-Column Grid -->
-  <div class="glacial-cards-grid">
-    
-    <!-- Course 1: Gulmarg Basic (Government) -->
-    <div class="slide-sheet-card government" data-level="government">
-      
-      <!-- FRONT CONTENT -->
-      <div class="card-front-content">
-        <div class="card-front-glow"></div>
-        <div class="card-header-row">
-          <span class="status-badge" style="background-color: #f5f3ff; border-color: #ddd6fe; color: #7c3aed;">Level 1 Basic</span>
-          <span class="coordinates-badge">14-Day Course</span>
-        </div>
-        <div class="card-title-block">
-          <span class="altitude-tag">IISM Gulmarg</span>
-          <h3 class="destination-name" id="govt-basic-skiing-course"><span class="ez-toc-section" id="Govt_Basic_Skiing_Course"></span>Govt Basic Skiing Course<span class="ez-toc-section-end"></span></h3>
-        </div>
-        <p class="destination-summary">
-          The ultimate structured training camp. Highly subsidized and run by certified national coaches on Gulmarg&#8217;s primary nursery slopes.
-        </p>
-        <div class="card-footer-row">
-          <div class="altitude-gauge-wrapper">
-            <span class="gauge-label">GRADIENT LEVEL</span>
-            <div class="gauge-track">
-              <div class="gauge-fill" style="width: 25%;"></div>
-            </div>
-          </div>
-          <span class="explore-hint">Hover for Inclusions ➔</span>
-        </div>
-      </div>
+<!-- Locked 2-Column Grid -->
+<div class="glacial-cards-grid">
 
-      <!-- BACK SLIDE-SHEET (Redirects to Gulmarg Ski Guide) -->
-      <div class="card-back-sheet" onclick="window.location.href='/gulmarg-skiing-guide/';">
-        <div class="card-back-glow"></div>
-        <div style="width: 100%;">
-          <h4 class="back-title"><span class="ez-toc-section" id="Course_Inclusions"></span>Course Inclusions<span class="ez-toc-section-end"></span></h4>
-          <ul class="back-highlights-list">
-            <li>Hostel Lodging Included</li>
-            <li>All Veg Meals Provided</li>
-            <li>Standard Skiing Equipment Set</li>
-            <li>National Coach Training</li>
-          </ul>
-        </div>
-        <div class="back-action-row">
-          <span class="explore-btn-back">Explore Syllabus ➔</span>
-        </div>
-      </div>
+<!-- Course 1: Gulmarg Basic (Government) -->
+<div class="slide-sheet-card government" data-level="government">
 
-    </div>
+<!-- FRONT CONTENT -->
+<div class="card-front-content">
+<div class="card-front-glow"></div>
+<div class="card-header-row">
+<span class="status-badge" style="background-color: #f5f3ff; border-color: #ddd6fe; color: #7c3aed;">Level 1 Basic</span>
+<span class="coordinates-badge">14-Day Course</span>
+</div>
+<div class="card-title-block">
+<span class="altitude-tag">IISM Gulmarg</span>
+<h3 class="destination-name" id="govt-basic-skiing-course">Govt Basic Skiing Course</h3>
+</div>
+<p class="destination-summary">
+The ultimate structured training camp. Highly subsidized and run by certified national coaches on Gulmarg&#8217;s primary nursery slopes.
+</p>
+<div class="card-footer-row">
+<div class="altitude-gauge-wrapper">
+<span class="gauge-label">GRADIENT LEVEL</span>
+<div class="gauge-track">
+<div class="gauge-fill" style="width: 25%;"></div>
+</div>
+</div>
+<span class="explore-hint">Hover for Inclusions ➔</span>
+</div>
+</div>
 
-    <!-- Course 2: Private Basic (Private) -->
-    <div class="slide-sheet-card private" data-level="private">
-      
-      <!-- FRONT CONTENT -->
-      <div class="card-front-content">
-        <div class="card-front-glow"></div>
-        <div class="card-header-row">
-          <span class="status-badge" style="background-color: #fdf2f8; border-color: #fbcfe8; color: #db2777;">Private Group</span>
-          <span class="coordinates-badge">7-Day Course</span>
-        </div>
-        <div class="card-title-block">
-          <span class="altitude-tag">Kashmir Ski School</span>
-          <h3 class="destination-name" id="private-group-skiing-lessons"><span class="ez-toc-section" id="Private_Group_Skiing_Lessons"></span>Private Group Skiing Lessons<span class="ez-toc-section-end"></span></h3>
-        </div>
-        <p class="destination-summary">
-          Flexible dates for groups and families. Focuses on accelerated learning with private local guides on the Highland Park nursery runs.
-        </p>
-        <div class="card-footer-row">
-          <div class="altitude-gauge-wrapper">
-            <span class="gauge-label">GRADIENT LEVEL</span>
-            <div class="gauge-track">
-              <div class="gauge-fill" style="width: 20%;"></div>
-            </div>
-          </div>
-          <span class="explore-hint">Hover for Inclusions ➔</span>
-        </div>
-      </div>
+<!-- BACK SLIDE-SHEET (Redirects to Gulmarg Ski Guide) -->
+<div class="card-back-sheet" onclick="window.location.href='/gulmarg-skiing-guide/';">
+<div class="card-back-glow"></div>
+<div style="width: 100%;">
+<h4 class="back-title">Course Inclusions</h4>
+<ul class="back-highlights-list">
+<li>Hostel Lodging Included</li>
+<li>All Veg Meals Provided</li>
+<li>Standard Skiing Equipment Set</li>
+<li>National Coach Training</li>
+</ul>
+</div>
+<div class="back-action-row">
+<span class="explore-btn-back">Explore Syllabus ➔</span>
+</div>
+</div>
 
-      <!-- BACK SLIDE-SHEET (Redirects to Gulmarg Ski Guide) -->
-      <div class="card-back-sheet" onclick="window.location.href='/gulmarg-skiing-guide/';">
-        <div class="card-back-glow"></div>
-        <div style="width: 100%;">
-          <h4 class="back-title"><span class="ez-toc-section" id="Course_Inclusions-2"></span>Course Inclusions<span class="ez-toc-section-end"></span></h4>
-          <ul class="back-highlights-list">
-            <li>Flexible Start Dates</li>
-            <li>Max 4 Students Per Guide</li>
-            <li>Premium Rentals Included</li>
-            <li>Hotel Pickups Arranged</li>
-          </ul>
-        </div>
-        <div class="back-action-row">
-          <span class="explore-btn-back">Explore Syllabus ➔</span>
-        </div>
-      </div>
+</div>
 
-    </div>
+<!-- Course 2: Private Basic (Private) -->
+<div class="slide-sheet-card private" data-level="private">
 
-  </div>
+<!-- FRONT CONTENT -->
+<div class="card-front-content">
+<div class="card-front-glow"></div>
+<div class="card-header-row">
+<span class="status-badge" style="background-color: #fdf2f8; border-color: #fbcfe8; color: #db2777;">Private Group</span>
+<span class="coordinates-badge">7-Day Course</span>
+</div>
+<div class="card-title-block">
+<span class="altitude-tag">Kashmir Ski School</span>
+<h3 class="destination-name" id="private-group-skiing-lessons">Private Group Skiing Lessons</h3>
+</div>
+<p class="destination-summary">
+Flexible dates for groups and families. Focuses on accelerated learning with private local guides on the Highland Park nursery runs.
+</p>
+<div class="card-footer-row">
+<div class="altitude-gauge-wrapper">
+<span class="gauge-label">GRADIENT LEVEL</span>
+<div class="gauge-track">
+<div class="gauge-fill" style="width: 20%;"></div>
+</div>
+</div>
+<span class="explore-hint">Hover for Inclusions ➔</span>
+</div>
+</div>
+
+<!-- BACK SLIDE-SHEET (Redirects to Gulmarg Ski Guide) -->
+<div class="card-back-sheet" onclick="window.location.href='/gulmarg-skiing-guide/';">
+<div class="card-back-glow"></div>
+<div style="width: 100%;">
+<h4 class="back-title">Course Inclusions</h4>
+<ul class="back-highlights-list">
+<li>Flexible Start Dates</li>
+<li>Max 4 Students Per Guide</li>
+<li>Premium Rentals Included</li>
+<li>Hotel Pickups Arranged</li>
+</ul>
+</div>
+<div class="back-action-row">
+<span class="explore-btn-back">Explore Syllabus ➔</span>
+</div>
+</div>
+
+</div>
+
+</div>
 
 </div>
 
@@ -318,65 +318,65 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 <div class="glacial-matrix-wrapper" style="
-  max-width: 900px;
-  margin: 65px auto;
-  font-family: 'Inter', system-ui, sans-serif;
-  box-sizing: border-box;
+max-width: 900px;
+margin: 65px auto;
+font-family: 'Inter', system-ui, sans-serif;
+box-sizing: border-box;
 ">
 
-  <!-- Section Header (Borderless left marker) -->
-  <div style="margin-bottom: 25px; border-left: 4px solid #6366f1; padding-left: 15px;">
-    <h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="skiing-course-cost-matrix"><span class="ez-toc-section" id="Skiing_Course_Cost_Matrix"></span>Skiing Course Cost Matrix<span class="ez-toc-section-end"></span></h2>
-    <p style="font-size: 14.5px; color: #64748b; margin: 0;">Compare registration costs and inclusions across different skiing courses in Gulmarg.</p>
-  </div>
+<!-- Section Header (Borderless left marker) -->
+<div style="margin-bottom: 25px; border-left: 4px solid #6366f1; padding-left: 15px;">
+<h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="skiing-course-cost-matrix">Skiing Course Cost Matrix</h2>
+<p style="font-size: 14.5px; color: #64748b; margin: 0;">Compare registration costs and inclusions across different skiing courses in Gulmarg.</p>
+</div>
 
-  <!-- Sleek Borderless Table Wrapper -->
-  <div class="table-container-borderless" style="overflow-x: auto; padding: 5px;">
-    <div class="table-scroll"><table style="width: 100%; border-collapse: separate; border-spacing: 0 8px; text-align: left; font-size: 14px; min-width: 650px;">
-      
-      <!-- Table Header (Rounded borderless block) -->
-      <thead>
-        <tr style="background-color: #f8fafc;">
-          <th style="padding: 18px 20px; font-weight: 700; color: #475569; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">Skiing Training Tier</th>
-          <th style="padding: 18px 20px; font-weight: 700; color: #475569;">Standard Duration</th>
-          <th style="padding: 18px 20px; font-weight: 700; color: #475569;">Estimated Cost</th>
-          <th style="padding: 18px 20px; font-weight: 700; color: #475569; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">Core Inclusions</th>
-        </tr>
-      </thead>
+<!-- Sleek Borderless Table Wrapper -->
+<div class="table-container-borderless" style="overflow-x: auto; padding: 5px;">
+<div class="table-scroll"><table style="width: 100%; border-collapse: separate; border-spacing: 0 8px; text-align: left; font-size: 14px; min-width: 650px;">
 
-      <!-- Table Body -->
-      <tbody class="matrix-body">
-        
-        <tr class="matrix-capsule-row">
-          <td style="padding: 18px 20px; font-weight: 700; color: #0f172a; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">IISM Government Basic Camp</td>
-          <td style="padding: 18px 20px; color: #475569; font-weight: 600;">14 Days</td>
-          <td style="padding: 18px 20px; color: #475569; font-weight: 600;">₹15,000 &#8211; ₹25,000</td>
-          <td style="padding: 18px 20px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
-            <span class="matrix-pill inclusion-purple">Hostel Lodging, Meals &amp; Equipment</span>
-          </td>
-        </tr>
+<!-- Table Header (Rounded borderless block) -->
+<thead>
+<tr style="background-color: #f8fafc;">
+<th style="padding: 18px 20px; font-weight: 700; color: #475569; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">Skiing Training Tier</th>
+<th style="padding: 18px 20px; font-weight: 700; color: #475569;">Standard Duration</th>
+<th style="padding: 18px 20px; font-weight: 700; color: #475569;">Estimated Cost</th>
+<th style="padding: 18px 20px; font-weight: 700; color: #475569; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">Core Inclusions</th>
+</tr>
+</thead>
 
-        <tr class="matrix-capsule-row">
-          <td style="padding: 18px 20px; font-weight: 700; color: #0f172a; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">Private Gulmarg Skiing Lessons</td>
-          <td style="padding: 18px 20px; color: #475569; font-weight: 600;">7 Days</td>
-          <td style="padding: 18px 20px; color: #475569; font-weight: 600;">₹25,000 &#8211; ₹35,000</td>
-          <td style="padding: 18px 20px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
-            <span class="matrix-pill inclusion-pink">1-on-1 Coach &amp; Gondola Lift Passes</span>
-          </td>
-        </tr>
+<!-- Table Body -->
+<tbody class="matrix-body">
 
-        <tr class="matrix-capsule-row">
-          <td style="padding: 18px 20px; font-weight: 700; color: #0f172a; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">Highland Nursery Skiing Camp</td>
-          <td style="padding: 18px 20px; color: #475569; font-weight: 600;">5 Days</td>
-          <td style="padding: 18px 20px; color: #475569; font-weight: 600;">₹18,000 &#8211; ₹22,000</td>
-          <td style="padding: 18px 20px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
-            <span class="matrix-pill inclusion-purple">Daily Equipment Hire &amp; Personal Instructor</span>
-          </td>
-        </tr>
+<tr class="matrix-capsule-row">
+<td style="padding: 18px 20px; font-weight: 700; color: #0f172a; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">IISM Government Basic Camp</td>
+<td style="padding: 18px 20px; color: #475569; font-weight: 600;">14 Days</td>
+<td style="padding: 18px 20px; color: #475569; font-weight: 600;">₹15,000 &#8211; ₹25,000</td>
+<td style="padding: 18px 20px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
+<span class="matrix-pill inclusion-purple">Hostel Lodging, Meals &amp; Equipment</span>
+</td>
+</tr>
 
-      </tbody>
-    </table></div>
-  </div>
+<tr class="matrix-capsule-row">
+<td style="padding: 18px 20px; font-weight: 700; color: #0f172a; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">Private Gulmarg Skiing Lessons</td>
+<td style="padding: 18px 20px; color: #475569; font-weight: 600;">7 Days</td>
+<td style="padding: 18px 20px; color: #475569; font-weight: 600;">₹25,000 &#8211; ₹35,000</td>
+<td style="padding: 18px 20px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
+<span class="matrix-pill inclusion-pink">1-on-1 Coach &amp; Gondola Lift Passes</span>
+</td>
+</tr>
+
+<tr class="matrix-capsule-row">
+<td style="padding: 18px 20px; font-weight: 700; color: #0f172a; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">Highland Nursery Skiing Camp</td>
+<td style="padding: 18px 20px; color: #475569; font-weight: 600;">5 Days</td>
+<td style="padding: 18px 20px; color: #475569; font-weight: 600;">₹18,000 &#8211; ₹22,000</td>
+<td style="padding: 18px 20px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
+<span class="matrix-pill inclusion-purple">Daily Equipment Hire &amp; Personal Instructor</span>
+</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
 
 </div>
 
@@ -387,87 +387,87 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 <div class="glacial-transit-wrapper" style="
-  max-width: 900px;
-  margin: 65px auto;
-  font-family: 'Inter', system-ui, sans-serif;
-  box-sizing: border-box;
+max-width: 900px;
+margin: 65px auto;
+font-family: 'Inter', system-ui, sans-serif;
+box-sizing: border-box;
 ">
 
-  <!-- Section Header -->
-  <div style="margin-bottom: 30px; border-left: 4px solid #6366f1; padding-left: 15px;">
-    <h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="transit-logistics-to-skiing-hubs"><span class="ez-toc-section" id="Transit_Logistics_to_Skiing_Hubs"></span>Transit &amp; Logistics to Skiing Hubs<span class="ez-toc-section-end"></span></h2>
-    <p style="font-size: 14.5px; color: #64748b; margin: 0;">Select a route layout to review travel times, routes, and safety details.</p>
-  </div>
+<!-- Section Header -->
+<div style="margin-bottom: 30px; border-left: 4px solid #6366f1; padding-left: 15px;">
+<h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="transit-logistics-to-skiing-hubs">Transit &amp; Logistics to Skiing Hubs</h2>
+<p style="font-size: 14.5px; color: #64748b; margin: 0;">Select a route layout to review travel times, routes, and safety details.</p>
+</div>
 
-  <!-- Swipeable Tab Bar Wrapper -->
-  <div class="transit-tabs-container">
-    <div class="transit-tabs-row">
-      <button class="transit-tab active" onclick="switchRoute('gulmarg', this)">
-        <span class="tab-icon">✈️</span> Fly &amp; Drive via Srinagar
-      </button>
-      <button class="transit-tab" onclick="switchRoute('auli', this)">
-        <span class="tab-icon">🚕</span> Tangmarg Winter Cab Transfer
-      </button>
-      <button class="transit-tab" onclick="switchRoute('safety', this)">
-        <span class="tab-icon">🛡️</span> Winter Road Safety Protocols
-      </button>
-    </div>
-  </div>
+<!-- Swipeable Tab Bar Wrapper -->
+<div class="transit-tabs-container">
+<div class="transit-tabs-row">
+<button class="transit-tab active" onclick="switchRoute('gulmarg', this)">
+<span class="tab-icon">✈️</span> Fly &amp; Drive via Srinagar
+</button>
+<button class="transit-tab" onclick="switchRoute('auli', this)">
+<span class="tab-icon">🚕</span> Tangmarg Winter Cab Transfer
+</button>
+<button class="transit-tab" onclick="switchRoute('safety', this)">
+<span class="tab-icon">🛡️</span> Winter Road Safety Protocols
+</button>
+</div>
+</div>
 
-  <!-- Dynamic Transit Info Board -->
-  <div class="transit-board" id="transit-board">
-    
-    <!-- Left Column: Staggered Timeline Nodes -->
-    <div class="transit-timeline-col">
-      <div class="transit-timeline-line"></div>
-      
-      <!-- Node 1 -->
-      <div class="timeline-node-item anim-node" style="--node-delay: 1;">
-        <div class="node-marker">1</div>
-        <div class="node-text">
-          <strong class="node-heading" id="node-title-1">Srinagar Airport (SXR)</strong>
-          <span class="node-desc" id="node-desc-1">Reaching Gulmarg is highly convenient as Srinagar Airport is located just 50 km away. Most skiing students fly in from Delhi or Mumbai.</span>
-        </div>
-      </div>
+<!-- Dynamic Transit Info Board -->
+<div class="transit-board" id="transit-board">
 
-      <!-- Node 2 -->
-      <div class="timeline-node-item anim-node" style="--node-delay: 2;">
-        <div class="node-marker">2</div>
-        <div class="node-text">
-          <strong class="node-heading" id="node-title-2">Winter Taxi Base</strong>
-          <span class="node-desc" id="node-desc-2">Pre-book a winter-ready airport taxi. Taxis drive directly to Tangmarg, where they fit snow chains to climb the icy pass to Gulmarg.</span>
-        </div>
-      </div>
+<!-- Left Column: Staggered Timeline Nodes -->
+<div class="transit-timeline-col">
+<div class="transit-timeline-line"></div>
 
-    </div>
+<!-- Node 1 -->
+<div class="timeline-node-item anim-node" style="--node-delay: 1;">
+<div class="node-marker">1</div>
+<div class="node-text">
+<strong class="node-heading" id="node-title-1">Srinagar Airport (SXR)</strong>
+<span class="node-desc" id="node-desc-1">Reaching Gulmarg is highly convenient as Srinagar Airport is located just 50 km away. Most skiing students fly in from Delhi or Mumbai.</span>
+</div>
+</div>
 
-    <!-- Right Column: Route Key metrics Card -->
-    <div class="transit-metrics-col anim-node" style="--node-delay: 3;">
-      <div class="metrics-card-glow"></div>
-      
-      <h4 class="metrics-card-title"><span class="ez-toc-section" id="Route_Advisory_Metrics"></span>Route Advisory Metrics<span class="ez-toc-section-end"></span></h4>
+<!-- Node 2 -->
+<div class="timeline-node-item anim-node" style="--node-delay: 2;">
+<div class="node-marker">2</div>
+<div class="node-text">
+<strong class="node-heading" id="node-title-2">Winter Taxi Base</strong>
+<span class="node-desc" id="node-desc-2">Pre-book a winter-ready airport taxi. Taxis drive directly to Tangmarg, where they fit snow chains to climb the icy pass to Gulmarg.</span>
+</div>
+</div>
 
-      <div class="metric-row">
-        <span class="metric-label">EST. TRAVEL TIME</span>
-        <strong class="metric-val" id="metric-duration">2.5 Hours</strong>
-      </div>
+</div>
 
-      <div class="metric-row">
-        <span class="metric-label">ROAD PREPARATION</span>
-        <strong class="metric-val" id="metric-prep">Regular Winter Tires</strong>
-      </div>
+<!-- Right Column: Route Key metrics Card -->
+<div class="transit-metrics-col anim-node" style="--node-delay: 3;">
+<div class="metrics-card-glow"></div>
 
-      <div class="metric-row">
-        <span class="metric-label">SAFETY RATING</span>
-        <strong class="metric-val" id="metric-safety" style="color: #10b981;">Highly Accessible</strong>
-      </div>
+<h4 class="metrics-card-title">Route Advisory Metrics</h4>
 
-      <div class="advisory-callout" id="advisory-text">
-        Most skiing courses in Gulmarg kick off early in the morning. Consequently, flying in a day ahead of schedule is recommended to acclimatize to the high altitude.
-      </div>
-    </div>
+<div class="metric-row">
+<span class="metric-label">EST. TRAVEL TIME</span>
+<strong class="metric-val" id="metric-duration">2.5 Hours</strong>
+</div>
 
-  </div>
+<div class="metric-row">
+<span class="metric-label">ROAD PREPARATION</span>
+<strong class="metric-val" id="metric-prep">Regular Winter Tires</strong>
+</div>
+
+<div class="metric-row">
+<span class="metric-label">SAFETY RATING</span>
+<strong class="metric-val" id="metric-safety" style="color: #10b981;">Highly Accessible</strong>
+</div>
+
+<div class="advisory-callout" id="advisory-text">
+Most skiing courses in Gulmarg kick off early in the morning. Consequently, flying in a day ahead of schedule is recommended to acclimatize to the high altitude.
+</div>
+</div>
+
+</div>
 
 </div>
 
@@ -481,77 +481,77 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 <div class="glacial-planning-wrapper" style="
-  max-width: 900px;
-  margin: 65px auto;
-  font-family: 'Inter', system-ui, sans-serif;
-  box-sizing: border-box;
+max-width: 900px;
+margin: 65px auto;
+font-family: 'Inter', system-ui, sans-serif;
+box-sizing: border-box;
 ">
 
-  <!-- Section Header (Indigo Styled) -->
-  <div style="margin-bottom: 30px; border-left: 4px solid #6366f1; padding-left: 15px;">
-    <h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="skiing-course-guidelines"><span class="ez-toc-section" id="Skiing_Course_Guidelines"></span>Skiing Course Guidelines<span class="ez-toc-section-end"></span></h2>
-    <p style="font-size: 14.5px; color: #64748b; margin: 0;">Important checklists to review before booking your structured skiing lessons.</p>
-  </div>
+<!-- Section Header (Indigo Styled) -->
+<div style="margin-bottom: 30px; border-left: 4px solid #6366f1; padding-left: 15px;">
+<h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="skiing-course-guidelines">Skiing Course Guidelines</h2>
+<p style="font-size: 14.5px; color: #64748b; margin: 0;">Important checklists to review before booking your structured skiing lessons.</p>
+</div>
 
-  <!-- Premium Capsule Timeline -->
-  <div class="capsule-timeline-container">
-    
-    <!-- Continuous Vertical Gradient Line -->
-    <div class="timeline-vertical-path"></div>
+<!-- Premium Capsule Timeline -->
+<div class="capsule-timeline-container">
 
-    <!-- Guideline Card 1 -->
-    <div class="timeline-capsule-item">
-      <div class="glow-double-ring">
-        <span class="ring-core"></span>
-      </div>
-      <div class="timeline-info-capsule">
-        <strong class="capsule-title">Confirm Gondola Pass Inclusions</strong>
-        <p class="capsule-desc">
-          Verify if your beginner skiing course registration package covers Phase 1 (Kongdoori) Gondola passes. Indeed, purchasing individual tickets daily is significantly more expensive.
-        </p>
-      </div>
-    </div>
+<!-- Continuous Vertical Gradient Line -->
+<div class="timeline-vertical-path"></div>
 
-    <!-- Guideline Card 2 -->
-    <div class="timeline-capsule-item">
-      <div class="glow-double-ring">
-        <span class="ring-core"></span>
-      </div>
-      <div class="timeline-info-capsule">
-        <strong class="capsule-title">Ensure Certified Coach Standards</strong>
-        <p class="capsule-desc">
-          Always train with skiing instructors certified by IISM or carrying equivalent state skiing credentials to avoid learning incorrect edging habits.
-        </p>
-      </div>
-    </div>
+<!-- Guideline Card 1 -->
+<div class="timeline-capsule-item">
+<div class="glow-double-ring">
+<span class="ring-core"></span>
+</div>
+<div class="timeline-info-capsule">
+<strong class="capsule-title">Confirm Gondola Pass Inclusions</strong>
+<p class="capsule-desc">
+Verify if your beginner skiing course registration package covers Phase 1 (Kongdoori) Gondola passes. Indeed, purchasing individual tickets daily is significantly more expensive.
+</p>
+</div>
+</div>
 
-    <!-- Guideline Card 3 -->
-    <div class="timeline-capsule-item">
-      <div class="glow-double-ring">
-        <span class="ring-core"></span>
-      </div>
-      <div class="timeline-info-capsule">
-        <strong class="capsule-title">Pack Thermal Base Layers &amp; Skiing Mittens</strong>
-        <p class="capsule-desc">
-          Gulmarg temperatures drop below freezing regularly. Specifically, wearing insulated thermals and waterproof skiing mittens prevents frostbite during long training hours.
-        </p>
-      </div>
-    </div>
+<!-- Guideline Card 2 -->
+<div class="timeline-capsule-item">
+<div class="glow-double-ring">
+<span class="ring-core"></span>
+</div>
+<div class="timeline-info-capsule">
+<strong class="capsule-title">Ensure Certified Coach Standards</strong>
+<p class="capsule-desc">
+Always train with skiing instructors certified by IISM or carrying equivalent state skiing credentials to avoid learning incorrect edging habits.
+</p>
+</div>
+</div>
 
-    <!-- Guideline Card 4 -->
-    <div class="timeline-capsule-item">
-      <div class="glow-double-ring">
-        <span class="ring-core"></span>
-      </div>
-      <div class="timeline-info-capsule">
-        <strong class="capsule-title">Secure Early Winter Reservations</strong>
-        <p class="capsule-desc">
-          Beginner batches fill up within hours of schedule release. Consequently, secure your slots early via the <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" class="capsule-inline-link" target="_blank" rel="sponsored noopener noreferrer">winter skiing course in Gulmarg</a> by Olixora Travels.
-        </p>
-      </div>
-    </div>
+<!-- Guideline Card 3 -->
+<div class="timeline-capsule-item">
+<div class="glow-double-ring">
+<span class="ring-core"></span>
+</div>
+<div class="timeline-info-capsule">
+<strong class="capsule-title">Pack Thermal Base Layers &amp; Skiing Mittens</strong>
+<p class="capsule-desc">
+Gulmarg temperatures drop below freezing regularly. Specifically, wearing insulated thermals and waterproof skiing mittens prevents frostbite during long training hours.
+</p>
+</div>
+</div>
 
-  </div>
+<!-- Guideline Card 4 -->
+<div class="timeline-capsule-item">
+<div class="glow-double-ring">
+<span class="ring-core"></span>
+</div>
+<div class="timeline-info-capsule">
+<strong class="capsule-title">Secure Early Winter Reservations</strong>
+<p class="capsule-desc">
+Beginner batches fill up within hours of schedule release. Consequently, secure your slots early via the <a href="https://olixoratravels.com/trip/winter-ski-course-gulmarg/" class="capsule-inline-link" target="_blank" rel="sponsored noopener noreferrer">winter skiing course in Gulmarg</a> by Olixora Travels.
+</p>
+</div>
+</div>
+
+</div>
 
 </div>
 
@@ -562,78 +562,78 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 <div class="faq-accordion-section" style="
-  max-width: 900px;
-  margin: 65px auto;
-  font-family: 'Inter', system-ui, sans-serif;
-  box-sizing: border-box;
-  line-height: 1.6;
+max-width: 900px;
+margin: 65px auto;
+font-family: 'Inter', system-ui, sans-serif;
+box-sizing: border-box;
+line-height: 1.6;
 ">
-  
-  <!-- Section Header (Indigo Styled left marker) -->
-  <div style="margin-bottom: 30px; border-left: 4px solid #6366f1; padding-left: 15px;">
-    <h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="frequently-asked-questions"><span class="ez-toc-section" id="Frequently_Asked_Questions"></span>Frequently Asked Questions<span class="ez-toc-section-end"></span></h2>
-    <p style="font-size: 14.5px; color: #64748b; margin: 0;">Clear answers to common questions about skiing courses in Gulmarg.</p>
-  </div>
 
-  <!-- Glacial Accordion List -->
-  <div class="faq-accordion-container" style="max-width: 100%;">
-    
-    <!-- Question 1 -->
-    <details class="faq-details" open="">
-      <summary class="faq-summary">
-        <h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;"><span class="ez-toc-section" id="Does_IISM_Gulmarg_offer_skiing_courses_for_absolute_beginners"></span>Does IISM Gulmarg offer skiing courses for absolute beginners?<span class="ez-toc-section-end"></span></h4>
-        <span class="accordion-icon">➔</span>
-      </summary>
-      <div class="faq-content">
-        <p>Yes, IISM Gulmarg offers highly structured beginner skiing courses. The institute conducts multiple 14-day training camps throughout the winter. Consequently, first-time skiers can master safe posture control under certified coaches.</p>
-      </div>
-    </details>
+<!-- Section Header (Indigo Styled left marker) -->
+<div style="margin-bottom: 30px; border-left: 4px solid #6366f1; padding-left: 15px;">
+<h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p style="font-size: 14.5px; color: #64748b; margin: 0;">Clear answers to common questions about skiing courses in Gulmarg.</p>
+</div>
 
-    <!-- Question 2 -->
-    <details class="faq-details">
-      <summary class="faq-summary">
-        <h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;"><span class="ez-toc-section" id="How_much_does_a_beginner_skiing_course_in_Gulmarg_cost"></span>How much does a beginner skiing course in Gulmarg cost?<span class="ez-toc-section-end"></span></h4>
-        <span class="accordion-icon">➔</span>
-      </summary>
-      <div class="faq-content">
-        <p>A standard 7-day private skiing lesson package in Gulmarg costs between ₹25,000 and ₹35,000. Subsidized 14-day government training courses cost around ₹15,000, which includes meals and shared lodging. Consequently, government courses offer excellent value.</p>
-      </div>
-    </details>
+<!-- Glacial Accordion List -->
+<div class="faq-accordion-container" style="max-width: 100%;">
 
-    <!-- Question 3 -->
-    <details class="faq-details">
-      <summary class="faq-summary">
-        <h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;"><span class="ez-toc-section" id="When_is_the_best_month_to_join_a_Gulmarg_beginner_skiing_course"></span>When is the best month to join a Gulmarg beginner skiing course?<span class="ez-toc-section-end"></span></h4>
-        <span class="accordion-icon">➔</span>
-      </summary>
-      <div class="faq-content">
-        <p>The peak season for beginner skiing courses runs from mid-January to mid-March. Early December typically has thin snow coverage, whereas late March brings warmer weather and slushy slopes. Therefore, mid-winter is the ideal time to learn.</p>
-      </div>
-    </details>
+<!-- Question 1 -->
+<details class="faq-details" open="">
+<summary class="faq-summary">
+<h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;">Does IISM Gulmarg offer skiing courses for absolute beginners?</h4>
+<span class="accordion-icon">➔</span>
+</summary>
+<div class="faq-content">
+<p>Yes, IISM Gulmarg offers highly structured beginner skiing courses. The institute conducts multiple 14-day training camps throughout the winter. Consequently, first-time skiers can master safe posture control under certified coaches.</p>
+</div>
+</details>
 
-    <!-- Question 4 -->
-    <details class="faq-details">
-      <summary class="faq-summary">
-        <h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;"><span class="ez-toc-section" id="Is_skiing_equipment_included_in_the_training_packages"></span>Is skiing equipment included in the training packages?<span class="ez-toc-section-end"></span></h4>
-        <span class="accordion-icon">➔</span>
-      </summary>
-      <div class="faq-content">
-        <p>Yes, standard skis, boots, and poles are included in your course registration fee. Specifically, instructors will help fit your ski boots to prevent foot cramps. However, you must bring your own waterproof gloves and skiing goggles.</p>
-      </div>
-    </details>
+<!-- Question 2 -->
+<details class="faq-details">
+<summary class="faq-summary">
+<h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;">How much does a beginner skiing course in Gulmarg cost?</h4>
+<span class="accordion-icon">➔</span>
+</summary>
+<div class="faq-content">
+<p>A standard 7-day private skiing lesson package in Gulmarg costs between ₹25,000 and ₹35,000. Subsidized 14-day government training courses cost around ₹15,000, which includes meals and shared lodging. Consequently, government courses offer excellent value.</p>
+</div>
+</details>
 
-    <!-- Question 5 -->
-    <details class="faq-details">
-      <summary class="faq-summary">
-        <h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;"><span class="ez-toc-section" id="Can_children_join_the_beginner_skiing_courses_in_Gulmarg"></span>Can children join the beginner skiing courses in Gulmarg?<span class="ez-toc-section-end"></span></h4>
-        <span class="accordion-icon">➔</span>
-      </summary>
-      <div class="faq-content">
-        <p>Yes, children above eight years old can join basic skiing courses in Gulmarg. Most academies structure lessons by age groups to maintain safety and learning focus. Consequently, kids can learn to ride safely in dedicated classes.</p>
-      </div>
-    </details>
+<!-- Question 3 -->
+<details class="faq-details">
+<summary class="faq-summary">
+<h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;">When is the best month to join a Gulmarg beginner skiing course?</h4>
+<span class="accordion-icon">➔</span>
+</summary>
+<div class="faq-content">
+<p>The peak season for beginner skiing courses runs from mid-January to mid-March. Early December typically has thin snow coverage, whereas late March brings warmer weather and slushy slopes. Therefore, mid-winter is the ideal time to learn.</p>
+</div>
+</details>
 
-  </div>
+<!-- Question 4 -->
+<details class="faq-details">
+<summary class="faq-summary">
+<h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;">Is skiing equipment included in the training packages?</h4>
+<span class="accordion-icon">➔</span>
+</summary>
+<div class="faq-content">
+<p>Yes, standard skis, boots, and poles are included in your course registration fee. Specifically, instructors will help fit your ski boots to prevent foot cramps. However, you must bring your own waterproof gloves and skiing goggles.</p>
+</div>
+</details>
+
+<!-- Question 5 -->
+<details class="faq-details">
+<summary class="faq-summary">
+<h4 style="margin: 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: #0f172a !important; border: none !important; padding: 0 !important; display: inline;">Can children join the beginner skiing courses in Gulmarg?</h4>
+<span class="accordion-icon">➔</span>
+</summary>
+<div class="faq-content">
+<p>Yes, children above eight years old can join basic skiing courses in Gulmarg. Most academies structure lessons by age groups to maintain safety and learning focus. Consequently, kids can learn to ride safely in dedicated classes.</p>
+</div>
+</details>
+
+</div>
 
 </div>
 
@@ -647,63 +647,63 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 <div class="glacial-takeaways-wrapper" style="
-  max-width: 900px;
-  margin: 65px auto;
-  padding: 45px 24px;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px -15px rgba(99, 102, 241, 0.05);
-  font-family: 'Inter', system-ui, sans-serif;
-  box-sizing: border-box;
+max-width: 900px;
+margin: 65px auto;
+padding: 45px 24px;
+background-color: #ffffff;
+border: 1px solid #cbd5e1;
+border-radius: 16px;
+box-shadow: 0 10px 30px -15px rgba(99, 102, 241, 0.05);
+font-family: 'Inter', system-ui, sans-serif;
+box-sizing: border-box;
 ">
 
-  <!-- Section Header (Indigo Styled left marker) -->
-  <div style="margin-bottom: 35px; border-left: 4px solid #6366f1; padding-left: 15px;">
-    <h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="course-timeline"><span class="ez-toc-section" id="Course_Timeline"></span>Course Timeline<span class="ez-toc-section-end"></span></h2>
-    <p style="font-size: 14.5px; color: #64748b; margin: 0;">A breakdown of what to expect during a standard week-long ski course.</p>
-  </div>
+<!-- Section Header (Indigo Styled left marker) -->
+<div style="margin-bottom: 35px; border-left: 4px solid #6366f1; padding-left: 15px;">
+<h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 5px 0;" id="course-timeline">Course Timeline</h2>
+<p style="font-size: 14.5px; color: #64748b; margin: 0;">A breakdown of what to expect during a standard week-long ski course.</p>
+</div>
 
-  <!-- Magnetic Floating Timeline -->
-  <div class="magnetic-timeline-container" style="position: relative; padding: 10px 0;">
-    
-    <!-- Vertical Path Line with Gradient fill -->
-    <div class="magnetic-path-line"></div>
+<!-- Magnetic Floating Timeline -->
+<div class="magnetic-timeline-container" style="position: relative; padding: 10px 0;">
 
-    <!-- Day 1-2 Card -->
-    <div class="magnetic-timeline-item">
-      <div class="magnetic-node">
-        <span class="magnetic-number">01</span>
-      </div>
-      <div class="magnetic-glass-card">
-        <h3 class="timeline-card-title" id="base-flat-stance-day-1-4"><span class="ez-toc-section" id="Base_Flat_Stance_Day_1-4"></span>Base Flat Stance (Day 1-4)<span class="ez-toc-section-end"></span></h3>
-        <p class="timeline-card-desc">Practice sliding postures, balance distribution, and snowplough stops on flat nursery slopes under instructor guidance.</p>
-      </div>
-    </div>
+<!-- Vertical Path Line with Gradient fill -->
+<div class="magnetic-path-line"></div>
 
-    <!-- Day 3-5 Card -->
-    <div class="magnetic-timeline-item">
-      <div class="magnetic-node">
-        <span class="magnetic-number">02</span>
-      </div>
-      <div class="magnetic-glass-card">
-        <h3 class="timeline-card-title" id="kongdoori-turn-linking-day-5-10"><span class="ez-toc-section" id="Kongdoori_Turn_Linking_Day_5-10"></span>Kongdoori Turn Linking (Day 5-10)<span class="ez-toc-section-end"></span></h3>
-        <p class="timeline-card-desc">Transition to gentle blue runs using basic snowplough turns. Learn edge control and sliding speed management.</p>
-      </div>
-    </div>
+<!-- Day 1-2 Card -->
+<div class="magnetic-timeline-item">
+<div class="magnetic-node">
+<span class="magnetic-number">01</span>
+</div>
+<div class="magnetic-glass-card">
+<h3 class="timeline-card-title" id="base-flat-stance-day-1-4">Base Flat Stance (Day 1-4)</h3>
+<p class="timeline-card-desc">Practice sliding postures, balance distribution, and snowplough stops on flat nursery slopes under instructor guidance.</p>
+</div>
+</div>
 
-    <!-- Day 6-7 Card -->
-    <div class="magnetic-timeline-item">
-      <div class="magnetic-node">
-        <span class="magnetic-number">03</span>
-      </div>
-      <div class="magnetic-glass-card">
-        <h3 class="timeline-card-title" id="apharwat-parallel-runs-day-11-14"><span class="ez-toc-section" id="Apharwat_Parallel_Runs_Day_11-14"></span>Apharwat Parallel Runs (Day 11-14)<span class="ez-toc-section-end"></span></h3>
-        <p class="timeline-card-desc">Master basic parallel turns and navigate steeper intermediate slopes, laying early habits for advanced riding.</p>
-      </div>
-    </div>
+<!-- Day 3-5 Card -->
+<div class="magnetic-timeline-item">
+<div class="magnetic-node">
+<span class="magnetic-number">02</span>
+</div>
+<div class="magnetic-glass-card">
+<h3 class="timeline-card-title" id="kongdoori-turn-linking-day-5-10">Kongdoori Turn Linking (Day 5-10)</h3>
+<p class="timeline-card-desc">Transition to gentle blue runs using basic snowplough turns. Learn edge control and sliding speed management.</p>
+</div>
+</div>
 
-  </div>
+<!-- Day 6-7 Card -->
+<div class="magnetic-timeline-item">
+<div class="magnetic-node">
+<span class="magnetic-number">03</span>
+</div>
+<div class="magnetic-glass-card">
+<h3 class="timeline-card-title" id="apharwat-parallel-runs-day-11-14">Apharwat Parallel Runs (Day 11-14)</h3>
+<p class="timeline-card-desc">Master basic parallel turns and navigate steeper intermediate slopes, laying early habits for advanced riding.</p>
+</div>
+</div>
+
+</div>
 
 </div>
 
@@ -717,122 +717,122 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 <div class="blog-ending-section" style="
-  max-width: 900px;
-  margin: 65px auto 0 auto;
-  font-family: 'Inter', system-ui, sans-serif;
-  box-sizing: border-box;
+max-width: 900px;
+margin: 65px auto 0 auto;
+font-family: 'Inter', system-ui, sans-serif;
+box-sizing: border-box;
 ">
-  
-  <!-- Final Thoughts Block (At the top) -->
-  <div class="final-thoughts-box" style="
-    margin-bottom: 45px; 
-    border-left: 4px solid #6366f1; 
-    padding: 5px 0 5px 20px;
-  ">
-    <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; margin: 0 0 15px 0; line-height: 1.3; border: none; padding: 0;" id="final-thoughts"><span class="ez-toc-section" id="Final_Thoughts"></span>Final Thoughts<span class="ez-toc-section-end"></span></h2>
-    
-    <p style="font-size: 15px; color: #475569; line-height: 1.65; margin: 0 0 15px 0;">
-      Ultimately, booking a certified skiing course is the best way to master correct stance habits and learn safely. The combination of gentle nursery slopes, professional skiing academies, and calm weather conditions ensures an excellent learning experience.
-    </p>
-    
-    <p style="font-size: 15px; color: #475569; line-height: 1.65; margin: 0;">
-      Therefore, select your academy based on your budget and skill level. Consequently, by preparing properly, you will enjoy a safe and unforgettable Himalayan adventure.
-    </p>
-  </div>
 
-  <!-- Stay Inspired (Premium Glassmorphic Neon Form) -->
-  <div class="newsletter-glow-card" id="newsletter-glow-card">
-    <div class="pulsing-glow-overlay"></div>
-    <div class="card-inner-frame"></div>
-    
-    <!-- Outer Form Wrapper -->
-    <div class="form-content-wrapper" id="form-container-block">
-      <div class="mountain-icon-spin">🏔️</div>
-      <h2 class="card-glow-title" id="stay-inspired"><span class="ez-toc-section" id="Stay_Inspired"></span>Stay Inspired<span class="ez-toc-section-end"></span></h2>
-      <p class="newsletter-glow-desc">
-        Subscribe to our newsletter to receive expert packing checklists, high-altitude fitness guides, and the latest snow reports from the Himalayas.
-      </p>
+<!-- Final Thoughts Block (At the top) -->
+<div class="final-thoughts-box" style="
+margin-bottom: 45px; 
+border-left: 4px solid #6366f1; 
+padding: 5px 0 5px 20px;
+">
+<h2 style="font-size: 22px; font-weight: 700; color: #0f172a; margin: 0 0 15px 0; line-height: 1.3; border: none; padding: 0;" id="final-thoughts">Final Thoughts</h2>
 
-      <!-- Dynamic Inline Status Notification Box -->
-      <div class="form-notification-box" id="form-notification">
-        <span id="notification-text">Notification message.</span>
-      </div>
+<p style="font-size: 15px; color: #475569; line-height: 1.65; margin: 0 0 15px 0;">
+Ultimately, booking a certified skiing course is the best way to master correct stance habits and learn safely. The combination of gentle nursery slopes, professional skiing academies, and calm weather conditions ensures an excellent learning experience.
+</p>
 
-      <!-- Custom Data Collection Form -->
-      <form class="custom-sheet-form" id="newsletter-google-form">
-        
-        <div class="input-glow-group">
-          <!-- Name Input -->
-          <div class="field-container">
-            <span class="field-icon">👤</span>
-            <input type="text" id="user-name" name="Name" placeholder="Your Name (Required)" required="">
-            <div class="focus-glow-line"></div>
-          </div>
-          
-          <!-- Whatsapp Input -->
-          <div class="field-container">
-            <span class="field-icon">💬</span>
-            <input type="tel" id="user-whatsapp" name="Whatsapp" placeholder="WhatsApp (Optional)">
-            <div class="focus-glow-line"></div>
-          </div>
-          
-          <!-- Email Input -->
-          <div class="field-container">
-            <span class="field-icon">✉️</span>
-            <input type="email" id="user-email" name="Email" placeholder="Email (Optional)">
-            <div class="focus-glow-line"></div>
-          </div>
-        </div>
+<p style="font-size: 15px; color: #475569; line-height: 1.65; margin: 0;">
+Therefore, select your academy based on your budget and skill level. Consequently, by preparing properly, you will enjoy a safe and unforgettable Himalayan adventure.
+</p>
+</div>
 
-        <p class="fill-instruction-note">
-          * Enter either WhatsApp or Email along with your Name to submit.
-        </p>
+<!-- Stay Inspired (Premium Glassmorphic Neon Form) -->
+<div class="newsletter-glow-card" id="newsletter-glow-card">
+<div class="pulsing-glow-overlay"></div>
+<div class="card-inner-frame"></div>
 
-        <!-- Premium Shimmer Submit Button -->
-        <button type="submit" class="shimmer-submit-btn" id="submit-btn">
-          <span class="btn-shine"></span>
-          <span id="submit-btn-text">Subscribe Now</span>
-        </button>
+<!-- Outer Form Wrapper -->
+<div class="form-content-wrapper" id="form-container-block">
+<div class="mountain-icon-spin">🏔️</div>
+<h2 class="card-glow-title" id="stay-inspired">Stay Inspired</h2>
+<p class="newsletter-glow-desc">
+Subscribe to our newsletter to receive expert packing checklists, high-altitude fitness guides, and the latest snow reports from the Himalayas.
+</p>
 
-        <!-- Promotional Data Policy Disclaimer -->
-        <p class="form-disclaimer-policy">
-          Your data will be collected strictly for promotional purposes and for recommending discounted offers on treks, trips, activities, and winter courses from our associated companies.
-        </p>
-      </form>
-    </div>
+<!-- Dynamic Inline Status Notification Box -->
+<div class="form-notification-box" id="form-notification">
+<span id="notification-text">Notification message.</span>
+</div>
 
-    <!-- Corrected Flow Success Screen (Dynamic relative height sizing) -->
-    <div class="success-screen-flow" id="success-screen-block">
-      <div class="success-ring-pulse">
-        <div class="success-checkmark">✓</div>
-      </div>
-      <h3 class="success-heading" id="welcome-to-the-club"><span class="ez-toc-section" id="Welcome_to_the_Club"></span>Welcome to the Club!<span class="ez-toc-section-end"></span></h3>
-      <p class="success-subtext">Subscription saved. Get ready to receive premium Himalayan adventure guides straight to your feed.</p>
-    </div>
+<!-- Custom Data Collection Form -->
+<form class="custom-sheet-form" id="newsletter-google-form">
 
-  </div>
+<div class="input-glow-group">
+<!-- Name Input -->
+<div class="field-container">
+<span class="field-icon">👤</span>
+<input type="text" id="user-name" name="Name" placeholder="Your Name (Required)" required="">
+<div class="focus-glow-line"></div>
+</div>
 
-  <!-- Ready to Book Your Skiing Adventure (Olixora Booking CTA in Indigo & Violet) -->
-  <div class="booking-cta-card">
-    <div class="booking-glow-orb"></div>
-    <h4 style="font-size: 22px; font-weight: 700; margin: 0 0 12px 0; color: #ffffff; position: relative; z-index: 2;"><span class="ez-toc-section" id="Ready_to_Book_Your_Skiing_Adventure"></span>Ready to Book Your Skiing Adventure?<span class="ez-toc-section-end"></span></h4>
-    <p style="font-size: 14.5px; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; color: #f5f3ff; position: relative; z-index: 2;">
-      For travellers looking for a guided beginner experience, the Beginner Skiing Course in Gulmarg by Olixora is the perfect choice. The programme is designed specifically for first-time skiers, offering professional instruction, accommodation, skiing equipment rentals, and on-slope support throughout your learning journey.
-    </p>
-    <a href="/compare/">Explore the Beginner Skiing Course in Gulmarg</a>
-  </div>
+<!-- Whatsapp Input -->
+<div class="field-container">
+<span class="field-icon">💬</span>
+<input type="tel" id="user-whatsapp" name="Whatsapp" placeholder="WhatsApp (Optional)">
+<div class="focus-glow-line"></div>
+</div>
 
-  <!-- Subtle AI Image Disclosure Note -->
-  <div class="editorial-disclosure" style="
-    text-align: center; 
-    margin-top: 35px; 
-    font-size: 12px; 
-    color: #94a3b8; 
-    font-style: italic;
-    letter-spacing: 0.3px;
-  ">
-    Note: Most of the images used in this article are blended with AI to enhance visual clarity.
-  </div>
+<!-- Email Input -->
+<div class="field-container">
+<span class="field-icon">✉️</span>
+<input type="email" id="user-email" name="Email" placeholder="Email (Optional)">
+<div class="focus-glow-line"></div>
+</div>
+</div>
+
+<p class="fill-instruction-note">
+* Enter either WhatsApp or Email along with your Name to submit.
+</p>
+
+<!-- Premium Shimmer Submit Button -->
+<button type="submit" class="shimmer-submit-btn" id="submit-btn">
+<span class="btn-shine"></span>
+<span id="submit-btn-text">Subscribe Now</span>
+</button>
+
+<!-- Promotional Data Policy Disclaimer -->
+<p class="form-disclaimer-policy">
+Your data will be collected strictly for promotional purposes and for recommending discounted offers on treks, trips, activities, and winter courses from our associated companies.
+</p>
+</form>
+</div>
+
+<!-- Corrected Flow Success Screen (Dynamic relative height sizing) -->
+<div class="success-screen-flow" id="success-screen-block">
+<div class="success-ring-pulse">
+<div class="success-checkmark">✓</div>
+</div>
+<h3 class="success-heading" id="welcome-to-the-club">Welcome to the Club!</h3>
+<p class="success-subtext">Subscription saved. Get ready to receive premium Himalayan adventure guides straight to your feed.</p>
+</div>
+
+</div>
+
+<!-- Ready to Book Your Skiing Adventure (Olixora Booking CTA in Indigo & Violet) -->
+<div class="booking-cta-card">
+<div class="booking-glow-orb"></div>
+<h4 style="font-size: 22px; font-weight: 700; margin: 0 0 12px 0; color: #ffffff; position: relative; z-index: 2;">Ready to Book Your Skiing Adventure?</h4>
+<p style="font-size: 14.5px; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; color: #f5f3ff; position: relative; z-index: 2;">
+For travellers looking for a guided beginner experience, the Beginner Skiing Course in Gulmarg by Olixora is the perfect choice. The programme is designed specifically for first-time skiers, offering professional instruction, accommodation, skiing equipment rentals, and on-slope support throughout your learning journey.
+</p>
+<a href="/compare/">Explore the Beginner Skiing Course in Gulmarg</a>
+</div>
+
+<!-- Subtle AI Image Disclosure Note -->
+<div class="editorial-disclosure" style="
+text-align: center; 
+margin-top: 35px; 
+font-size: 12px; 
+color: #94a3b8; 
+font-style: italic;
+letter-spacing: 0.3px;
+">
+Note: Most of the images used in this article are blended with AI to enhance visual clarity.
+</div>
 
 </div>
 
@@ -845,7 +845,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <h2 id="merged-winter-ski-course-gulmarg">Extended Deep-Dive: What to Expect During a 6-Day Winter Ski Course in Gulmarg: A Complete Beginner’s Guide</h2>
 
-<h2 class="wp-block-heading" id="the-moment-of-truth"><span class="ez-toc-section" id="The_Moment_of_Truth"></span>The Moment of Truth<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="the-moment-of-truth">The Moment of Truth</h2>
 
 
 
@@ -865,7 +865,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="why-gulmarg-is-the-best-place-in-india-to-learn-skiing"><span class="ez-toc-section" id="Why_Gulmarg_Is_the_Best_Place_in_India_to_Learn_Skiing"></span>Why Gulmarg Is the Best Place in India to Learn Skiing<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="why-gulmarg-is-the-best-place-in-india-to-learn-skiing">Why Gulmarg Is the Best Place in India to Learn Skiing</h2>
 
 
 
@@ -885,7 +885,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="gulmarg-vs-international-ski-destinations"><span class="ez-toc-section" id="Gulmarg_vs_International_Ski_Destinations"></span>Gulmarg vs International Ski Destinations<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="gulmarg-vs-international-ski-destinations">Gulmarg vs International Ski Destinations</h2>
 
 
 
@@ -901,7 +901,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="is-a-winter-ski-course-right-for-you"><span class="ez-toc-section" id="Is_a_Winter_Ski_Course_Right_for_You"></span>Is a Winter Ski Course Right for You?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="is-a-winter-ski-course-right-for-you">Is a Winter Ski Course Right for You?</h2>
 
 
 
@@ -943,7 +943,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="what-to-expect-before-the-course-begins"><span class="ez-toc-section" id="What_to_Expect_Before_the_Course_Begins"></span>What to Expect Before the Course Begins<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="what-to-expect-before-the-course-begins">What to Expect Before the Course Begins</h2>
 
 
 
@@ -959,7 +959,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="what-happens-during-a-6-day-winter-ski-course"><span class="ez-toc-section" id="What_Happens_During_a_6-Day_Winter_Ski_Course"></span>What Happens During a 6-Day Winter Ski Course?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="what-happens-during-a-6-day-winter-ski-course">What Happens During a 6-Day Winter Ski Course?</h2>
 
 
 
@@ -967,7 +967,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading"><span class="ez-toc-section" id="DAY_1_%E2%80%93_LEARNING_THE_BASICS"></span>DAY 1 &#8211; LEARNING THE BASICS<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading">DAY 1 &#8211; LEARNING THE BASICS</h4>
 
 
 
@@ -1001,7 +1001,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading" style="padding-top:30px;padding-bottom:0"><span class="ez-toc-section" id="DAY_2_%E2%80%93_CONTROLLING_YOUR_SPEED"></span>DAY 2 – CONTROLLING YOUR SPEED<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading" style="padding-top:30px;padding-bottom:0">DAY 2 – CONTROLLING YOUR SPEED</h4>
 
 
 
@@ -1039,7 +1039,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading" style="padding-top:30px"><span class="ez-toc-section" id="DAY_3_%E2%80%93_LEARNING_TO_TURN"></span>DAY 3 – LEARNING TO TURN<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading" style="padding-top:30px">DAY 3 – LEARNING TO TURN</h4>
 
 
 
@@ -1073,7 +1073,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading" style="padding-top:30px"><span class="ez-toc-section" id="DAY_4_%E2%80%93_PUTTING_EVERYTHING_TOGETHER"></span>DAY 4 – PUTTING EVERYTHING TOGETHER<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading" style="padding-top:30px">DAY 4 – PUTTING EVERYTHING TOGETHER</h4>
 
 
 
@@ -1111,7 +1111,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading" style="padding-top:30px"><span class="ez-toc-section" id="DAY_5_%E2%80%93_REFINING_YOUR_TECHNIQUE"></span>DAY 5 – REFINING YOUR TECHNIQUE<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading" style="padding-top:30px">DAY 5 – REFINING YOUR TECHNIQUE</h4>
 
 
 
@@ -1119,7 +1119,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading" style="padding-top:30px"><span class="ez-toc-section" id="DAY_6_%E2%80%93_YOUR_GRADUATION_RUN"></span>DAY 6 – YOUR GRADUATION RUN<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading" style="padding-top:30px">DAY 6 – YOUR GRADUATION RUN</h4>
 
 
 
@@ -1135,7 +1135,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="at-a-glance-your-learning-journey"><span class="ez-toc-section" id="At_a_Glance_Your_Learning_Journey"></span>At a Glance: Your Learning Journey<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="at-a-glance-your-learning-journey">At a Glance: Your Learning Journey</h2>
 
 
 
@@ -1147,7 +1147,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="what-to-pack-for-a-winter-ski-course"><span class="ez-toc-section" id="What_to_Pack_for_a_Winter_Ski_Course"></span>What to Pack for a Winter Ski Course<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="what-to-pack-for-a-winter-ski-course">What to Pack for a Winter Ski Course</h2>
 
 
 
@@ -1155,7 +1155,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading"><span class="ez-toc-section" id="Essential_Packing_Checklist"></span>Essential Packing Checklist<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading">Essential Packing Checklist</h4>
 
 
 
@@ -1175,7 +1175,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="how-much-does-a-winter-ski-course-cost"><span class="ez-toc-section" id="How_Much_Does_a_Winter_Ski_Course_Cost"></span>How Much Does a Winter Ski Course Cost?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="how-much-does-a-winter-ski-course-cost">How Much Does a Winter Ski Course Cost?</h2>
 
 
 
@@ -1183,7 +1183,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading"><span class="ez-toc-section" id="Estimated_Budget_for_Indian_Travellers"></span>Estimated Budget for Indian Travellers<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading">Estimated Budget for Indian Travellers</h4>
 
 
 
@@ -1199,7 +1199,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="common-beginner-mistakes-to-avoid"><span class="ez-toc-section" id="Common_Beginner_Mistakes_to_Avoid"></span>Common Beginner Mistakes to Avoid<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="common-beginner-mistakes-to-avoid">Common Beginner Mistakes to Avoid</h2>
 
 
 
@@ -1207,7 +1207,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading"><span class="ez-toc-section" id="Wearing_Too_Many_Clothes"></span>Wearing Too Many Clothes<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading">Wearing Too Many Clothes</h4>
 
 
 
@@ -1215,7 +1215,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading"><span class="ez-toc-section" id="Comparing_Yourself_to_Others"></span>Comparing Yourself to Others<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading">Comparing Yourself to Others</h4>
 
 
 
@@ -1223,7 +1223,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading"><span class="ez-toc-section" id="Looking_Down_at_Your_Skis"></span>Looking Down at Your Skis<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading">Looking Down at Your Skis</h4>
 
 
 
@@ -1231,7 +1231,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading"><span class="ez-toc-section" id="Skipping_Hydration"></span>Skipping Hydration<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading">Skipping Hydration</h4>
 
 
 
@@ -1239,7 +1239,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading"><span class="ez-toc-section" id="Buying_Expensive_Equipment_Too_Early"></span>Buying Expensive Equipment Too Early<span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading">Buying Expensive Equipment Too Early</h4>
 
 
 
@@ -1251,7 +1251,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="is-a-winter-ski-course-safe"><span class="ez-toc-section" id="Is_a_Winter_Ski_Course_Safe"></span>Is a Winter Ski Course Safe?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="is-a-winter-ski-course-safe">Is a Winter Ski Course Safe?</h2>
 
 
 
@@ -1267,7 +1267,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="is-a-winter-ski-course-worth-it"><span class="ez-toc-section" id="Is_a_Winter_Ski_Course_Worth_It"></span>Is a Winter Ski Course Worth It?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="is-a-winter-ski-course-worth-it">Is a Winter Ski Course Worth It?</h2>
 
 
 
@@ -1287,14 +1287,14 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="frequently-asked-questions"><span class="ez-toc-section" id="Frequently_Asked_Questions"></span>Frequently Asked Questions<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="frequently-asked-questions">Frequently Asked Questions</h2>
 
 
 
 <div class="wp-block-gutena-accordion gutena-accordion-block gutena-accordion-block-4dbea0-fe" data-single="false">
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="Can_a_complete_beginner_learn_skiing_in_six_days"></span>Can a complete beginner learn skiing in six days?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">Can a complete beginner learn skiing in six days?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1308,7 +1308,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="What_is_the_best_time_to_join_a_Winter_Ski_Course_in_Gulmarg"></span>What is the best time to join a Winter Ski Course in Gulmarg?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">What is the best time to join a Winter Ski Course in Gulmarg?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1322,7 +1322,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="How_much_does_a_Winter_Ski_Course_cost"></span>How much does a Winter Ski Course cost?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">How much does a Winter Ski Course cost?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1336,7 +1336,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="Is_skiing_in_Gulmarg_safe_for_beginners"></span>Is skiing in Gulmarg safe for beginners?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">Is skiing in Gulmarg safe for beginners?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1350,7 +1350,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="Do_I_need_to_buy_my_own_ski_equipment"></span>Do I need to buy my own ski equipment?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">Do I need to buy my own ski equipment?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1364,7 +1364,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="What_should_I_wear_during_a_Winter_Ski_Course"></span>What should I wear during a Winter Ski Course?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">What should I wear during a Winter Ski Course?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1378,7 +1378,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="Can_I_join_the_course_as_a_solo_traveller"></span>Can I join the course as a solo traveller?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">Can I join the course as a solo traveller?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1392,7 +1392,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="Is_a_Winter_Ski_Course_physically_demanding"></span>Is a Winter Ski Course physically demanding?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">Is a Winter Ski Course physically demanding?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1406,7 +1406,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="Will_I_use_the_Gulmarg_Gondola_during_the_course"></span>Will I use the Gulmarg Gondola during the course?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">Will I use the Gulmarg Gondola during the course?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1420,7 +1420,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 <div class="wp-block-gutena-accordion-panel gutena-accordion-block__panel">
 <div class="wp-block-gutena-accordion-panel-title gutena-accordion-block__panel-title"><div class="gutena-accordion-block__panel-title-inner">
-<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px"><span class="ez-toc-section" id="How_do_I_choose_the_right_Winter_Ski_Course"></span>How do I choose the right Winter Ski Course?<span class="ez-toc-section-end"></span></h6>
+<h6 class="wp-block-heading" style="margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px">How do I choose the right Winter Ski Course?</h6>
 <div class="trigger-plus-minus"><div class="horizontal"></div><div class="vertical"></div></div></div></div>
 
 
@@ -1437,7 +1437,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h2 class="wp-block-heading" id="final-thoughts"><span class="ez-toc-section" id="Final_Thoughts"></span>Final Thoughts<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="final-thoughts">Final Thoughts</h2>
 
 
 
@@ -1449,7 +1449,7 @@ mergedFrom: ["/winter-ski-course-gulmarg/"]
 
 
 
-<h4 class="wp-block-heading"><span class="ez-toc-section" id="Ready_to_make_this_winter_your_first_on_the_slopes"></span><strong>Ready to make this winter your first on the slopes? </strong><span class="ez-toc-section-end"></span></h4>
+<h4 class="wp-block-heading"><strong>Ready to make this winter your first on the slopes? </strong></h4>
 
 
 

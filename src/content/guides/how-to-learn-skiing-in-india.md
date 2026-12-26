@@ -37,7 +37,7 @@ mergedFrom: []
 
 
 
-<h2 class="wp-block-heading" id="why-learn-skiing-in-india"><span class="ez-toc-section" id="Why_Learn_Skiing_in_India"></span>Why Learn Skiing in India?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="why-learn-skiing-in-india">Why Learn Skiing in India?</h2>
 
 
 
@@ -91,7 +91,7 @@ mergedFrom: []
 
 
 
-<h2 class="wp-block-heading" id="is-skiing-difficult-for-beginners"><span class="ez-toc-section" id="Is_Skiing_Difficult_for_Beginners"></span>Is Skiing Difficult for Beginners?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="is-skiing-difficult-for-beginners">Is Skiing Difficult for Beginners?</h2>
 
 
 
@@ -141,7 +141,7 @@ mergedFrom: []
 
 
 
-<h2 class="wp-block-heading" id="where-can-you-learn-skiing-in-india"><span class="ez-toc-section" id="Where_Can_You_Learn_Skiing_in_India"></span>Where Can You Learn Skiing in India?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="where-can-you-learn-skiing-in-india">Where Can You Learn Skiing in India?</h2>
 
 
 
@@ -157,93 +157,93 @@ mergedFrom: []
 
 <div class="ski-destinations">
 
-    <div class="ski-destination-grid">
+<div class="ski-destination-grid">
 
-        <!-- Gulmarg -->
+<!-- Gulmarg -->
 
-        <div class="ski-card">
+<div class="ski-card">
 
-            <div class="ski-location">
+<div class="ski-location">
 
-                <div class="ski-icon">🎿</div>
+<div class="ski-icon">🎿</div>
 
-                <div>
-                    <h3 id="gulmarg"><span class="ez-toc-section" id="Gulmarg"></span>Gulmarg<span class="ez-toc-section-end"></span></h3>
-                    <span>Jammu &amp; Kashmir</span>
-                </div>
+<div>
+<h3 id="gulmarg">Gulmarg</h3>
+<span>Jammu &amp; Kashmir</span>
+</div>
 
-            </div>
+</div>
 
-            <p>
-                Known as <strong>India&#8217;s skiing capital</strong>, Gulmarg offers world-class snow conditions, gentle beginner slopes, internationally recognised instructors, and some of the longest ski runs in Asia. Its consistent snowfall and well-developed ski infrastructure make it the top choice for first-time skiers.
-            </p>
+<p>
+Known as <strong>India&#8217;s skiing capital</strong>, Gulmarg offers world-class snow conditions, gentle beginner slopes, internationally recognised instructors, and some of the longest ski runs in Asia. Its consistent snowfall and well-developed ski infrastructure make it the top choice for first-time skiers.
+</p>
 
-        </div>
+</div>
 
-        <!-- Auli -->
+<!-- Auli -->
 
-        <div class="ski-card">
+<div class="ski-card">
 
-            <div class="ski-location">
+<div class="ski-location">
 
-                <div class="ski-icon">🏔️</div>
+<div class="ski-icon">🏔️</div>
 
-                <div>
-                    <h3 id="auli"><span class="ez-toc-section" id="Auli"></span>Auli<span class="ez-toc-section-end"></span></h3>
-                    <span>Uttarakhand</span>
-                </div>
+<div>
+<h3 id="auli">Auli</h3>
+<span>Uttarakhand</span>
+</div>
 
-            </div>
+</div>
 
-            <p>
-                Auli is another excellent destination with breathtaking views of the Garhwal Himalayas. Its groomed slopes are suitable for beginners and intermediate skiers, making it a popular choice for families and first-time visitors.
-            </p>
+<p>
+Auli is another excellent destination with breathtaking views of the Garhwal Himalayas. Its groomed slopes are suitable for beginners and intermediate skiers, making it a popular choice for families and first-time visitors.
+</p>
 
-        </div>
+</div>
 
-        <!-- Solang Valley -->
+<!-- Solang Valley -->
 
-        <div class="ski-card">
+<div class="ski-card">
 
-            <div class="ski-location">
+<div class="ski-location">
 
-                <div class="ski-icon">❄️</div>
+<div class="ski-icon">❄️</div>
 
-                <div>
-                    <h3 id="solang-valley"><span class="ez-toc-section" id="Solang_Valley"></span>Solang Valley<span class="ez-toc-section-end"></span></h3>
-                    <span>Himachal Pradesh</span>
-                </div>
+<div>
+<h3 id="solang-valley">Solang Valley</h3>
+<span>Himachal Pradesh</span>
+</div>
 
-            </div>
+</div>
 
-            <p>
-                Located near Manali, Solang Valley offers seasonal skiing opportunities during years of good snowfall. While its slopes are smaller than Gulmarg&#8217;s, it remains a convenient destination for travellers across North India.
-            </p>
+<p>
+Located near Manali, Solang Valley offers seasonal skiing opportunities during years of good snowfall. While its slopes are smaller than Gulmarg&#8217;s, it remains a convenient destination for travellers across North India.
+</p>
 
-        </div>
+</div>
 
-        <!-- Kufri -->
+<!-- Kufri -->
 
-        <div class="ski-card">
+<div class="ski-card">
 
-            <div class="ski-location">
+<div class="ski-location">
 
-                <div class="ski-icon">⛷️</div>
+<div class="ski-icon">⛷️</div>
 
-                <div>
-                    <h3 id="kufri"><span class="ez-toc-section" id="Kufri"></span>Kufri<span class="ez-toc-section-end"></span></h3>
-                    <span>Himachal Pradesh</span>
-                </div>
+<div>
+<h3 id="kufri">Kufri</h3>
+<span>Himachal Pradesh</span>
+</div>
 
-            </div>
+</div>
 
-            <p>
-                Kufri provides a gentle introduction to skiing, making it an excellent place for first-time skiers. Snow conditions can vary depending on the season, so visitors should check the latest weather forecasts before planning their trip.
-            </p>
+<p>
+Kufri provides a gentle introduction to skiing, making it an excellent place for first-time skiers. Snow conditions can vary depending on the season, so visitors should check the latest weather forecasts before planning their trip.
+</p>
 
-        </div>
+</div>
 
-    </div>
+</div>
 
 </div>
 
@@ -257,7 +257,7 @@ mergedFrom: []
 
 
 
-<h2 class="wp-block-heading" id="why-gulmarg-is-the-best-place-to-learn-skiing"><span class="ez-toc-section" id="Why_Gulmarg_Is_the_Best_Place_to_Learn_Skiing"></span>Why Gulmarg Is the Best Place to Learn Skiing<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="why-gulmarg-is-the-best-place-to-learn-skiing">Why Gulmarg Is the Best Place to Learn Skiing</h2>
 
 
 
@@ -331,7 +331,7 @@ Opportunities to progress from beginner slopes to more advanced terrain
 
 
 
-<h2 class="wp-block-heading" id="what-equipment-do-beginners-need"><span class="ez-toc-section" id="What_Equipment_Do_Beginners_Need"></span>What Equipment Do Beginners Need?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="what-equipment-do-beginners-need">What Equipment Do Beginners Need?</h2>
 
 
 
@@ -343,7 +343,7 @@ Opportunities to progress from beginner slopes to more advanced terrain
 
 <div class="ski-pack-card">
 
-<h3 id="beginner-ski-packing-checklist"><span class="ez-toc-section" id="%F0%9F%8E%92_Beginner_Ski_Packing_Checklist"></span>🎒 Beginner Ski Packing Checklist<span class="ez-toc-section-end"></span></h3>
+<h3 id="beginner-ski-packing-checklist">🎒 Beginner Ski Packing Checklist</h3>
 
 <p>
 Whether you&#8217;re renting or bringing your own gear, here&#8217;s a complete checklist of the essential equipment and clothing you&#8217;ll need for a comfortable and enjoyable skiing experience.
@@ -424,7 +424,7 @@ Whether you&#8217;re renting or bringing your own gear, here&#8217;s a complete 
 
 
 
-<h2 class="wp-block-heading" id="how-long-does-it-take-to-learn-skiing"><span class="ez-toc-section" id="How_Long_Does_It_Take_to_Learn_Skiing"></span>How Long Does It Take to Learn Skiing?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="how-long-does-it-take-to-learn-skiing">How Long Does It Take to Learn Skiing?</h2>
 
 
 
@@ -447,7 +447,7 @@ Whether you&#8217;re renting or bringing your own gear, here&#8217;s a complete 
 <div class="timeline-card">
 
 <div class="timeline-header">
-<h3 id="day-1"><span class="ez-toc-section" id="Day_1"></span>Day 1<span class="ez-toc-section-end"></span></h3>
+<h3 id="day-1">Day 1</h3>
 <span>Getting Comfortable</span>
 </div>
 
@@ -499,7 +499,7 @@ Your first day is all about building confidence rather than speed. You&#8217;ll 
 <div class="timeline-card">
 
 <div class="timeline-header">
-<h3 id="day-2-3"><span class="ez-toc-section" id="Day_2%E2%80%933"></span>Day 2–3<span class="ez-toc-section-end"></span></h3>
+<h3 id="day-2-3">Day 2–3</h3>
 <span>Learning Control</span>
 </div>
 
@@ -546,7 +546,7 @@ By the second or third day, most beginners begin linking turns together and skii
 <div class="timeline-card">
 
 <div class="timeline-header">
-<h3 id="day-4-5"><span class="ez-toc-section" id="Day_4%E2%80%935"></span>Day 4–5<span class="ez-toc-section-end"></span></h3>
+<h3 id="day-4-5">Day 4–5</h3>
 <span>Skiing Independently</span>
 </div>
 
@@ -598,17 +598,17 @@ After several days of practice, most beginners are comfortable skiing independen
 
 <div class="ski-tip-box">
 
-    <div class="ski-tip-icon">💡</div>
+<div class="ski-tip-icon">💡</div>
 
-    <div class="ski-tip-content">
+<div class="ski-tip-content">
 
-        <h4><span class="ez-toc-section" id="Pro_Tip"></span>Pro Tip<span class="ez-toc-section-end"></span></h4>
+<h4>Pro Tip</h4>
 
-        <p>
-            <strong>Booking consecutive days of instruction is far more effective than taking single lessons spread across several weeks.</strong> Practising on back-to-back days helps reinforce muscle memory, builds confidence faster, and allows you to progress naturally from one skill to the next.
-        </p>
+<p>
+<strong>Booking consecutive days of instruction is far more effective than taking single lessons spread across several weeks.</strong> Practising on back-to-back days helps reinforce muscle memory, builds confidence faster, and allows you to progress naturally from one skill to the next.
+</p>
 
-    </div>
+</div>
 
 </div>
 
@@ -618,7 +618,7 @@ After several days of practice, most beginners are comfortable skiing independen
 
 
 
-<h2 class="wp-block-heading" id="what-happens-during-your-first-ski-lesson"><span class="ez-toc-section" id="What_Happens_During_Your_First_Ski_Lesson"></span>What Happens During Your First Ski Lesson?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="what-happens-during-your-first-ski-lesson">What Happens During Your First Ski Lesson?</h2>
 
 
 
@@ -636,7 +636,7 @@ After several days of practice, most beginners are comfortable skiing independen
 
 <div class="lesson-content">
 
-<h3 id="equipment-fitting"><span class="ez-toc-section" id="Equipment_Fitting"></span>Equipment Fitting<span class="ez-toc-section-end"></span></h3>
+<h3 id="equipment-fitting">Equipment Fitting</h3>
 
 <p>
 Your instructor or rental shop will ensure your skis, boots, bindings, helmet, and poles fit correctly. Properly fitted equipment improves comfort, control, and makes learning significantly easier.
@@ -652,7 +652,7 @@ Your instructor or rental shop will ensure your skis, boots, bindings, helmet, a
 
 <div class="lesson-content">
 
-<h3 id="warm-up-exercises"><span class="ez-toc-section" id="Warm-Up_Exercises"></span>Warm-Up Exercises<span class="ez-toc-section-end"></span></h3>
+<h3 id="warm-up-exercises">Warm-Up Exercises</h3>
 
 <p>
 Before hitting the slopes, you&#8217;ll perform simple warm-up movements to improve balance, loosen your muscles, and become comfortable walking in ski boots.
@@ -668,7 +668,7 @@ Before hitting the slopes, you&#8217;ll perform simple warm-up movements to impr
 
 <div class="lesson-content">
 
-<h3 id="learning-basic-balance"><span class="ez-toc-section" id="Learning_Basic_Balance"></span>Learning Basic Balance<span class="ez-toc-section-end"></span></h3>
+<h3 id="learning-basic-balance">Learning Basic Balance</h3>
 
 <p>
 You&#8217;ll begin by practising balance on flat snow, learning how to stand correctly, slide short distances, and maintain a stable skiing posture.
@@ -684,7 +684,7 @@ You&#8217;ll begin by practising balance on flat snow, learning how to stand cor
 
 <div class="lesson-content">
 
-<h3 id="stopping-safely"><span class="ez-toc-section" id="Stopping_Safely"></span>Stopping Safely<span class="ez-toc-section-end"></span></h3>
+<h3 id="stopping-safely">Stopping Safely</h3>
 
 <p>
 One of the first essential skills you&#8217;ll learn is the snowplough (&#8220;pizza&#8221;) stop, allowing you to control your speed confidently on beginner slopes.
@@ -700,7 +700,7 @@ One of the first essential skills you&#8217;ll learn is the snowplough (&#8220;p
 
 <div class="lesson-content">
 
-<h3 id="making-your-first-turns"><span class="ez-toc-section" id="Making_Your_First_Turns"></span>Making Your First Turns<span class="ez-toc-section-end"></span></h3>
+<h3 id="making-your-first-turns">Making Your First Turns</h3>
 
 <p>
 Once you can stop confidently, your instructor will teach gentle turning techniques that help you control direction and navigate the slopes safely.
@@ -722,7 +722,7 @@ Once you can stop confidently, your instructor will teach gentle turning techniq
 
 
 
-<h2 class="wp-block-heading" id="common-mistakes-beginners-make"><span class="ez-toc-section" id="Common_Mistakes_Beginners_Make"></span>Common Mistakes Beginners Make<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="common-mistakes-beginners-make">Common Mistakes Beginners Make</h2>
 
 
 
@@ -740,7 +740,7 @@ Once you can stop confidently, your instructor will teach gentle turning techniq
 
 <div class="mistake-content">
 
-<h3 id="looking-down-at-your-skis"><span class="ez-toc-section" id="Looking_Down_at_Your_Skis"></span>Looking Down at Your Skis<span class="ez-toc-section-end"></span></h3>
+<h3 id="looking-down-at-your-skis">Looking Down at Your Skis</h3>
 
 <p>
 Your body naturally follows where you look. Instead of staring at your skis, keep your eyes focused ahead to maintain better balance and smoother control.
@@ -756,7 +756,7 @@ Your body naturally follows where you look. Instead of staring at your skis, kee
 
 <div class="mistake-content">
 
-<h3 id="leaning-back"><span class="ez-toc-section" id="Leaning_Back"></span>Leaning Back<span class="ez-toc-section-end"></span></h3>
+<h3 id="leaning-back">Leaning Back</h3>
 
 <p>
 Many beginners instinctively lean backwards because they&#8217;re nervous. Unfortunately, this reduces control and makes turning much more difficult. Try to keep your weight centred over your skis.
@@ -772,7 +772,7 @@ Many beginners instinctively lean backwards because they&#8217;re nervous. Unfor
 
 <div class="mistake-content">
 
-<h3 id="wearing-too-many-layers"><span class="ez-toc-section" id="Wearing_Too_Many_Layers"></span>Wearing Too Many Layers<span class="ez-toc-section-end"></span></h3>
+<h3 id="wearing-too-many-layers">Wearing Too Many Layers</h3>
 
 <p>
 Overdressing can quickly lead to overheating and discomfort while skiing. Instead, dress using the recommended three-layer system.
@@ -807,11 +807,11 @@ Overdressing can quickly lead to overheating and discomfort while skiing. Instea
 
 <div class="mistake-content">
 
-<h3 id="skipping-professional-instruction"><span class="ez-toc-section" id="Skipping_Professional_Instruction"></span>Skipping Professional Instruction<span class="ez-toc-section-end"></span></h3>
+<h3 id="skipping-professional-instruction">Skipping Professional Instruction</h3>
 
 <p>
 Watching online videos can be helpful, but nothing replaces learning from a <a href="https://www.fis-ski.com/" target="_blank" rel="noopener noreferrer nofollow">
-    qualified instructor
+qualified instructor
 </a> who can correct your technique and help you progress safely.
 </p>
 
@@ -825,7 +825,7 @@ Watching online videos can be helpful, but nothing replaces learning from a <a h
 
 <div class="mistake-content">
 
-<h3 id="choosing-difficult-slopes-too-early"><span class="ez-toc-section" id="Choosing_Difficult_Slopes_Too_Early"></span>Choosing Difficult Slopes Too Early<span class="ez-toc-section-end"></span></h3>
+<h3 id="choosing-difficult-slopes-too-early">Choosing Difficult Slopes Too Early</h3>
 
 <p>
 Many beginners become overconfident after a few successful runs. Stick to beginner slopes until you can consistently control your speed, stop confidently, and make smooth turns.
@@ -843,7 +843,7 @@ Many beginners become overconfident after a few successful runs. Stick to beginn
 
 
 
-<h2 class="wp-block-heading" id="essential-ski-safety-tips"><span class="ez-toc-section" id="Essential_Ski_Safety_Tips"></span>Essential Ski Safety Tips<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="essential-ski-safety-tips">Essential Ski Safety Tips</h2>
 
 
 
@@ -855,7 +855,7 @@ Many beginners become overconfident after a few successful runs. Stick to beginn
 
 <div class="ski-safety-icon">🛡️</div>
 
-<h3 id="ski-safety-checklist"><span class="ez-toc-section" id="Ski_Safety_Checklist"></span>Ski Safety Checklist<span class="ez-toc-section-end"></span></h3>
+<h3 id="ski-safety-checklist">Ski Safety Checklist</h3>
 
 </div>
 
@@ -915,7 +915,7 @@ Many beginners become overconfident after a few successful runs. Stick to beginn
 
 
 
-<h2 class="wp-block-heading" id="is-learning-through-a-ski-course-worth-it"><span class="ez-toc-section" id="Is_Learning_Through_a_Ski_Course_Worth_It"></span>Is Learning Through a Ski Course Worth It?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="is-learning-through-a-ski-course-worth-it">Is Learning Through a Ski Course Worth It?</h2>
 
 
 
@@ -999,7 +999,7 @@ Access to Properly<br>Fitted Equipment
 
 
 
-<h2 class="wp-block-heading" id="key-takeaways"><span class="ez-toc-section" id="Key_Takeaways"></span>Key Takeaways<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="key-takeaways">Key Takeaways</h2>
 
 
 
@@ -1054,7 +1054,7 @@ Most people can learn the fundamentals of skiing within <strong>3–5 days</stro
 
 
 
-<h2 class="wp-block-heading" id="frequently-asked-questions"><span class="ez-toc-section" id="Frequently_Asked_Questions"></span>Frequently Asked Questions<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="frequently-asked-questions">Frequently Asked Questions</h2>
 
 
 
@@ -1185,7 +1185,7 @@ What is the best time to learn skiing in India?
 <p>
 
 The ideal period is generally from <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer nofollow">
-    late December and early March
+late December and early March
 </a>, when destinations such as Gulmarg receive consistent snowfall and offer favourable skiing conditions.
 
 </p>
@@ -1270,64 +1270,64 @@ The easiest way to learn skiing in India is by joining a beginner-friendly ski c
 
 <div class="ski-roadmap">
 
-    <h2 id="your-beginner-skiing-journey"><span class="ez-toc-section" id="Your_Beginner_Skiing_Journey"></span>Your Beginner Skiing Journey<span class="ez-toc-section-end"></span></h2>
+<h2 id="your-beginner-skiing-journey">Your Beginner Skiing Journey</h2>
 
-    <p>
-        Learning to ski is easier than you think. Follow this simple step-by-step roadmap to progress from your first day on the snow to confidently skiing beginner slopes in India.
-    </p>
+<p>
+Learning to ski is easier than you think. Follow this simple step-by-step roadmap to progress from your first day on the snow to confidently skiing beginner slopes in India.
+</p>
 
-    <div class="ski-roadmap-steps">
+<div class="ski-roadmap-steps">
 
-        <div class="ski-step">
-            <div class="step-number">1</div>
-            <div class="step-title">
-                Choose Your<br>Destination
-            </div>
-        </div>
+<div class="ski-step">
+<div class="step-number">1</div>
+<div class="step-title">
+Choose Your<br>Destination
+</div>
+</div>
 
-        <div class="ski-step">
-            <div class="step-number">2</div>
-            <div class="step-title">
-                Book a Beginner<br>Ski Course
-            </div>
-        </div>
+<div class="ski-step">
+<div class="step-number">2</div>
+<div class="step-title">
+Book a Beginner<br>Ski Course
+</div>
+</div>
 
-        <div class="ski-step">
-            <div class="step-number">3</div>
-            <div class="step-title">
-                Rent Your Ski<br>Equipment
-            </div>
-        </div>
+<div class="ski-step">
+<div class="step-number">3</div>
+<div class="step-title">
+Rent Your Ski<br>Equipment
+</div>
+</div>
 
-        <div class="ski-step">
-            <div class="step-number">4</div>
-            <div class="step-title">
-                Take Your First<br>Ski Lesson
-            </div>
-        </div>
+<div class="ski-step">
+<div class="step-number">4</div>
+<div class="step-title">
+Take Your First<br>Ski Lesson
+</div>
+</div>
 
-        <div class="ski-step">
-            <div class="step-number">5</div>
-            <div class="step-title">
-                Learn to<br>Stop & Turn
-            </div>
-        </div>
+<div class="ski-step">
+<div class="step-number">5</div>
+<div class="step-title">
+Learn to<br>Stop & Turn
+</div>
+</div>
 
-        <div class="ski-step">
-            <div class="step-number">6</div>
-            <div class="step-title">
-                Practice<br>Every Day
-            </div>
-        </div>
+<div class="ski-step">
+<div class="step-number">6</div>
+<div class="step-title">
+Practice<br>Every Day
+</div>
+</div>
 
-        <div class="ski-step">
-            <div class="step-number">7</div>
-            <div class="step-title">
-                Ski with<br>Confidence
-            </div>
-        </div>
+<div class="ski-step">
+<div class="step-number">7</div>
+<div class="step-title">
+Ski with<br>Confidence
+</div>
+</div>
 
-    </div>
+</div>
 
 </div>
 
@@ -1337,7 +1337,7 @@ The easiest way to learn skiing in India is by joining a beginner-friendly ski c
 
 
 
-<h2 class="wp-block-heading" id="final-thoughts"><span class="ez-toc-section" id="Final_Thoughts"></span>Final Thoughts<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="final-thoughts">Final Thoughts</h2>
 
 
 
@@ -1353,7 +1353,7 @@ The easiest way to learn skiing in India is by joining a beginner-friendly ski c
 
 
 
-<h2 class="wp-block-heading" id="stay-inspired"><span class="ez-toc-section" id="Stay_Inspired"></span>Stay Inspired<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="stay-inspired">Stay Inspired</h2>
 
 
 
@@ -1361,7 +1361,7 @@ The easiest way to learn skiing in India is by joining a beginner-friendly ski c
 
 
 
-<h2 class="wp-block-heading" id="ready-to-take-your-first-ski-lesson"><span class="ez-toc-section" id="Ready_to_Take_Your_First_Ski_Lesson"></span>Ready to Take Your First Ski Lesson?<span class="ez-toc-section-end"></span></h2>
+<h2 class="wp-block-heading" id="ready-to-take-your-first-ski-lesson">Ready to Take Your First Ski Lesson?</h2>
 
 
 

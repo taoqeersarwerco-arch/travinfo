@@ -37,24 +37,26 @@
   --shadow-float: 0 20px 50px -20px rgba(12, 27, 36, 0.25);
 }
 
-:root {
-  color-scheme: light;
-  scroll-behavior: smooth;
-}
+@layer base {
+  :root {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
 
-html,
-body {
-  background-color: var(--color-snow);
-  color: var(--color-pine);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+  html,
+  body {
+    background-color: var(--color-snow);
+    color: var(--color-pine);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  letter-spacing: -0.025em;
-  color: var(--color-pine);
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--color-pine);
+  }
 }
 
 .font-data {
@@ -230,6 +232,48 @@ h1, h2, h3, h4 {
 
 .manual-prose tbody tr:hover td {
   background: rgba(235, 243, 247, 0.45);
+}
+
+/* Harmonize migrated WordPress custom HTML sections inside .manual-prose */
+.manual-prose [class*="glacial-"],
+.manual-prose [class*="booking-cta"],
+.manual-prose [class*="faq-"] {
+  font-family: var(--font-sans) !important;
+}
+
+.manual-prose .booking-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--color-cobalt);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.manual-prose .booking-cta-btn:hover {
+  background: var(--color-cobalt-dark);
+}
+
+.manual-prose details {
+  border: 1px solid var(--color-mist);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-paper);
+}
+
+.manual-prose details + details {
+  margin-top: 0.6rem;
+}
+
+.manual-prose summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-pine);
 }
 
 /* Hide migrated WP RankMath/AIOSEO inline duplicate TOC blocks if any remain */

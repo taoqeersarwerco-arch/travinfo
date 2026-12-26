@@ -274,6 +274,11 @@ function cleanHtml(rawHtml = '', mediaManifest = {}, slug = '') {
   html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
   html = html.replace(/<style[\s\S]*?<\/style>/gi, '');
 
+  // Strip raw WordPress shortcodes (e.g. [mc4wp_form id=184]) & empty ez-toc spans
+  html = html.replace(/\[mc4wp_form[^\]]*\]/gi, '');
+  html = html.replace(/<span[^>]*class="[^"]*ez-toc-section[^"]*"[^>]*><\/span>/gi, '');
+  html = html.replace(/<p>\s*<\/p>/gi, '');
+
   // Strip AIOSEO and Easy Table of Contents (ez-toc) inline blocks (we render a crisp native TOC)
   html = html.replace(/<div[^>]*id="ez-toc-container"[\s\S]*?<\/nav>\s*<\/div>/gi, '');
   html = html.replace(/<div[^>]*class="[^"]*aioseo-toc[^"]*"[\s\S]*?<\/div>\s*<\/div>/gi, '');
@@ -337,6 +342,12 @@ function cleanHtml(rawHtml = '', mediaManifest = {}, slug = '') {
     usedIds.add(finalId);
     return `<${tag}${attrs} id="${finalId}">${inner}</${tag}>`;
   });
+
+  // Collapse leading indentation on HTML lines so markup is clean & compact
+  html = html
+    .split(/\r?\n/)
+    .map((line) => line.trimStart())
+    .join('\n');
 
   return html.trim();
 }
