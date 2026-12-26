@@ -1,12 +1,44 @@
 ---
 interface Props {
   dark?: boolean;
-  variant?: 'pill' | 'minimal' | 'tabs';
+  variant?: 'pill' | 'minimal' | 'tabs' | 'island';
 }
 const { dark = false, variant = 'pill' } = Astro.props;
 ---
 
-{variant === 'tabs' ? (
+{variant === 'island' ? (
+  <div
+    class="island-mode inline-flex items-center gap-0.5 rounded-full bg-white/[0.06] p-0.5 ring-1 ring-inset ring-white/10 select-none"
+    role="group"
+    aria-label="Switch travel world and color theme"
+    data-theme-switcher
+  >
+    <button
+      type="button"
+      data-theme-btn="trekking"
+      aria-pressed="false"
+      class="island-mode-btn press-tactile cursor-pointer rounded-full px-2.5 py-1.5 text-[11.5px] font-medium leading-none"
+    >
+      Trek
+    </button>
+    <button
+      type="button"
+      data-theme-btn="ski"
+      aria-pressed="true"
+      class="island-mode-btn press-tactile cursor-pointer rounded-full px-2.5 py-1.5 text-[11.5px] font-medium leading-none"
+    >
+      Ski
+    </button>
+    <button
+      type="button"
+      data-theme-btn="city"
+      aria-pressed="false"
+      class="island-mode-btn press-tactile cursor-pointer rounded-full px-2.5 py-1.5 text-[11.5px] font-medium leading-none"
+    >
+      City
+    </button>
+  </div>
+) : variant === 'tabs' ? (
   <div
     class="edition-tabs inline-flex h-full items-stretch select-none"
     role="group"

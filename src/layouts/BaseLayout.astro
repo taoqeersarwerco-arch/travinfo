@@ -87,7 +87,7 @@ const enableVercelAnalytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true'
       Skip to content
     </a>
     <Header overlay={overlayHeader} />
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class:list={['flex-1', !overlayHeader && 'pt-20 sm:pt-24']}>
       <slot />
     </main>
     <Footer />

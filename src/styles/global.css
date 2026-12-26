@@ -267,88 +267,103 @@
 }
 
 /* ============================================================================
-   SWISS ALPINE ARCHITECTURAL MASTHEAD
-   100% solid high-contrast surface (zero hero bleed-through), crisp hairline
-   structure, bold edition top-bar tabs, and dedicated primary CTA.
+   DOUBLE-BEZEL FLUID ISLAND NAVIGATION (high-end-visual-design §§ 4.A, 4.B, 5.A)
+   Floating machined glass tray (outer bezel + inner core), zero bleed-through,
+   monochrome edition toggle, button-in-button CTA, morphing hamburger overlay.
    ============================================================================ */
 
-.site-masthead {
-  background-color: var(--t-card);
-  border-bottom: 1px solid var(--t-mist);
-  transition: box-shadow 260ms ease, border-color 260ms ease;
+.fluid-island-wrap {
+  pointer-events: none;
 }
 
-.site-masthead[data-scrolled="true"] {
-  border-bottom-color: var(--t-ridge);
-  box-shadow: 0 10px 30px -16px rgba(var(--t-shadow-rgb), 0.2);
+.fluid-island-outer {
+  pointer-events: auto;
+  background-color: rgba(8, 14, 18, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    0 18px 44px -16px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.14) inset;
+  transition:
+    transform 520ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 420ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 360ms ease;
 }
 
-.masthead-logo-peak {
-  fill: var(--t-ink);
+.fluid-island-wrap[data-scrolled="true"] .fluid-island-outer {
+  background-color: rgba(8, 14, 18, 0.42);
+  box-shadow:
+    0 24px 56px -14px rgba(0, 0, 0, 0.56),
+    0 1px 0 rgba(255, 255, 255, 0.18) inset;
 }
 
-.masthead-nav-link::after {
-  content: "";
+.fluid-island-inner {
+  background-color: color-mix(in srgb, var(--t-dark) 92%, transparent);
+  box-shadow:
+    0 1px 1px rgba(255, 255, 255, 0.16) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.25) inset;
+}
+
+.island-mode-btn {
+  color: rgba(255, 255, 255, 0.58);
+  transition: color 240ms ease, background-color 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.island-mode-btn:hover {
+  color: #FFFFFF;
+}
+
+.island-mode-btn[aria-pressed="true"] {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--t-gold);
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+}
+
+/* Morphing 2-line hamburger -> crisp 'X' */
+.burger-line {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2.5px;
-  background-color: var(--t-accent);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 220ms var(--ease-spring);
+  width: 16px;
+  height: 1.5px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.masthead-nav-link:hover::after,
-.masthead-nav-link.is-active::after {
-  transform: scaleX(1);
+.burger-line-top { transform: translateY(-3.5px); }
+.burger-line-bot { transform: translateY(3.5px); }
+
+.island-burger.is-open .burger-line-top { transform: translateY(0) rotate(45deg); }
+.island-burger.is-open .burger-line-bot { transform: translateY(0) rotate(-45deg); }
+
+/* Heavy-glass full-screen mobile overlay with staggered mask reveal */
+.island-overlay {
+  background-color: color-mix(in srgb, var(--t-dark) 92%, transparent);
+  backdrop-filter: blur(36px) saturate(160%);
+  -webkit-backdrop-filter: blur(36px) saturate(160%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Sharp architectural top-bar edition switcher inside masthead */
-.edition-tab {
-  color: var(--t-muted);
+.island-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-.edition-tab:hover {
-  color: var(--t-ink);
-  background-color: color-mix(in srgb, var(--t-alt) 50%, transparent);
+.island-overlay-link {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 540ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 640ms cubic-bezier(0.32, 0.72, 0, 1),
+    color 220ms ease;
 }
 
-.edition-tab::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0.35rem;
-  right: 0.35rem;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background-color: var(--t-accent);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 240ms var(--ease-spring);
-}
-
-.edition-tab[aria-pressed="true"] {
-  color: var(--t-accent);
-  font-weight: 700;
-  background-color: color-mix(in srgb, var(--t-accent-soft) 55%, transparent);
-}
-
-.edition-tab[aria-pressed="true"]::before {
-  transform: scaleX(1);
-}
-
-/* Minimal inline edition toggle used inside mobile drawer */
-.mode-minimal-btn {
-  color: var(--t-muted);
-}
-.mode-minimal-btn[aria-pressed="true"] {
-  color: var(--t-accent);
-  font-weight: 700;
-}
-.mode-minimal-sep {
-  background-color: var(--t-mist);
+.island-overlay.is-open .island-overlay-link {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .glass-dark-card {
@@ -459,18 +474,19 @@
   }
 }
 
-/* Whisper-thin monochrome scroll indicator along masthead bottom hairline */
+/* Whisper-thin fixed scroll progress hairline pinned to top viewport edge */
 .scroll-rail {
-  position: relative;
-  height: 1.5px;
-  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 50;
   background-color: var(--t-accent);
-  opacity: 0.65;
+  opacity: 0.85;
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
-  margin-bottom: -1.5px;
-  transition: opacity 240ms ease;
 }
 
 /* Smooth theme pill switcher with glowing active thumb */
@@ -1082,7 +1098,12 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  /* Solid masthead needs no blur fallback */
+  .fluid-island-outer,
+  .island-overlay {
+    background-color: var(--t-dark);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   .glass-dark-card {
     background-color: var(--t-dark);
     backdrop-filter: none;
