@@ -1,0 +1,55 @@
+{
+  "verifiedOn": "2026-12-26",
+  "currency": "INR",
+  "note": "Indicative planning baselines aggregated from published resort guidance and local union ranges. Always re-confirm live tariffs before booking.",
+  "destinations": {
+    "gulmarg": {
+      "label": "Gulmarg",
+      "state": "J&K",
+      "stayPerNight": { "budget": 1800, "mid": 4200, "comfort": 8500 },
+      "mealsPerDay": 750,
+      "liftPassPerDay": 1100,
+      "gearRentPerDay": { "basic": 700, "performance": 1600, "own": 0 },
+      "coachingPerDay": { "none": 0, "local": 2200, "private": 4200, "govt": 950 },
+      "roundTripSharedTransfer": 4500,
+      "sourceLabel": "Gulmarg Ski Guide & JKTDC Benchmark",
+      "sourceUrl": "https://www.jktdc.co.in/"
+    },
+    "auli": {
+      "label": "Auli",
+      "state": "Uttarakhand",
+      "stayPerNight": { "budget": 1400, "mid": 3200, "comfort": 6800 },
+      "mealsPerDay": 650,
+      "liftPassPerDay": 900,
+      "gearRentPerDay": { "basic": 600, "performance": 1300, "own": 0 },
+      "coachingPerDay": { "none": 0, "local": 1800, "private": 3400, "govt": 900 },
+      "roundTripSharedTransfer": 5200,
+      "sourceLabel": "Auli Ski Guide Baseline",
+      "sourceUrl": "https://travinfo.fun/auli-skiing-guide/"
+    },
+    "solang": {
+      "label": "Solang Valley",
+      "state": "Himachal Pradesh",
+      "stayPerNight": { "budget": 1000, "mid": 2600, "comfort": 5500 },
+      "mealsPerDay": 600,
+      "liftPassPerDay": 750,
+      "gearRentPerDay": { "basic": 500, "performance": 1100, "own": 0 },
+      "coachingPerDay": { "none": 0, "local": 1500, "private": 2800, "govt": 750 },
+      "roundTripSharedTransfer": 2800,
+      "sourceLabel": "Solang Valley Guide & ABVIMAS Baseline",
+      "sourceUrl": "https://abvimas.org/"
+    },
+    "kufri": {
+      "label": "Kufri",
+      "state": "Himachal Pradesh",
+      "stayPerNight": { "budget": 950, "mid": 2400, "comfort": 5000 },
+      "mealsPerDay": 550,
+      "liftPassPerDay": 400,
+      "gearRentPerDay": { "basic": 450, "performance": 900, "own": 0 },
+      "coachingPerDay": { "none": 0, "local": 1000, "private": 1900, "govt": 0 },
+      "roundTripSharedTransfer": 2200,
+      "sourceLabel": "Kufri Guide Baseline",
+      "sourceUrl": "https://travinfo.fun/kufri-skiing-guide/"
+    }
+  }
+}

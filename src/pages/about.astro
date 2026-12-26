@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const destinations = await getCollection('destinations');
+const operators = await getCollection('operators');
+const totalWords = guides.reduce((sum, g) => sum + g.data.wordCount, 0);
+---
+
+<BaseLayout
+  title="About Travinfo & Editorial Methodology"
+  description="Who runs Travinfo, how we compile cost baselines, real verified counts (zero inflated counters), and why we list official institutes alongside private partners."
+>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-10">
+    <header>
+      <p class="font-data text-xs font-semibold uppercase tracking-wider text-cobalt">About &amp; Methodology</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-pine sm:text-5xl">
+        Built as a field manual, not a sales funnel.
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-slate-ink sm:text-lg">
+        Travinfo (<code class="font-data text-sm">travinfo.fun</code>) is an independent travel research publication operated from <strong>Giridih, Jharkhand, India</strong>. We started with Indian Himalayan skiing because beginners face noisy brochures, outdated snow advice, and unclear true costs.
+      </p>
+    </header>
+
+    <!-- Honest Build-Time Computed Metrics -->
+    <section class="grid gap-3 sm:grid-cols-4">
+      <div class="rounded-2xl border border-mist bg-paper p-4 text-center">
+        <p class="font-data text-2xl font-extrabold text-pine">{guides.length}</p>
+        <p class="mt-0.5 text-xs text-muted-ink">Active Guides</p>
+      </div>
+      <div class="rounded-2xl border border-mist bg-paper p-4 text-center">
+        <p class="font-data text-2xl font-extrabold text-pine">{Math.round(totalWords / 1000)}k+</p>
+        <p class="mt-0.5 text-xs text-muted-ink">Edited Words</p>
+      </div>
+      <div class="rounded-2xl border border-mist bg-paper p-4 text-center">
+        <p class="font-data text-2xl font-extrabold text-pine">{destinations.length}</p>
+        <p class="mt-0.5 text-xs text-muted-ink">Mapped Resorts</p>
+      </div>
+      <div class="rounded-2xl border border-mist bg-paper p-4 text-center">
+        <p class="font-data text-2xl font-extrabold text-pine">{operators.length}</p>
+        <p class="mt-0.5 text-xs text-muted-ink">Directory Entries</p>
+      </div>
+    </section>
+
+    <section class="manual-prose max-w-none">
+      <h2>How we label confidence (zero pretending)</h2>
+      <p>Every guide carries an explicit verification badge directly inside its Quick Answer card:</p>
+      <ul>
+        <li><strong>Desk-Researched Baseline:</strong> Cross-checked against official tourism boards, government ski institute portals, and published weather/forecast references.</li>
+        <li><strong>Operator-Verified:</strong> Tariff, inclusions, or seasonal dates confirmed directly with local operators or instructors.</li>
+        <li><strong>Field-Tested:</strong> Written or audited directly on the slope with first-hand photos, receipts, and wait-time logs.</li>
+      </ul>
+
+      <h2>What we refuse to publish</h2>
+      <ul>
+        <li>Fake “50+” or “100%” animated counters that don’t match the real library size.</li>
+        <li>Empty placeholder pages for verticals we haven’t actually researched yet.</li>
+        <li>Undisclosed single-vendor referral links pretending to be neutral advice.</li>
+      </ul>
+
+      <h2>Planned Expansion</h2>
+      <p>
+        Right now, Travinfo covers <strong>winter skiing across India</strong> deeply (Gulmarg, Auli, Solang Valley, and Kufri). Once our skiing manuals and seasonal logs are proven, we will expand one vertical at a time into winter trekking, paragliding, and summer Himalayan routes — using the same strict cost-sheet and <em>“Skip this if…”</em> template.
+      </p>
+    </section>
+
+    <div class="flex flex-wrap gap-3 border-t border-mist pt-6">
+      <a href="/editorial-policy/" class="inline-flex min-h-[42px] items-center rounded-xl bg-pine px-4 text-sm font-semibold text-white hover:bg-cobalt">
+        Read Editorial &amp; Affiliate Policy
+      </a>
+      <a href="/contact/" class="inline-flex min-h-[42px] items-center rounded-xl border border-mist bg-paper px-4 text-sm font-semibold text-pine hover:bg-glacier">
+        Contact the Field Desk
+      </a>
+    </div>
+  </div>
+</BaseLayout>

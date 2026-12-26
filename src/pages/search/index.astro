@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Search Travinfo Field Manual"
+  description="Instant client-side search across all Himalayan skiing guides, destinations, packing advice, and FAQs."
+  noIndex={true}
+>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <header class="mb-8">
+      <p class="font-data text-xs font-semibold uppercase tracking-wider text-cobalt">Instant Search</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-pine">Search All Guides</h1>
+      <p class="mt-2 text-sm text-muted-ink">Powered by Pagefind — zero tracking, instant static index.</p>
+    </header>
+
+    <div id="search-box" class="rounded-2xl border border-mist bg-paper p-5 shadow-xs"></div>
+
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <script src="/pagefind/pagefind-ui.js" is:inline></script>
+    <script is:inline>
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.PagefindUI) {
+          new window.PagefindUI({ element: '#search-box', showSubResults: true, showImages: false });
+          const params = new URLSearchParams(window.location.search);
+          const q = params.get('q');
+          if (q) {
+            const input = document.querySelector('#search-box input');
+            if (input) {
+              input.value = q;
+              input.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          }
+        }
+      });
+    </script>
+  </div>
+</BaseLayout>

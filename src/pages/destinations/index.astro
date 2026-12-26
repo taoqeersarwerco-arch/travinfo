@@ -1,0 +1,108 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ElevationProfile from '@/components/diagrams/ElevationProfile.astro';
+import { getCollection } from 'astro:content';
+
+const destinations = (await getCollection('destinations')).sort(
+  (a, b) => b.data.snowReliability - a.data.snowReliability
+);
+---
+
+<BaseLayout
+  title="Indian Ski Destinations — Elevation, Snow & Honest Trade-Offs"
+  description="Compare Gulmarg, Auli, Solang Valley, and Kufri with elevation profiles, typical 6-day INR budgets, best windows, pros, cons, and 'Skip if' verdicts."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <header class="max-w-3xl">
+      <p class="font-data text-xs font-semibold uppercase tracking-wider text-cobalt">Destinations Hub</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-pine sm:text-5xl">
+        India’s 4 Major Ski Destinations
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
+        Each valley suits a very different traveler. Compare vertical stages, ground budgets, and honest drawbacks side by side before locking in flights.
+      </p>
+    </header>
+
+    <div class="mt-10 space-y-10">
+      {destinations.map(({ data }) => (
+        <section id={data.slug} class="rounded-3xl border border-mist bg-paper p-5 shadow-xs sm:p-8">
+          <div class="grid gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-cobalt-soft px-3 py-1 font-data text-[11px] font-bold uppercase text-cobalt">
+                  {data.state}
+                </span>
+                <span class="rounded-full bg-glacier px-3 py-1 font-data text-[11px] font-semibold text-pine">
+                  {data.bestWindow}
+                </span>
+                <span class="rounded-full bg-moss-soft px-3 py-1 font-data text-[11px] font-bold text-moss">
+                  ~₹{data.avgBudget6DayInr.toLocaleString('en-IN')} / 6d
+                </span>
+              </div>
+
+              <h2 class="font-display text-3xl font-extrabold text-pine">{data.name}</h2>
+              <p class="text-sm leading-relaxed text-slate-ink sm:text-base">{data.tagline}</p>
+
+              <dl class="grid gap-2.5 text-xs sm:grid-cols-2">
+                <div class="rounded-xl bg-snow p-3 border border-mist">
+                  <dt class="font-data uppercase text-muted-ink">Nearest Airport</dt>
+                  <dd class="mt-0.5 font-medium text-pine">{data.nearestAirport}</dd>
+                </div>
+                <div class="rounded-xl bg-snow p-3 border border-mist">
+                  <dt class="font-data uppercase text-muted-ink">Lifts</dt>
+                  <dd class="mt-0.5 font-medium text-pine">{data.liftInfrastructure}</dd>
+                </div>
+              </dl>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl bg-moss-soft/60 p-3.5 border border-moss/20">
+                  <p class="font-data text-[10px] font-bold uppercase text-moss">Pros</p>
+                  <ul class="mt-1.5 space-y-1 text-xs text-slate-ink">
+                    {data.pros.map((p) => <li>+ {p}</li>)}
+                  </ul>
+                </div>
+                <div class="rounded-xl bg-crimson-soft/60 p-3.5 border border-crimson/20">
+                  <p class="font-data text-[10px] font-bold uppercase text-crimson">Cons</p>
+                  <ul class="mt-1.5 space-y-1 text-xs text-slate-ink">
+                    {data.cons.map((c) => <li>− {c}</li>)}
+                  </ul>
+                </div>
+              </div>
+
+              <p class="rounded-xl border border-flare/25 bg-flare-soft/80 px-3.5 py-2.5 text-xs text-pine">
+                <strong class="font-data uppercase text-flare-dark">Skip if:</strong> {data.skipIf}
+              </p>
+
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <a
+                  href={`/${data.guideSlug}/`}
+                  class="inline-flex min-h-[42px] items-center rounded-xl bg-cobalt px-4 text-sm font-semibold text-white hover:bg-cobalt-dark"
+                >
+                  Read Full {data.name} Manual →
+                </a>
+                <a
+                  href={`/tools/ski-cost-calculator/?dest=${data.slug}`}
+                  class="inline-flex min-h-[42px] items-center rounded-xl border border-mist bg-snow px-4 text-sm font-semibold text-pine hover:bg-glacier"
+                >
+                  Budget Calculator
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              {data.heroImage && (
+                <img
+                  src={data.heroImage}
+                  alt={`${data.name} winter ski terrain`}
+                  loading="lazy"
+                  class="aspect-[16/9] w-full rounded-2xl border border-mist object-cover"
+                />
+              )}
+              <ElevationProfile name={data.name} stages={data.elevationStages} />
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ResortQuiz from '@/components/islands/ResortQuiz';
+---
+
+<BaseLayout
+  title="4-Click Indian Ski Resort Finder Quiz"
+  description="Not sure whether to choose Gulmarg, Auli, Solang Valley, or Kufri? Answer 4 quick questions to match your budget, travel month, and skill goal."
+>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <nav class="font-data text-xs text-muted-ink">
+      <a href="/" class="hover:text-cobalt">Home</a> / <a href="/tools/" class="hover:text-cobalt">Tools</a> / <span class="text-slate-ink">Resort Finder Quiz</span>
+    </nav>
+    <ResortQuiz client:load />
+  </div>
+</BaseLayout>

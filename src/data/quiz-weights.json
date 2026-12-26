@@ -1,0 +1,40 @@
+{
+  "questions": [
+    {
+      "id": "budget",
+      "title": "What is your realistic 6-day ground budget per person (excluding flights)?",
+      "options": [
+        { "value": "low", "label": "Under ₹20,000", "hint": "Shoestring taster or Shimla/Manali base", "scores": { "kufri": 5, "solang": 4, "auli": 2, "gulmarg": 1 } },
+        { "value": "mid", "label": "₹20,000 – ₹32,000", "hint": "Balanced course + clean stay", "scores": { "auli": 5, "solang": 4, "gulmarg": 3, "kufri": 2 } },
+        { "value": "high", "label": "₹32,000+", "hint": "Prioritizing deep snow & top instruction", "scores": { "gulmarg": 5, "auli": 4, "solang": 2, "kufri": 1 } }
+      ]
+    },
+    {
+      "id": "month",
+      "title": "When are you planning to travel?",
+      "options": [
+        { "value": "dec", "label": "Late December", "hint": "Holiday week, early snowpack", "scores": { "gulmarg": 4, "auli": 3, "solang": 3, "kufri": 1 } },
+        { "value": "janfeb", "label": "Mid-January to Late February", "hint": "India's golden snow window", "scores": { "gulmarg": 5, "auli": 5, "solang": 4, "kufri": 3 } },
+        { "value": "mar", "label": "March", "hint": "Sunny spring skiing & softer snow", "scores": { "gulmarg": 5, "auli": 3, "solang": 2, "kufri": 0 } }
+      ]
+    },
+    {
+      "id": "goal",
+      "title": "What is your #1 goal on this trip?",
+      "options": [
+        { "value": "learn", "label": "Focused first-week skill building", "hint": "Calm wide slopes & consistent coaching", "scores": { "auli": 5, "gulmarg": 4, "solang": 3, "kufri": 1 } },
+        { "value": "powder", "label": "Epic powder & long alpine runs", "hint": "Gondola vertical + serious winter vibe", "scores": { "gulmarg": 5, "auli": 3, "solang": 2, "kufri": 0 } },
+        { "value": "taster", "label": "Casual 1–2 day snow taster + sightseeing", "hint": "Mixed group of skiers & non-skiers", "scores": { "solang": 5, "kufri": 4, "auli": 2, "gulmarg": 2 } }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "How much mountain road travel are you okay with?",
+      "options": [
+        { "value": "short", "label": "Short & easy (under 3 hrs from airport)", "hint": "Minimize motion-sickness & transit fatigue", "scores": { "gulmarg": 5, "solang": 3, "kufri": 3, "auli": 1 } },
+        { "value": "medium", "label": "Comfortable with 4–6 hrs drive", "hint": "Delhi/Chandigarh road trip works", "scores": { "kufri": 4, "solang": 4, "gulmarg": 4, "auli": 2 } },
+        { "value": "long", "label": "Don't mind a full-day scenic hill drive", "hint": "8–10 hrs via Rishikesh/Joshimath is fine", "scores": { "auli": 5, "gulmarg": 3, "solang": 3, "kufri": 2 } }
+      ]
+    }
+  ]
+}

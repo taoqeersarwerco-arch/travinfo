@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+
+const destinations = (await getCollection('destinations')).sort(
+  (a, b) => b.data.snowReliability - a.data.snowReliability
+);
+
+const months = [
+  { key: 'dec', label: 'Dec' },
+  { key: 'jan', label: 'Jan' },
+  { key: 'feb', label: 'Feb' },
+  { key: 'mar', label: 'Mar' },
+  { key: 'apr', label: 'Apr' },
+] as const;
+
+const statusStyles = {
+  peak: { label: 'Golden Window', cls: 'bg-moss text-white' },
+  good: { label: 'Good Snow', cls: 'bg-cobalt text-white' },
+  thin: { label: 'Thin / Early', cls: 'bg-amber-soft text-amber border border-amber/30' },
+  slush: { label: 'Spring Slush', cls: 'bg-flare-soft text-flare-dark border border-flare/30' },
+  closed: { label: 'Not Viable', cls: 'bg-glacier text-muted-ink border border-mist' },
+} as const;
+---
+
+<div class="rounded-2xl border border-mist bg-paper p-5 shadow-xs sm:p-6">
+  <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-cobalt">Seasonal Snow Heatmap</p>
+      <h3 class="font-display text-xl font-bold text-pine">Month-by-Month Indian Ski Windows</h3>
+    </div>
+    <p class="text-xs text-muted-ink">Based on typical historical patterns — always verify 72-hour forecasts.</p>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[540px] border-separate border-spacing-y-2 text-sm">
+      <thead>
+        <tr>
+          <th class="pb-1 pr-3 text-left font-data text-xs uppercase tracking-wider text-muted-ink">Resort</th>
+          {months.map((m) => (
+            <th class="pb-1 text-center font-data text-xs uppercase tracking-wider text-muted-ink">{m.label}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {destinations.map(({ data }) => (
+          <tr>
+            <td class="pr-3">
+              <a href={`/${data.guideSlug}/`} class="font-display font-bold text-pine hover:text-cobalt">
+                {data.name}
+              </a>
+              <p class="font-data text-[11px] text-muted-ink">{data.state}</p>
+            </td>
+            {months.map((m) => {
+              const st = statusStyles[data.seasonMonths[m.key]];
+              return (
+                <td class="px-1">
+                  <div class={`flex h-11 items-center justify-center rounded-lg px-2 text-center text-[11px] font-semibold leading-tight ${st.cls}`}>
+                    {st.label}
+                  </div>
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-4 flex flex-wrap gap-3 border-t border-mist pt-4 text-xs text-slate-ink">
+    {Object.values(statusStyles).map((s) => (
+      <span class="inline-flex items-center gap-1.5">
+        <span class={`inline-block h-3 w-3 rounded-sm ${s.cls}`}></span>
+        <span>{s.label}</span>
+      </span>
+    ))}
+  </div>
+</div>

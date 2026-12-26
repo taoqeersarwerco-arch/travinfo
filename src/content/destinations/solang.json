@@ -1,0 +1,46 @@
+{
+  "slug": "solang",
+  "name": "Solang Valley",
+  "state": "Himachal Pradesh",
+  "region": "Kullu Valley (Manali)",
+  "tagline": "Easy Manali road access and short beginner taster runs — best paired with a broader Himachal trip.",
+  "guideSlug": "solang-valley-skiing-guide",
+  "elevationBaseM": 2560,
+  "elevationTopM": 3150,
+  "skiableRuns": "Short base taster lanes near Manali + ABVIMAS training area",
+  "difficultyScore": 2,
+  "beginnerFriendliness": 3,
+  "snowReliability": 3,
+  "crowdLevel": "Peak",
+  "bestWindow": "Jan to Mid-Feb",
+  "seasonMonths": {
+    "dec": "thin",
+    "jan": "good",
+    "feb": "good",
+    "mar": "slush",
+    "apr": "closed"
+  },
+  "avgBudget6DayInr": 22000,
+  "nearestAirport": "Kullu–Bhuntar (KUU) — ~65 km / 2.5 hrs (limited flights)",
+  "roadAccess": "Well-connected 14 km drive from Manali town; frequent weekend traffic jams",
+  "liftInfrastructure": "Solang Valley Ropeway + short learner drag lifts",
+  "govtInstitute": "Atal Bihari Vajpayee Institute of Mountaineering & Allied Sports (ABVIMAS)",
+  "pros": [
+    "Easiest logistics in Himachal — base yourself in Manali with plentiful budget stays",
+    "Strong value for certified basic courses through ABVIMAS Manali",
+    "Great combo destination for mixed groups (non-skiers can enjoy cafés, snow play, Atal Tunnel)"
+  ],
+  "cons": [
+    "Heavy sightseeing & weekend tourist traffic crowds the base slopes",
+    "Shorter ski runs and noisier commercial environment than Gulmarg or Auli",
+    "Variable snow coverage outside peak January–mid-February windows"
+  ],
+  "skipIf": "You want serene, uninterrupted multi-day ski runs with deep powder and zero day-tripper congestion.",
+  "elevationStages": [
+    { "label": "Manali Town", "elevationM": 2050, "terrain": "Accommodation & transport hub" },
+    { "label": "Solang Base", "elevationM": 2560, "terrain": "Commercial taster slopes & rentals" },
+    { "label": "Upper Ropeway Ridge", "elevationM": 3150, "terrain": "Viewing point & upper snow zone" }
+  ],
+  "lastVerified": "2026-12-26",
+  "heroImage": "/images/migrated/best-ski-courses-instructor-auli.webp"
+}

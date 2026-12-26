@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local raw WordPress JSON backup (not needed for Vercel build; images live in public/images/migrated/)
+wp-backup/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

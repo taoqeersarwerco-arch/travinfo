@@ -1,0 +1,56 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  pillar: string;
+  readingMinutes: number;
+  lastFieldVerified: string;
+  heroImage?: string;
+}
+
+const { slug, title, description, pillar, readingMinutes, lastFieldVerified, heroImage } = Astro.props;
+
+const pillarBadge: Record<string, string> = {
+  destination: 'bg-cobalt-soft text-cobalt',
+  compare: 'bg-flare-soft text-flare-dark',
+  course: 'bg-moss-soft text-moss',
+  'field-report': 'bg-amber-soft text-amber',
+  guide: 'bg-glacier text-slate-ink',
+};
+---
+
+<a
+  href={`/${slug}/`}
+  class="hover-lift group flex flex-col overflow-hidden rounded-2xl border border-mist bg-paper shadow-xs"
+>
+  {heroImage && (
+    <div class="aspect-[16/10] w-full overflow-hidden bg-glacier">
+      <img
+        src={heroImage}
+        alt={title}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+    </div>
+  )}
+  <div class="flex flex-1 flex-col p-5">
+    <div class="mb-2.5 flex items-center justify-between gap-2">
+      <span class={`rounded-full px-2.5 py-0.5 font-data text-[10px] font-bold uppercase tracking-wider ${pillarBadge[pillar] || pillarBadge.guide}`}>
+        {pillar}
+      </span>
+      <span class="font-data text-[11px] text-muted-ink">{readingMinutes} min read</span>
+    </div>
+    <h3 class="font-display text-lg font-bold leading-snug text-pine transition-colors group-hover:text-cobalt">
+      {title}
+    </h3>
+    <p class="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-ink">
+      {description}
+    </p>
+    <div class="mt-4 flex items-center justify-between border-t border-mist pt-3 font-data text-[11px] text-muted-ink">
+      <span>Checked {lastFieldVerified}</span>
+      <span class="font-semibold text-cobalt transition-transform group-hover:translate-x-0.5">Read →</span>
+    </div>
+  </div>
+</a>

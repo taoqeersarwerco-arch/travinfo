@@ -1,0 +1,45 @@
+{
+  "slug": "kufri",
+  "name": "Kufri",
+  "state": "Himachal Pradesh",
+  "region": "Shimla Hills",
+  "tagline": "India’s easiest first-hour snow taster near Shimla — ideal for families, not a full-week ski resort.",
+  "guideSlug": "kufri-skiing-guide",
+  "elevationBaseM": 2510,
+  "elevationTopM": 2720,
+  "skiableRuns": "Short gentle Mahasu Peak taster stretches (~100–300 m learner segments)",
+  "difficultyScore": 1,
+  "beginnerFriendliness": 3,
+  "snowReliability": 2,
+  "crowdLevel": "Peak",
+  "bestWindow": "Mid-Jan to Early Feb",
+  "seasonMonths": {
+    "dec": "closed",
+    "jan": "thin",
+    "feb": "thin",
+    "mar": "closed",
+    "apr": "closed"
+  },
+  "avgBudget6DayInr": 16000,
+  "nearestAirport": "Chandigarh (IXC) — ~130 km / 4–5 hrs to Shimla, then ~1 hr to Kufri",
+  "roadAccess": "Straightforward 16 km drive from Shimla; black ice closures possible after heavy snow",
+  "liftInfrastructure": "Minimal — primarily walk-up / short tow taster slopes near Mahasu Peak",
+  "pros": [
+    "Lowest entry budget and simplest weekend access from Delhi/Chandigarh via Shimla",
+    "Gentle, low-elevation terrain suits kids and curious first-hour tasters",
+    "Rich lodging and dining backup in nearby Shimla if snow disappoints"
+  ],
+  "cons": [
+    "Short, crowded taster lanes — not a true multi-day alpine skiing resort",
+    "Least reliable natural snowfall among India's four major hubs",
+    "Frequent pony/tourist foot traffic and aggressive touting on rental pricing"
+  ],
+  "skipIf": "You actually want to learn parallel turns over 5–6 structured days — book Auli or Gulmarg instead.",
+  "elevationStages": [
+    { "label": "Shimla Ridge", "elevationM": 2205, "terrain": "Nearest major stay & rail/bus hub" },
+    { "label": "Kufri Base", "elevationM": 2510, "terrain": "Entry point, rentals & mule trail" },
+    { "label": "Mahasu Peak", "elevationM": 2720, "terrain": "Short gentle beginner taster slopes" }
+  ],
+  "lastVerified": "2026-12-26",
+  "heroImage": "/images/migrated/beginner-ski-course-nursery-gulmarg.webp"
+}

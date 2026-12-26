@@ -1,0 +1,11 @@
+{
+  "name": "J&K Department of Tourism",
+  "category": "tourism-board",
+  "locations": ["Gulmarg"],
+  "website": "https://jandktourism.jk.gov.in/",
+  "isAffiliate": false,
+  "priceBandInr": "Official public advisories (Free)",
+  "bestFor": "Verifying tourism rules, winter festival schedules, and registered local operators",
+  "notes": "Always double-check permit and weather advisories here before heavy snowfall travel.",
+  "bookingLeadTime": "Check 72 hours pre-departure"
+}

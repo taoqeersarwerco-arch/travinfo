@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" noIndex={true}>
+  <div class="mx-auto flex max-w-2xl flex-col items-center px-4 py-24 text-center sm:px-6">
+    <p class="font-data text-sm font-bold uppercase tracking-widest text-flare">404 · Off-Trail</p>
+    <h1 class="mt-3 font-display text-4xl font-extrabold text-pine sm:text-5xl">
+      This route isn’t on the map.
+    </h1>
+    <p class="mt-4 text-base text-slate-ink">
+      The link may have moved during our field-manual migration. Jump back to a core hub or search all 20 guides.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="inline-flex min-h-[44px] items-center rounded-xl bg-cobalt px-5 text-sm font-semibold text-white hover:bg-cobalt-dark">
+        Go Home
+      </a>
+      <a href="/guides/" class="inline-flex min-h-[44px] items-center rounded-xl border border-mist bg-paper px-5 text-sm font-semibold text-pine hover:bg-glacier">
+        Browse Guides
+      </a>
+      <a href="/search/" class="inline-flex min-h-[44px] items-center rounded-xl border border-mist bg-paper px-5 text-sm font-semibold text-pine hover:bg-glacier">
+        Search Site
+      </a>
+    </div>
+  </div>
+</BaseLayout>

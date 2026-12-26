@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Interactive Ski & Adventure Planning Tools"
+  description="Plan Indian Himalayan ski trips in seconds with our INR cost calculator, smart browser-saved layering checklist, and 4-click resort finder quiz."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <header class="max-w-3xl">
+      <p class="font-data text-xs font-semibold uppercase tracking-wider text-flare">Interactive Surface</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-pine sm:text-5xl">
+        Planning Tools That Save 10 Tabs
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-ink">
+        Lightweight utilities built to load fast on mobile 4G — zero sign-up walls, zero popups, copy or print directly to WhatsApp.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <a href="/tools/ski-cost-calculator/" class="hover-lift rounded-2xl border border-mist bg-paper p-6 shadow-xs">
+        <span class="rounded-full bg-flare-soft px-2.5 py-1 font-data text-[10px] font-bold uppercase text-flare-dark">Budget Utility</span>
+        <h2 class="mt-3 font-display text-2xl font-bold text-pine">Indian Ski Trip Cost Calculator</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-ink">Toggle destination, days, group cab split, stay tier, gear rental, and govt. vs private coaching for an itemized INR estimate.</p>
+        <p class="mt-4 font-data text-xs font-semibold text-cobalt">Open Calculator →</p>
+      </a>
+
+      <a href="/tools/packing-checklist/" class="hover-lift rounded-2xl border border-mist bg-paper p-6 shadow-xs">
+        <span class="rounded-full bg-cobalt-soft px-2.5 py-1 font-data text-[10px] font-bold uppercase text-cobalt">Saved Locally</span>
+        <h2 class="mt-3 font-display text-2xl font-bold text-pine">Smart Ski Layering &amp; Packing Checklist</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-ink">Filter by travel month and hide items rentable locally. Saves your ticks in browser storage with Print and Copy-to-WhatsApp buttons.</p>
+        <p class="mt-4 font-data text-xs font-semibold text-cobalt">Open Checklist →</p>
+      </a>
+
+      <a href="/tools/resort-finder/" class="hover-lift rounded-2xl border border-mist bg-paper p-6 shadow-xs">
+        <span class="rounded-full bg-moss-soft px-2.5 py-1 font-data text-[10px] font-bold uppercase text-moss">4-Click Quiz</span>
+        <h2 class="mt-3 font-display text-2xl font-bold text-pine">Where Should I Learn Skiing? Quiz</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-ink">Match your budget, month, trip goal, and transfer tolerance against Gulmarg, Auli, Solang Valley, and Kufri.</p>
+        <p class="mt-4 font-data text-xs font-semibold text-cobalt">Start Quiz →</p>
+      </a>
+
+      <a href="/compare/" class="hover-lift rounded-2xl border border-mist bg-paper p-6 shadow-xs">
+        <span class="rounded-full bg-amber-soft px-2.5 py-1 font-data text-[10px] font-bold uppercase text-amber">Side-by-Side</span>
+        <h2 class="mt-3 font-display text-2xl font-bold text-pine">Resort &amp; Institute Comparison Matrix</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-ink">Sort all four Indian ski hubs by beginner fit, lowest budget, snow reliability, or elevation — with honest trade-offs.</p>
+        <p class="mt-4 font-data text-xs font-semibold text-cobalt">Open Matrix →</p>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

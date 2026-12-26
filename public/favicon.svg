@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Travinfo">
+  <rect width="64" height="64" rx="16" fill="#0F1F28"/>
+  <path d="M10 48L27 18l9 15 6-9 12 24H10z" fill="#0E5CAD"/>
+  <path d="M27 18l4.8 8.2-3.2 2.4-2.8-2.6-3.2 2.4L27 18z" fill="#F8FAFC"/>
+  <circle cx="46" cy="18" r="5" fill="#E85D2A"/>
+  <path d="M14 48h36" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.35"/>
+</svg>

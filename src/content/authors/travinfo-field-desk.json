@@ -1,0 +1,12 @@
+{
+  "name": "Travinfo Field Desk",
+  "role": "Editorial & Research Collective",
+  "bio": "Independent adventure travel research desk based in Giridih, Jharkhand, India. We compile verified government institute schedules, official tourism board advisories, transport baselines, and balanced resort comparisons with explicit trade-offs and affiliate disclosures.",
+  "location": "Giridih, Jharkhand, India",
+  "credentials": [
+    "Cross-checks official tourism boards & government ski institutes",
+    "Maintains transparent INR cost baselines with verification dates",
+    "Enforces mandatory 'Skip this if…' & pros/cons disclosures on every guide"
+  ],
+  "isOrganizationDesk": true
+}

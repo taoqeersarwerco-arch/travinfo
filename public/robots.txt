@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://travinfo.fun/sitemap-index.xml
+# LLM Index: https://travinfo.fun/llms.txt

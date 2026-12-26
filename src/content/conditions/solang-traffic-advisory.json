@@ -1,0 +1,11 @@
+{
+  "id": "solang-traffic-advisory",
+  "destination": "Solang Valley",
+  "title": "Weekend & holiday congestion advisories on Manali–Solang stretch",
+  "status": "caution",
+  "category": "road",
+  "summary": "Heavy sightseeing traffic routinely causes 2+ hour delays on weekends and New Year week. Start before 7:00 AM for cleaner morning snow and smoother slope access.",
+  "sourceLabel": "IMD Himachal Weather",
+  "sourceUrl": "https://mausam.imd.gov.in/",
+  "checkedAt": "2026-12-26"
+}

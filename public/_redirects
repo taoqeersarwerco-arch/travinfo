@@ -1,0 +1,32 @@
+# Exact 301 Redirect Map — Migrated from WordPress travinfo.fun
+# Preserves SEO equity and consolidates cannibalizing URLs
+
+# Merged cannibalizing posts
+/winter-ski-course-gulmarg/                 /beginner-skiing-course-in-gulmarg/ 301
+/winter-ski-course-gulmarg                  /beginner-skiing-course-in-gulmarg/ 301
+/best-places-to-learn-skiing-in-india/      /best-ski-resorts-in-india/         301
+/best-places-to-learn-skiing-in-india       /best-ski-resorts-in-india/         301
+
+# Legacy broken internal URLs found during migration audit
+/is-skiing-difficult-for-beginners/         /is-skiing-difficult/               301
+/is-skiing-difficult-for-beginners          /is-skiing-difficult/               301
+/skiing-equipment-explained-for-beginners/  /skiing-equipment-beginners/        301
+/skiing-equipment-explained-for-beginners   /skiing-equipment-beginners/        301
+
+# Cleaned legal & empty placeholder pages
+/terms-of-services/                         /terms/                             301
+/terms-of-services                          /terms/                             301
+/sports/                                    /guides/                            301
+/sports                                     /guides/                            301
+/travel/                                    /destinations/                      301
+/travel                                     /destinations/                      301
+
+# Old WordPress taxonomy / feed / sitemap aliases
+/category/ski/                              /guides/                            301
+/category/guide/                            /guides/                            301
+/category/destination/                      /destinations/                      301
+/category/courses/                          /best-ski-courses-in-india/         301
+/category/uncategorized/                    /guides/                            301
+/feed/                                      /rss.xml                            301
+/sitemap.xml                                /sitemap-index.xml                  301
+/sitemap.rss                                /rss.xml                            301

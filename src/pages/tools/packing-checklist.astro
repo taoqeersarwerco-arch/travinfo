@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PackingChecklist from '@/components/islands/PackingChecklist';
+import LayeringDiagram from '@/components/diagrams/LayeringDiagram.astro';
+---
+
+<BaseLayout
+  title="Interactive Ski Layering & Packing Checklist"
+  description="Interactive, browser-saved winter packing checklist for Indian ski trips. Filter by month (Dec–Mar), hide rentable gear, print, or copy straight to WhatsApp."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-8">
+    <nav class="font-data text-xs text-muted-ink no-print">
+      <a href="/" class="hover:text-cobalt">Home</a> / <a href="/tools/" class="hover:text-cobalt">Tools</a> / <span class="text-slate-ink">Packing Checklist</span>
+    </nav>
+    <LayeringDiagram />
+    <PackingChecklist client:load />
+    <div class="rounded-2xl border border-mist bg-glacier p-5 text-sm text-slate-ink no-print">
+      <p>Need detailed fabric specs and rental tips? Read <a href="/what-to-wear-for-skiing/" class="font-semibold text-cobalt underline">What to Wear for Skiing</a> and <a href="/skiing-equipment-beginners/" class="font-semibold text-cobalt underline">Skiing Equipment Explained</a>.</p>
+    </div>
+  </div>
+</BaseLayout>

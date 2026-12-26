@@ -1,0 +1,11 @@
+{
+  "name": "J&K Tourism Development Corporation (JKTDC)",
+  "category": "tourism-board",
+  "locations": ["Gulmarg"],
+  "website": "https://www.jktdc.co.in/",
+  "isAffiliate": false,
+  "priceBandInr": "Government-published accommodation & facility tariffs",
+  "bestFor": "Benchmarking official base accommodation rates in Gulmarg without middleman markups",
+  "notes": "Useful reference to compare peak private hotel quotes against official public properties.",
+  "bookingLeadTime": "1–2 months in peak Jan–Feb"
+}

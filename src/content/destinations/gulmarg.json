@@ -1,0 +1,46 @@
+{
+  "slug": "gulmarg",
+  "name": "Gulmarg",
+  "state": "Jammu & Kashmir",
+  "region": "Pir Panjal Range",
+  "tagline": "India’s premier powder destination — gentle base nursery bowls to world-class alpine vertical above 3,900 m.",
+  "guideSlug": "gulmarg-skiing-guide",
+  "elevationBaseM": 2650,
+  "elevationTopM": 3980,
+  "skiableRuns": "Nursery bowls at base + Phase 1 Kongdoori + Phase 2 Apharwat backcountry",
+  "difficultyScore": 4,
+  "beginnerFriendliness": 4,
+  "snowReliability": 5,
+  "crowdLevel": "Peak",
+  "bestWindow": "Mid-Jan to Late Feb",
+  "seasonMonths": {
+    "dec": "thin",
+    "jan": "peak",
+    "feb": "peak",
+    "mar": "good",
+    "apr": "slush"
+  },
+  "avgBudget6DayInr": 36000,
+  "nearestAirport": "Srinagar (SXR) — ~56 km / 2–2.5 hrs",
+  "roadAccess": "Tangmarg → Gulmarg mountain stretch (snow chains mandatory in heavy snowfall)",
+  "liftInfrastructure": "Gulmarg Gondola (Phase 1 & 2) + chairlift + beginner Poma/surface lifts",
+  "govtInstitute": "Indian Institute of Skiing & Mountaineering (IISM)",
+  "pros": [
+    "Deepest, driest natural powder snow in India during peak January–February",
+    "Hosts IISM Gulmarg — India's best-known subsidized government ski institute",
+    "Unmatched progression from base nursery slopes all the way to 3,980 m"
+  ],
+  "cons": [
+    "Highest lodging and lift costs among Indian ski towns; peak-week surge pricing",
+    "Gondola queues and wind/avalanche closures can cancel upper-mountain days",
+    "Local transport union rules strictly require Tangmarg–Gulmarg chained taxis in winter"
+  ],
+  "skipIf": "You want a casual 2-day snow selfie trip on a shoestring budget — Kufri or Solang Valley is far cheaper and simpler.",
+  "elevationStages": [
+    { "label": "Gulmarg Base Bowl", "elevationM": 2650, "terrain": "Nursery slopes & beginner lifts" },
+    { "label": "Kongdoori (Phase 1)", "elevationM": 3080, "terrain": "Wide intermediate runs & cafés" },
+    { "label": "Apharwat (Phase 2)", "elevationM": 3980, "terrain": "High-altitude steep & off-piste" }
+  ],
+  "lastVerified": "2026-12-26",
+  "heroImage": "/images/migrated/Snow_covered_landscape_of_Gulmarg_ski_resort.jpg"
+}

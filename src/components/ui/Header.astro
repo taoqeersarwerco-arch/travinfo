@@ -1,0 +1,139 @@
+---
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/destinations/', label: 'Destinations' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/compare/', label: 'Compare' },
+  { href: '/tools/', label: 'Tools' },
+  { href: '/conditions/', label: 'Conditions' },
+];
+
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<div class="no-print border-b border-pine-soft bg-pine text-xs text-snow/90">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+    <a
+      href="/conditions/"
+      class="inline-flex min-w-0 items-center gap-2 truncate hover:text-white transition-colors"
+    >
+      <span class="relative flex h-2 w-2 shrink-0">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-flare opacity-75"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-flare"></span>
+      </span>
+      <span class="truncate">
+        <strong class="font-semibold text-white">Winter Window 2026–27:</strong>
+        <span class="text-snow/80"> Early-season cover building · Check live advisories before booking</span>
+      </span>
+    </a>
+    <a
+      href="/conditions/"
+      class="hidden shrink-0 font-data text-[11px] font-medium uppercase tracking-wider text-flare hover:text-white sm:inline-flex items-center gap-1"
+    >
+      Status Board →
+    </a>
+  </div>
+</div>
+
+<header class="no-print sticky top-0 z-40 border-b border-mist/90 bg-snow/90 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a href="/" class="group flex items-center gap-2.5 shrink-0" aria-label="Travinfo Home">
+      <svg class="h-8 w-8 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#0C1B24" />
+        <path d="M10 48L27 18l9 15 6-9 12 24H10z" fill="#0B5FB0" />
+        <path d="M27 18l4.8 8.2-3.2 2.4-2.8-2.6-3.2 2.4L27 18z" fill="#F6F9FB" />
+        <circle cx="46" cy="18" r="5" fill="#E85D2A" />
+      </svg>
+      <div class="flex flex-col leading-none">
+        <span class="font-display text-lg font-bold tracking-tight text-pine">Travinfo</span>
+        <span class="font-data text-[10px] font-medium uppercase tracking-[0.14em] text-muted-ink">Field Manual</span>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary Navigation">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+            isActive(link.href)
+              ? 'bg-cobalt-soft text-cobalt font-semibold'
+              : 'text-slate-ink hover:bg-glacier hover:text-pine',
+          ]}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/search/"
+        class="inline-flex h-10 items-center gap-2 rounded-lg border border-mist bg-paper px-3 text-sm font-medium text-slate-ink shadow-xs transition-colors hover:border-ridge hover:text-pine"
+        aria-label="Search guides and destinations"
+      >
+        <svg class="h-4 w-4 text-muted-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <span class="hidden sm:inline">Search</span>
+      </a>
+
+      <a
+        href="/tools/ski-cost-calculator/"
+        class="hidden h-10 items-center rounded-lg bg-flare px-3.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-flare-dark lg:inline-flex"
+      >
+        Budget Tool
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-mist bg-paper text-pine md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="hidden border-t border-mist bg-paper md:hidden">
+    <nav class="mx-auto grid max-w-6xl gap-1 px-4 py-3" aria-label="Mobile Navigation">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'flex min-h-[44px] items-center justify-between rounded-lg px-3.5 py-2.5 text-base font-medium',
+            isActive(link.href)
+              ? 'bg-cobalt-soft text-cobalt font-semibold'
+              : 'text-pine hover:bg-glacier',
+          ]}
+        >
+          <span>{link.label}</span>
+          <span class="text-muted-ink">→</span>
+        </a>
+      ))}
+      <a
+        href="/tools/ski-cost-calculator/"
+        class="mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-flare px-4 py-2.5 text-sm font-semibold text-white"
+      >
+        Open Ski Cost Calculator
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  btn?.addEventListener('click', () => {
+    const isHidden = drawer?.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+  });
+</script>

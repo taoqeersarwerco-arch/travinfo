@@ -1,0 +1,128 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SeasonHeatmap from '@/components/diagrams/SeasonHeatmap.astro';
+import { getCollection } from 'astro:content';
+
+const conditions = await getCollection('conditions');
+
+const statusBadge = {
+  open: { label: 'Normal / Active', cls: 'bg-moss-soft text-moss border-moss/25' },
+  'booking-open': { label: 'Check Window', cls: 'bg-cobalt-soft text-cobalt border-cobalt/25' },
+  caution: { label: 'Caution', cls: 'bg-amber-soft text-amber border-amber/30' },
+  closed: { label: 'Not Viable Yet', cls: 'bg-crimson-soft text-crimson border-crimson/25' },
+} as const;
+---
+
+<BaseLayout
+  title="Live Ski Conditions & Seasonal Advisories — India"
+  description="Seasonal snow cover, Gondola and chain-taxi protocols, road congestion notes, and government ski course registration alerts across Gulmarg, Auli, Solang, and Kufri."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12">
+    <header class="max-w-3xl">
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-flare-soft px-3 py-1 font-data text-[11px] font-bold uppercase tracking-wider text-flare-dark">
+        <span class="h-2 w-2 rounded-full bg-flare"></span>
+        <span>Updated 2026-12-26</span>
+      </div>
+      <h1 class="font-display text-4xl font-extrabold text-pine sm:text-5xl">
+        Conditions &amp; Advisories Board
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-ink">
+        No generic travel news filler — only actionable winter alerts covering snowpack buildup, transport union rules, road delays, and official course registration windows.
+      </p>
+    </header>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      {conditions.map(({ data }) => {
+        const badge = statusBadge[data.status];
+        return (
+          <article class="flex flex-col justify-between rounded-2xl border border-mist bg-paper p-5 shadow-xs">
+            <div>
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-data text-xs font-bold text-pine">{data.destination}</span>
+                  <span class="rounded bg-glacier px-2 py-0.5 font-data text-[10px] uppercase text-muted-ink">
+                    {data.category}
+                  </span>
+                </div>
+                <span class={`rounded-full border px-2.5 py-0.5 font-data text-[10px] font-bold uppercase ${badge.cls}`}>
+                  {badge.label}
+                </span>
+              </div>
+              <h2 class="font-display text-lg font-bold text-pine">{data.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-slate-ink">{data.summary}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-mist pt-3 text-xs">
+              <span class="font-data text-muted-ink">Checked {data.checkedAt}</span>
+              <a
+                href={data.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-cobalt hover:underline"
+              >
+                {data.sourceLabel} ↗
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <SeasonHeatmap />
+
+    <section class="rounded-3xl bg-pine p-6 text-white sm:p-10">
+      <div class="grid gap-6 md:grid-cols-12 md:items-center">
+        <div class="md:col-span-7">
+          <p class="font-data text-xs font-semibold uppercase tracking-wider text-flare">5-Bullet Winter Brief</p>
+          <h2 class="mt-1 font-display text-2xl font-extrabold text-white sm:text-3xl">
+            Get seasonal snow &amp; IISM window alerts
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-snow/80">
+            Email-only opt-in. Zero spam, zero selling your data, 1-click unsubscribe. *(Demo frontend ready to connect to Brevo / Resend / Cloudflare Function — see Privacy Policy.)*
+          </p>
+        </div>
+        <form id="brief-form" class="space-y-3 md:col-span-5" novalidate>
+          <input
+            type="email"
+            id="brief-email"
+            required
+            placeholder="you@example.com"
+            class="min-h-[46px] w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm text-white placeholder:text-snow/60 focus:border-flare focus:outline-none"
+          />
+          <label class="flex items-start gap-2 text-xs text-snow/75">
+            <input type="checkbox" id="brief-consent" required class="mt-0.5 h-4 w-4 accent-flare" />
+            <span>I consent to receive occasional seasonal ski briefs per the <a href="/privacy-policy/" class="underline hover:text-white">Privacy Policy</a>.</span>
+          </label>
+          <button
+            type="submit"
+            class="min-h-[46px] w-full rounded-xl bg-flare px-5 text-sm font-bold text-white transition-colors hover:bg-flare-dark"
+          >
+            Subscribe to Winter Brief
+          </button>
+          <p id="brief-msg" class="hidden rounded-lg bg-white/10 px-3 py-2 text-xs text-emerald-300"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('brief-form') as HTMLFormElement | null;
+    const msg = document.getElementById('brief-msg');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = (document.getElementById('brief-email') as HTMLInputElement)?.value.trim();
+      const consent = (document.getElementById('brief-consent') as HTMLInputElement)?.checked;
+      if (!email || !email.includes('@') || !consent) {
+        if (msg) {
+          msg.textContent = 'Please enter a valid email address and check consent.';
+          msg.className = 'rounded-lg bg-crimson/20 px-3 py-2 text-xs text-red-200';
+        }
+        return;
+      }
+      if (msg) {
+        msg.textContent = 'Validated locally. Connect POST /api/subscribe (Brevo/Resend/Cloudflare Function) before live production cutover.';
+        msg.className = 'rounded-lg bg-white/10 px-3 py-2 text-xs text-emerald-300';
+      }
+      form.reset();
+    });
+  </script>
+</BaseLayout>

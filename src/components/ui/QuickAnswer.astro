@@ -1,0 +1,64 @@
+---
+interface Props {
+  summary: string;
+  budgetInr?: string;
+  bestWindow?: string;
+  difficulty?: string;
+  skipIf: string;
+  confidence: 'field-tested' | 'operator-verified' | 'desk-researched';
+  lastFieldVerified: string;
+}
+
+const { summary, budgetInr, bestWindow, difficulty, skipIf, confidence, lastFieldVerified } = Astro.props;
+
+const badgeMap = {
+  'field-tested': { label: 'Field-Tested', cls: 'bg-moss-soft text-moss border-moss/25' },
+  'operator-verified': { label: 'Operator-Verified', cls: 'bg-cobalt-soft text-cobalt border-cobalt/25' },
+  'desk-researched': { label: 'Desk-Researched Baseline', cls: 'bg-amber-soft text-amber border-amber/30' },
+};
+const badge = badgeMap[confidence];
+---
+
+<section class="rounded-2xl border border-ridge/70 bg-glacier p-5 sm:p-6" aria-label="Quick Answer Summary">
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <span class="font-data text-[11px] font-bold uppercase tracking-wider text-cobalt">
+      ⚡ Quick Answer · At a Glance
+    </span>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class={`rounded-full border px-2.5 py-0.5 font-data text-[11px] font-semibold ${badge.cls}`}>
+        {badge.label}
+      </span>
+      <span class="font-data text-[11px] text-muted-ink">Checked {lastFieldVerified}</span>
+    </div>
+  </div>
+
+  <p class="text-base font-medium leading-relaxed text-pine">{summary}</p>
+
+  {(budgetInr || bestWindow || difficulty) && (
+    <dl class="mt-4 grid gap-3 border-t border-ridge/60 pt-4 sm:grid-cols-3">
+      {budgetInr && (
+        <div class="rounded-xl bg-paper px-3.5 py-2.5 border border-mist">
+          <dt class="font-data text-[10px] font-semibold uppercase tracking-wider text-muted-ink">Est. Budget</dt>
+          <dd class="mt-0.5 font-data text-sm font-bold text-pine">{budgetInr}</dd>
+        </div>
+      )}
+      {bestWindow && (
+        <div class="rounded-xl bg-paper px-3.5 py-2.5 border border-mist">
+          <dt class="font-data text-[10px] font-semibold uppercase tracking-wider text-muted-ink">Best Window</dt>
+          <dd class="mt-0.5 font-data text-sm font-bold text-pine">{bestWindow}</dd>
+        </div>
+      )}
+      {difficulty && (
+        <div class="rounded-xl bg-paper px-3.5 py-2.5 border border-mist">
+          <dt class="font-data text-[10px] font-semibold uppercase tracking-wider text-muted-ink">Level</dt>
+          <dd class="mt-0.5 text-sm font-bold text-pine">{difficulty}</dd>
+        </div>
+      )}
+    </dl>
+  )}
+
+  <div class="mt-4 flex items-start gap-2.5 rounded-xl border border-flare/25 bg-flare-soft/80 px-3.5 py-2.5 text-sm text-pine">
+    <span class="mt-0.5 font-data text-xs font-bold uppercase text-flare-dark shrink-0">Skip if:</span>
+    <span>{skipIf}</span>
+  </div>
+</section>

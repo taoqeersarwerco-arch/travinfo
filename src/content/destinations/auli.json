@@ -1,0 +1,46 @@
+{
+  "slug": "auli",
+  "name": "Auli",
+  "state": "Uttarakhand",
+  "region": "Garhwal Himalayas",
+  "tagline": "Calm, well-groomed beginner meadows framing Nanda Devi — ideal for focused first-week technique.",
+  "guideSlug": "auli-skiing-guide",
+  "elevationBaseM": 2519,
+  "elevationTopM": 3050,
+  "skiableRuns": "Groomed wide gentle slopes, Tower 8–10 progression lanes, GMVN training zone",
+  "difficultyScore": 2,
+  "beginnerFriendliness": 5,
+  "snowReliability": 4,
+  "crowdLevel": "Moderate",
+  "bestWindow": "Mid-Jan to Late Feb",
+  "seasonMonths": {
+    "dec": "thin",
+    "jan": "peak",
+    "feb": "peak",
+    "mar": "slush",
+    "apr": "closed"
+  },
+  "avgBudget6DayInr": 27000,
+  "nearestAirport": "Dehradun Jolly Grant (DED) — ~270 km / 8–10 hrs by road",
+  "roadAccess": "Long hill drive via Rishikesh–Joshimath; Joshimath–Auli ropeway / chairlift access",
+  "liftInfrastructure": "Joshimath–Auli Ropeway, chairlift, and short ski-lift tow",
+  "govtInstitute": "GMVN Auli Ski Courses",
+  "pros": [
+    "Predictable, groomed, wide slopes make it India’s friendliest first-time learning hill",
+    "Generally calmer and 20–30% cheaper than peak-season Gulmarg",
+    "Dramatic panoramic Nanda Devi views right from the nursery slopes"
+  ],
+  "cons": [
+    "Grueling 8–10 hour mountain drive from Dehradun/Rishikesh (no nearby airport)",
+    "Limited après-ski dining, lodging choices, and advanced vertical compared to Gulmarg",
+    "Snowpack is shorter and thins out faster in warm early-March spells"
+  ],
+  "skipIf": "You want short airport-to-slope transfers or steep backcountry terrain after mastering basic turns.",
+  "elevationStages": [
+    { "label": "Joshimath Base", "elevationM": 1890, "terrain": "Town hub & ropeway lower terminal" },
+    { "label": "GMVN Auli Slopes", "elevationM": 2519, "terrain": "Nursery meadows & beginner zone" },
+    { "label": "Gorson / Tower 10", "elevationM": 3050, "terrain": "Gentle panoramic progression runs" }
+  ],
+  "lastVerified": "2026-12-26",
+  "heroImage": "/images/migrated/ski-slopes-lift-lessons-auli.webp"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "base-layer",
+    "category": "Base Layer (Next to Skin)",
+    "items": [
+      { "id": "b1", "label": "Moisture-wicking thermal top (merino or synthetic — NEVER cotton)", "qty": "2", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "b2", "label": "Thermal leggings / tights (seamless ankle length)", "qty": "2", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "b3", "label": "Merino or synthetic tall ski socks (thin-to-medium, zero cotton)", "qty": "3 pairs", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] }
+    ]
+  },
+  {
+    "id": "mid-layer",
+    "category": "Mid Layer (Insulation)",
+    "items": [
+      { "id": "m1", "label": "Grid fleece or half-zip pullover", "qty": "1", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "m2", "label": "Packable insulated puffer (synthetic or down, for sub-zero lifts)", "qty": "1", "essential": true, "rentable": true, "months": ["dec", "jan", "feb"] },
+      { "id": "m3", "label": "Lightweight wind-resistant vest (great for sunny March sessions)", "qty": "1", "essential": false, "rentable": false, "months": ["mar"] }
+    ]
+  },
+  {
+    "id": "outer-shell",
+    "category": "Outer Shell (Wind & Snow Shield)",
+    "items": [
+      { "id": "o1", "label": "Waterproof breathable ski jacket (≥10k mm rating + pit zips)", "qty": "1", "essential": true, "rentable": true, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "o2", "label": "Waterproof snow pants / bib with inner boot gaiters", "qty": "1", "essential": true, "rentable": true, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "o3", "label": "Waterproof insulated ski gloves or mittens (not wool knit!)", "qty": "1 pair", "essential": true, "rentable": true, "months": ["dec", "jan", "feb", "mar"] }
+    ]
+  },
+  {
+    "id": "head-eye",
+    "category": "Head, Eye & Sun Protection",
+    "items": [
+      { "id": "h1", "label": "Ski helmet (check shell cracks & chin-strap clip if renting)", "qty": "1", "essential": true, "rentable": true, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "h2", "label": "UV400 ski goggles (anti-fog double lens)", "qty": "1", "essential": true, "rentable": true, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "h3", "label": "Breathable neck gaiter / buff + warm beanie for off-slope walks", "qty": "1 each", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "h4", "label": "SPF 50+ sunscreen & SPF lip balm (snow glare burns fast)", "qty": "1 each", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] }
+    ]
+  },
+  {
+    "id": "extras",
+    "category": "Safety, Recovery & Town Essentials",
+    "items": [
+      { "id": "e1", "label": "Waterproof insulated snow boots (for icy town walks off skis)", "qty": "1 pair", "essential": true, "rentable": true, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "e2", "label": "1L insulated flask + electrolyte sachets (altitude dehydrates fast)", "qty": "1 set", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "e3", "label": "Power bank (10,000+ mAh — cold kills phone batteries rapidly)", "qty": "1", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "e4", "label": "Basic med kit (pain relief, blister pads, crepe bandage, Diamox if advised)", "qty": "1", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] },
+      { "id": "e5", "label": "Printed ID + travel/adventure insurance PDF covering winter sports", "qty": "1 set", "essential": true, "rentable": false, "months": ["dec", "jan", "feb", "mar"] }
+    ]
+  }
+]

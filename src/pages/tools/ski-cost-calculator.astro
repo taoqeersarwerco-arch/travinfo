@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CostCalculator from '@/components/islands/CostCalculator';
+---
+
+<BaseLayout
+  title="Indian Ski Trip Cost Calculator (INR)"
+  description="Estimate your real 3–10 day ground budget for Gulmarg, Auli, Solang Valley, or Kufri including stay, meals, lift passes, gear rental, coaching, and shared cabs."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-8">
+    <nav class="font-data text-xs text-muted-ink">
+      <a href="/" class="hover:text-cobalt">Home</a> / <a href="/tools/" class="hover:text-cobalt">Tools</a> / <span class="text-slate-ink">Cost Calculator</span>
+    </nav>
+    <CostCalculator client:load />
+    <div class="rounded-2xl border border-mist bg-glacier p-5 text-sm text-slate-ink">
+      <p><strong>Want the full context behind these numbers?</strong> Read our <a href="/skiing-cost-india/" class="font-semibold text-cobalt underline">Skiing Cost in India Budget Guide</a> or compare <a href="/best-ski-courses-in-india/" class="font-semibold text-cobalt underline">IISM vs Private Ski Courses</a>.</p>
+    </div>
+  </div>
+</BaseLayout>

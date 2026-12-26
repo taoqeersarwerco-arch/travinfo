@@ -1,0 +1,71 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/winter-ski-course-gulmarg", "destination": "/beginner-skiing-course-in-gulmarg/", "permanent": true },
+    { "source": "/winter-ski-course-gulmarg/", "destination": "/beginner-skiing-course-in-gulmarg/", "permanent": true },
+    { "source": "/best-places-to-learn-skiing-in-india", "destination": "/best-ski-resorts-in-india/", "permanent": true },
+    { "source": "/best-places-to-learn-skiing-in-india/", "destination": "/best-ski-resorts-in-india/", "permanent": true },
+    { "source": "/is-skiing-difficult-for-beginners", "destination": "/is-skiing-difficult/", "permanent": true },
+    { "source": "/is-skiing-difficult-for-beginners/", "destination": "/is-skiing-difficult/", "permanent": true },
+    { "source": "/skiing-equipment-explained-for-beginners", "destination": "/skiing-equipment-beginners/", "permanent": true },
+    { "source": "/skiing-equipment-explained-for-beginners/", "destination": "/skiing-equipment-beginners/", "permanent": true },
+    { "source": "/terms-of-services", "destination": "/terms/", "permanent": true },
+    { "source": "/terms-of-services/", "destination": "/terms/", "permanent": true },
+    { "source": "/sports", "destination": "/guides/", "permanent": true },
+    { "source": "/sports/", "destination": "/guides/", "permanent": true },
+    { "source": "/travel", "destination": "/destinations/", "permanent": true },
+    { "source": "/travel/", "destination": "/destinations/", "permanent": true },
+    { "source": "/category/ski", "destination": "/guides/", "permanent": true },
+    { "source": "/category/ski/", "destination": "/guides/", "permanent": true },
+    { "source": "/category/guide", "destination": "/guides/", "permanent": true },
+    { "source": "/category/guide/", "destination": "/guides/", "permanent": true },
+    { "source": "/category/destination", "destination": "/destinations/", "permanent": true },
+    { "source": "/category/destination/", "destination": "/destinations/", "permanent": true },
+    { "source": "/category/courses", "destination": "/best-ski-courses-in-india/", "permanent": true },
+    { "source": "/category/courses/", "destination": "/best-ski-courses-in-india/", "permanent": true },
+    { "source": "/category/uncategorized", "destination": "/guides/", "permanent": true },
+    { "source": "/category/uncategorized/", "destination": "/guides/", "permanent": true },
+    { "source": "/feed", "destination": "/rss.xml", "permanent": true },
+    { "source": "/feed/", "destination": "/rss.xml", "permanent": true },
+    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true },
+    { "source": "/sitemap.rss", "destination": "/rss.xml", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/pagefind/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    }
+  ]
+}
