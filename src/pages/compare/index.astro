@@ -6,65 +6,133 @@ import { getCollection } from 'astro:content';
 
 const destinations = (await getCollection('destinations')).map((d) => d.data);
 const operators = await getCollection('operators');
+const govtCount = destinations.filter((d) => Boolean(d.govtInstitute)).length;
 ---
 
 <BaseLayout
   title="Compare Indian Ski Resorts & Institutes Side by Side"
   description="Filter and compare Gulmarg, Auli, Solang Valley, and Kufri by beginner fit, 6-day INR budget, snow reliability, elevation, and honest drawbacks."
 >
-  <div class="site-container space-y-12 py-12 sm:py-16" data-pagefind-body>
-    <header class="max-w-3xl">
-      <h1 class="font-display text-4xl font-extrabold text-pine sm:text-5xl">
-        Compare Resorts &amp; Courses
-      </h1>
-      <p class="mt-3 text-base leading-relaxed text-slate-ink">
-        Sort India’s ski hubs by what actually matters to you — and compare official government institutes directly against disclosed private operators.
-      </p>
-    </header>
-
-    <CompareMatrix client:load destinations={destinations} />
-
-    <SeasonHeatmap />
-
-    <section class="rounded-[20px] border border-mist bg-paper p-5 shadow-xs sm:p-7">
-      <div class="mb-5">
-        <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-moss">Neutral Directory</p>
-        <h2 class="font-display text-2xl font-bold text-pine">Institutes, Boards &amp; Private Operators</h2>
-        <p class="mt-1 text-sm text-slate-ink">
-          Commercial referral links are labeled clearly with <code class="font-data text-xs">rel="sponsored"</code>. Official portals are listed equally so you can benchmark true costs.
+  <div class="site-container space-y-12 py-10 sm:space-y-14 sm:py-16" data-pagefind-body>
+    <header class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <h1 class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
+          Compare Resorts &amp; Courses
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
+          Rank India’s ski hubs by what actually matters to you — and benchmark official government institutes side by side against disclosed private partners.
         </p>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div class="flex flex-wrap items-center gap-2 font-data text-xs">
+        <span class="rounded-full border border-mist bg-paper/90 px-3.5 py-1.5 font-semibold text-pine">
+          {destinations.length} Ski Hubs
+        </span>
+        <span class="rounded-full border border-mist bg-paper/90 px-3.5 py-1.5 font-semibold text-moss">
+          {govtCount} Govt. Institutes
+        </span>
+        <span class="rounded-full border border-mist bg-paper/90 px-3.5 py-1.5 font-semibold text-slate-ink">
+          {operators.length} Directory Entries
+        </span>
+      </div>
+    </header>
+
+    <!-- Double-Bezel Ranked Comparison Matrix -->
+    <CompareMatrix client:load destinations={destinations} />
+
+    <!-- Atmospheric Dark Snowpack Window Band -->
+    <section class="reveal topo-dark rounded-[28px] p-5 text-white shadow-float ring-1 ring-inset ring-white/12 sm:p-8">
+      <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+            Month-by-Month Snowpack Window
+          </h2>
+          <p class="mt-1.5 text-sm text-white/72">
+            Cross-check your travel dates before booking flights or non-refundable lodging.
+          </p>
+        </div>
+        <a
+          href="/conditions/"
+          class="press-tactile inline-flex min-h-[40px] w-fit items-center rounded-full border border-white/20 bg-white/10 px-4 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/18 whitespace-nowrap"
+        >
+          Live Advisories →
+        </a>
+      </div>
+      <SeasonHeatmap variant="dark" />
+    </section>
+
+    <!-- Neutral Directory (5 Operators + 1 Dark Transparency Card = exact 3x2 grid, zero orphan!) -->
+    <section class="reveal space-y-6">
+      <div class="flex flex-col gap-2 border-b border-mist/80 pb-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-pine sm:text-3xl">
+            Institutes, Boards &amp; Private Operators
+          </h2>
+          <p class="mt-1 text-sm text-slate-ink">
+            Official portals are listed equally alongside disclosed commercial partners so you can benchmark true pricing.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {operators.map(({ data: op }) => (
-          <div class="flex flex-col justify-between rounded-xl border border-mist bg-snow p-4">
+          <article class="spot-card flex flex-col justify-between rounded-[22px] border border-mist/85 bg-paper/92 p-5 shadow-card sm:p-6">
             <div>
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="font-display text-base font-bold text-pine">{op.name}</h3>
-                <span class={`shrink-0 rounded-full px-2.5 py-0.5 font-data text-[10px] font-bold uppercase ${
-                  op.isAffiliate
-                    ? 'bg-flare-soft text-flare-dark'
-                    : op.category === 'government-institute'
-                    ? 'bg-moss-soft text-moss'
-                    : 'bg-cobalt-soft text-cobalt'
-                }`}>
+              <div class="flex items-start justify-between gap-2.5">
+                <h3 class="font-display text-lg font-bold leading-snug text-pine">{op.name}</h3>
+                <span
+                  class={`shrink-0 rounded-full px-2.5 py-0.5 font-data text-[10px] font-bold uppercase tracking-[0.06em] ${
+                    op.isAffiliate
+                      ? 'bg-flare-soft text-flare-dark'
+                      : op.category === 'government-institute'
+                      ? 'bg-moss-soft text-moss'
+                      : 'bg-cobalt-soft text-cobalt'
+                  }`}
+                >
                   {op.isAffiliate ? 'Referral' : op.category === 'government-institute' ? 'Govt' : 'Official'}
                 </span>
               </div>
-              <p class="mt-1 font-data text-[11px] text-muted-ink">{op.locations.join(', ')} · Lead time: {op.bookingLeadTime}</p>
-              <p class="mt-2 text-sm text-slate-ink">{op.bestFor}</p>
-              <p class="mt-2 text-xs leading-relaxed text-muted-ink">{op.notes}</p>
+              <p class="mt-2 font-data text-[11px] text-muted-ink">
+                {op.locations.join(', ')} · Lead: {op.bookingLeadTime}
+              </p>
+              <p class="mt-3 text-sm font-medium leading-relaxed text-pine">{op.bestFor}</p>
+              <p class="mt-2 text-xs leading-relaxed text-slate-ink">{op.notes}</p>
             </div>
+
             <a
               href={op.website}
               target="_blank"
               rel={op.isAffiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
-              class="mt-4 inline-flex min-h-[38px] items-center justify-center rounded-lg border border-mist bg-paper px-3 text-xs font-semibold text-cobalt hover:border-cobalt"
+              class="press-tactile mt-5 inline-flex min-h-[42px] w-full items-center justify-between rounded-full border border-mist bg-snow px-4 text-xs font-semibold text-pine transition-colors hover:border-cobalt hover:bg-cobalt-soft/50 hover:text-cobalt"
             >
-              {op.isAffiliate ? 'Visit partner site ↗' : 'Open official link ↗'}
+              <span>{op.isAffiliate ? 'Visit partner site' : 'Open official link'}</span>
+              <span aria-hidden="true">↗</span>
             </a>
-          </div>
+          </article>
         ))}
+
+        <!-- 6th Balancing Bento Cell: Editorial Disclosure Card -->
+        <article class="topo-dark flex flex-col justify-between rounded-[22px] p-5 text-white shadow-float ring-1 ring-inset ring-white/12 sm:p-6">
+          <div>
+            <span class="pill-chip border border-white/18 bg-white/10 text-gold">
+              Editorial Standard
+            </span>
+            <h3 class="mt-4 font-display text-xl font-bold leading-snug text-white">
+              How referral links stay transparent
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-white/76">
+              Every commercial referral carries <code class="rounded bg-white/12 px-1.5 py-0.5 font-data text-xs text-gold">rel="sponsored"</code> and never outranks subsidized government institutes in cost or beginner comparisons.
+            </p>
+          </div>
+
+          <a
+            href="/editorial-policy/"
+            class="group mt-6 inline-flex min-h-[44px] w-fit items-center gap-2.5 rounded-full bg-[var(--t-gold)] py-1.5 pl-5 pr-1.5 text-xs font-semibold text-[var(--t-dark)] active:scale-[0.97]"
+          >
+            <span>Editorial Policy</span>
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/12 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-[1px]" aria-hidden="true">↗</span>
+          </a>
+        </article>
       </div>
     </section>
   </div>
