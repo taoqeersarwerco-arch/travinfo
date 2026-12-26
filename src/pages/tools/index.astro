@@ -1,57 +1,249 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const destinations = (await getCollection('destinations')).sort(
+  (a, b) => b.data.snowReliability - a.data.snowReliability
+);
+const budgets = destinations.map((d) => d.data.avgBudget6DayInr);
+const minBudget = Math.min(...budgets);
+const maxBudget = Math.max(...budgets);
 ---
 
 <BaseLayout
   title="Interactive Ski & Adventure Planning Tools"
-  description="Plan Indian Himalayan ski trips in seconds with our INR cost calculator, smart browser-saved layering checklist, and 4-click resort finder quiz."
+  description="Plan Indian Himalayan ski trips in seconds with our INR cost calculator, smart browser-saved layering checklist, 4-click resort finder quiz, and comparison matrix."
 >
-  <div class="site-container py-12 sm:py-16" data-pagefind-body>
-    <header class="max-w-3xl">
-      <h1 class="font-display text-4xl font-bold text-pine sm:text-5xl">
-        Planning Tools That Save 10 Tabs
-      </h1>
-      <p class="mt-3 text-base leading-relaxed text-slate-ink">
-        Lightweight utilities built to load fast on mobile 4G — zero sign-up walls, zero popups, copy or print directly to WhatsApp.
-      </p>
+  <div class="site-container space-y-12 py-10 sm:space-y-14 sm:py-16" data-pagefind-body>
+    <!-- Header + Clean Utility Badges -->
+    <header class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <h1 class="font-display text-4xl font-bold tracking-tight text-pine sm:text-5xl">
+          Planning Tools That Save 10 Tabs
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-slate-ink sm:text-lg">
+          Lightweight utilities built to load fast on mobile 4G — zero sign-up walls, zero popups, copy or print directly to WhatsApp.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 font-data text-xs">
+        <span class="rounded-full border border-mist bg-paper/90 px-3.5 py-1.5 font-semibold text-pine">
+          4 Free Utilities
+        </span>
+        <span class="rounded-full border border-mist bg-paper/90 px-3.5 py-1.5 font-semibold text-moss">
+          Zero Sign-Up
+        </span>
+        <span class="rounded-full border border-mist bg-paper/90 px-3.5 py-1.5 font-semibold text-slate-ink">
+          WhatsApp Ready
+        </span>
+      </div>
     </header>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
-      <a href="/tools/ski-cost-calculator/" class="spot-card flex flex-col justify-between p-6 sm:p-7">
-        <div>
-          <span class="pill-chip bg-flare-soft text-flare-dark uppercase">Budget Utility</span>
-          <h2 class="mt-3 font-display text-2xl font-bold text-pine">Indian Ski Trip Cost Calculator</h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-ink">Toggle destination, days, group cab split, stay tier, gear rental, and govt. vs private coaching for an itemized INR estimate.</p>
-        </div>
-        <p class="mt-5 font-data text-xs font-semibold text-cobalt">Open Calculator →</p>
-      </a>
+    <!-- Asymmetric Double-Bezel Tools Bento (4 distinct tools, zero duplicate plain rectangles) -->
+    <div class="grid gap-5 lg:grid-cols-12 lg:items-stretch">
+      <!-- 1. Lead Flagship Tool (Left 7 cols, .topo-dark Double-Bezel showcase) -->
+      <div class="reveal rounded-[28px] border border-mist/80 bg-paper/65 p-2 shadow-card backdrop-blur-xl lg:col-span-7">
+        <a
+          href="/tools/ski-cost-calculator/"
+          class="topo-dark group flex h-full min-h-[310px] flex-col justify-between rounded-[22px] p-6 text-white ring-1 ring-inset ring-white/12 sm:p-8"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="pill-chip border border-white/18 bg-white/10 text-gold">
+                Budget Utility
+              </span>
+              <span class="font-data text-xs text-white/65">
+                6-day baseline · excl. flights
+              </span>
+            </div>
 
-      <a href="/tools/packing-checklist/" class="spot-card flex flex-col justify-between p-6 sm:p-7">
-        <div>
-          <span class="pill-chip bg-cobalt-soft text-cobalt uppercase">Saved Locally</span>
-          <h2 class="mt-3 font-display text-2xl font-bold text-pine">Smart Ski Layering &amp; Packing Checklist</h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-ink">Filter by travel month and hide items rentable locally. Saves your ticks in browser storage with Print and Copy-to-WhatsApp buttons.</p>
-        </div>
-        <p class="mt-5 font-data text-xs font-semibold text-cobalt">Open Checklist →</p>
-      </a>
+            <h2 class="mt-5 font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-[2.15rem]">
+              Indian Ski Trip Cost Calculator
+            </h2>
+            <p class="mt-3 max-w-[50ch] text-sm leading-relaxed text-white/78 sm:text-base">
+              Toggle destination, trip length, shared cab split, stay tier, gear rental, and govt. vs private coaching for an instant itemized INR breakdown.
+            </p>
+          </div>
 
-      <a href="/tools/resort-finder/" class="spot-card flex flex-col justify-between p-6 sm:p-7">
-        <div>
-          <span class="pill-chip bg-moss-soft text-moss uppercase">4-Click Quiz</span>
-          <h2 class="mt-3 font-display text-2xl font-bold text-pine">Where Should I Learn Skiing? Quiz</h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-ink">Match your budget, month, trip goal, and transfer tolerance against Gulmarg, Auli, Solang Valley, and Kufri.</p>
-        </div>
-        <p class="mt-5 font-data text-xs font-semibold text-cobalt">Start Quiz →</p>
-      </a>
+          <div class="mt-7 space-y-5">
+            <!-- Real baseline preview bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-3 backdrop-blur-md">
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.08em] text-white/55">Typical Ground Range</p>
+                <p class="font-display text-xl font-bold text-gold font-data sm:text-2xl">
+                  ₹{minBudget.toLocaleString('en-IN')} – ₹{maxBudget.toLocaleString('en-IN')}
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                {destinations.map(({ data }) => (
+                  <span class="rounded-full border border-white/14 bg-white/[0.06] px-2.5 py-1 font-data text-[10px] font-medium text-white/80">
+                    {data.name}
+                  </span>
+                ))}
+              </div>
+            </div>
 
-      <a href="/compare/" class="spot-card flex flex-col justify-between p-6 sm:p-7">
-        <div>
-          <span class="pill-chip bg-amber-soft text-amber uppercase">Side-by-Side</span>
-          <h2 class="mt-3 font-display text-2xl font-bold text-pine">Resort &amp; Institute Comparison Matrix</h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-ink">Sort all four Indian ski hubs by beginner fit, lowest budget, snow reliability, or elevation — with honest trade-offs.</p>
-        </div>
-        <p class="mt-5 font-data text-xs font-semibold text-cobalt">Open Matrix →</p>
-      </a>
+            <span class="inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[var(--t-gold)] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-[var(--t-dark)] transition-transform duration-300 active:scale-[0.97]">
+              <span>Open Calculator</span>
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-black/12 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-[1px]" aria-hidden="true">↗</span>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- 2. Packing Checklist (Right 5 cols, Frosted Light Double-Bezel card) -->
+      <div class="reveal reveal-delay-1 rounded-[28px] border border-mist/80 bg-paper/65 p-2 shadow-card backdrop-blur-xl lg:col-span-5">
+        <a
+          href="/tools/packing-checklist/"
+          class="group flex h-full flex-col justify-between rounded-[22px] bg-paper p-6 sm:p-7"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="pill-chip bg-cobalt-soft text-cobalt">Saved Locally</span>
+              <span class="font-data text-[11px] text-muted-ink">Dec – Mar</span>
+            </div>
+
+            <h2 class="mt-4 font-display text-2xl font-bold leading-snug text-pine transition-colors group-hover:text-cobalt">
+              Smart Ski Layering &amp; Packing Checklist
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-ink">
+              Filter by travel month, hide items rentable locally, save progress in your browser, and print or copy straight to WhatsApp.
+            </p>
+
+            <!-- Compact 3-Layer visual chip stack -->
+            <div class="mt-5 space-y-2">
+              <div class="flex items-center justify-between rounded-xl bg-snow px-3.5 py-2 text-xs">
+                <span class="font-semibold text-pine">01 · Merino Base</span>
+                <span class="font-data text-muted-ink">Zero Cotton</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-glacier/85 px-3.5 py-2 text-xs">
+                <span class="font-semibold text-pine">02 · Insulating Mid</span>
+                <span class="font-data text-muted-ink">Fleece + Puffer</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-cobalt-soft/65 px-3.5 py-2 text-xs">
+                <span class="font-semibold text-cobalt">03 · Outer Shell</span>
+                <span class="font-data text-cobalt">Rentable</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between gap-2 pt-2">
+            <span class="text-sm font-semibold text-pine transition-colors group-hover:text-cobalt">Open Checklist</span>
+            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-glacier text-sm font-semibold text-pine transition-all duration-200 group-hover:translate-x-0.5 group-hover:bg-cobalt group-hover:text-white" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- 3. Resort Finder Quiz (Bottom Left 6 cols) -->
+      <div class="reveal reveal-delay-1 rounded-[28px] border border-mist/80 bg-paper/65 p-2 shadow-card backdrop-blur-xl lg:col-span-6">
+        <a
+          href="/tools/resort-finder/"
+          class="group flex h-full flex-col justify-between rounded-[22px] bg-paper p-6 sm:p-7"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="pill-chip bg-moss-soft text-moss">4-Click Quiz</span>
+              <span class="font-data text-[11px] text-muted-ink">~30 seconds</span>
+            </div>
+
+            <h2 class="mt-4 font-display text-2xl font-bold leading-snug text-pine transition-colors group-hover:text-cobalt">
+              Where Should I Learn Skiing?
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-ink">
+              Match your budget, travel month, trip goal, and transfer tolerance directly against Gulmarg, Auli, Solang Valley, and Kufri.
+            </p>
+
+            <!-- Compact 4-step indicator -->
+            <div class="mt-5 grid grid-cols-4 gap-1.5" aria-hidden="true">
+              {['Budget', 'Month', 'Goal', 'Access'].map((step, i) => (
+                <div class="rounded-xl bg-snow px-2.5 py-2 text-center">
+                  <p class="font-data text-[10px] font-bold text-cobalt">0{i + 1}</p>
+                  <p class="text-[11px] font-semibold text-pine">{step}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between gap-2 pt-2">
+            <span class="btn-glow inline-flex min-h-[42px] items-center gap-2 rounded-full py-1 pl-4 pr-1 text-xs font-semibold">
+              <span>Start Quiz</span>
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/18 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-[1px]" aria-hidden="true">↗</span>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- 4. Comparison Matrix (Bottom Right 6 cols) -->
+      <div class="reveal reveal-delay-2 rounded-[28px] border border-mist/80 bg-paper/65 p-2 shadow-card backdrop-blur-xl lg:col-span-6">
+        <a
+          href="/compare/"
+          class="group flex h-full flex-col justify-between rounded-[22px] bg-paper p-6 sm:p-7"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="pill-chip bg-amber-soft text-amber">Side-by-Side</span>
+              <span class="font-data text-[11px] text-muted-ink">Snow &amp; Cost Sort</span>
+            </div>
+
+            <h2 class="mt-4 font-display text-2xl font-bold leading-snug text-pine transition-colors group-hover:text-cobalt">
+              Resort &amp; Institute Comparison Matrix
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-ink">
+              Sort all four Indian ski hubs by beginner fit, lowest budget, snow reliability, or elevation — with neutral operator links.
+            </p>
+
+            <!-- Compact real snow reliability snapshot -->
+            <div class="mt-5 grid grid-cols-2 gap-2">
+              {destinations.map(({ data }) => (
+                <div class="flex items-center justify-between rounded-xl bg-snow px-3 py-2 text-xs">
+                  <span class="font-semibold text-pine">{data.name}</span>
+                  <span class="inline-flex items-center gap-0.5" aria-hidden="true">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <span class={`h-1.5 w-1.5 rounded-full ${n <= data.snowReliability ? 'bg-cobalt' : 'bg-mist'}`} />
+                    ))}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between gap-2 pt-2">
+            <span class="text-sm font-semibold text-pine transition-colors group-hover:text-cobalt">Open Matrix</span>
+            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-glacier text-sm font-semibold text-pine transition-all duration-200 group-hover:translate-x-0.5 group-hover:bg-cobalt group-hover:text-white" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </div>
     </div>
+
+    <!-- Recommended 3-Step Trip Planning Sequence -->
+    <section class="reveal stage-rail-tray rounded-[28px] p-5 sm:p-7">
+      <div class="mb-5">
+        <h2 class="font-display text-xl font-bold text-pine sm:text-2xl">Recommended planning order</h2>
+        <p class="mt-1 text-sm text-muted-ink">Most first-timers finish planning a full Himalayan ski week in under 5 minutes.</p>
+      </div>
+      <div class="grid gap-3 md:grid-cols-3">
+        <a href="/tools/resort-finder/" class="press-tactile flex items-center gap-3.5 rounded-2xl bg-paper p-4 shadow-xs transition-colors hover:bg-cobalt-soft/40">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cobalt-soft font-data text-xs font-bold text-cobalt">01</span>
+          <div>
+            <p class="font-display text-sm font-bold text-pine">Match your valley</p>
+            <p class="text-xs text-muted-ink">4-click Resort Finder</p>
+          </div>
+        </a>
+        <a href="/tools/ski-cost-calculator/" class="press-tactile flex items-center gap-3.5 rounded-2xl bg-paper p-4 shadow-xs transition-colors hover:bg-cobalt-soft/40">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cobalt-soft font-data text-xs font-bold text-cobalt">02</span>
+          <div>
+            <p class="font-display text-sm font-bold text-pine">Lock your INR budget</p>
+            <p class="text-xs text-muted-ink">Cab splits &amp; coaching</p>
+          </div>
+        </a>
+        <a href="/tools/packing-checklist/" class="press-tactile flex items-center gap-3.5 rounded-2xl bg-paper p-4 shadow-xs transition-colors hover:bg-cobalt-soft/40">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cobalt-soft font-data text-xs font-bold text-cobalt">03</span>
+          <div>
+            <p class="font-display text-sm font-bold text-pine">Pack zero-cotton kit</p>
+            <p class="text-xs text-muted-ink">Browser-saved checklist</p>
+          </div>
+        </a>
+      </div>
+    </section>
   </div>
 </BaseLayout>
