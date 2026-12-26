@@ -867,50 +867,73 @@
   letter-spacing: 0.02em;
 }
 
-/* Long-form reading prose */
+/* Long-form reading prose & modern 3-theme-reactive guide archetypes */
 .manual-prose {
-  font-size: 1.0625rem;
-  line-height: 1.72;
+  font-size: 1.05rem;
+  line-height: 1.74;
   color: var(--t-slate);
-  max-width: 68ch;
+  max-width: 100%;
 }
 
 .manual-prose > * + * {
   margin-top: 1.25rem;
 }
 
-.manual-prose h2 {
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+.manual-prose p {
+  max-width: 72ch;
+}
+
+.manual-prose p + p {
+  margin-top: 1rem;
+}
+
+.manual-prose .has-drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  line-height: 0.88;
   font-weight: 700;
-  line-height: 1.15;
-  margin-top: 2.75rem;
+  color: var(--t-ink);
+  padding-right: 0.45rem;
+  padding-top: 0.12rem;
+}
+
+.manual-prose h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  margin-top: 2.85rem;
   margin-bottom: 0.75rem;
-  padding-top: 1.25rem;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--t-mist);
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 6.5rem;
 }
 
 .manual-prose h3 {
-  font-size: 1.22rem;
+  font-size: 1.2rem;
   font-weight: 600;
   line-height: 1.28;
-  margin-top: 2rem;
-  margin-bottom: 0.5rem;
-  scroll-margin-top: 5.5rem;
+  margin-top: 1.85rem;
+  margin-bottom: 0.45rem;
+  scroll-margin-top: 6.5rem;
 }
 
 .manual-prose h4 {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 600;
-  margin-top: 1.5rem;
+  margin-top: 1.35rem;
+  margin-bottom: 0.35rem;
+  color: var(--t-ink);
 }
 
 .manual-prose a {
   color: var(--t-accent);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--t-accent) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--t-accent) 42%, transparent);
   text-underline-offset: 3px;
   font-weight: 500;
+  transition: color 180ms ease;
 }
 
 .manual-prose a:hover {
@@ -921,7 +944,7 @@
 .manual-prose ol {
   padding-left: 1.35rem;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .manual-prose ul { list-style: disc; }
@@ -938,94 +961,1010 @@
 }
 
 .manual-prose blockquote {
-  border-left: 3px solid var(--t-accent);
-  background: var(--t-accent-soft);
-  padding: 0.9rem 1.25rem;
-  border-radius: 0 12px 12px 0;
+  border: 1px solid color-mix(in srgb, var(--t-accent) 22%, var(--t-mist));
+  background: color-mix(in srgb, var(--t-accent-soft) 72%, var(--t-card));
+  padding: 1rem 1.35rem;
+  border-radius: 18px;
   color: var(--t-ink);
 }
 
-.manual-prose figure {
+/* Double-Bezel Editorial Photo Frames */
+.manual-prose figure:not(.wp-block-table) {
   margin: 2rem 0;
+  padding: 0.45rem;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: color-mix(in srgb, var(--t-card) 75%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.manual-prose figure:not(.wp-block-table) img {
+  border-radius: 18px;
+  border: none;
+  box-shadow: none;
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .manual-prose img {
-  border-radius: 14px;
+  border-radius: 18px;
   border: 1px solid var(--t-mist);
-  box-shadow: var(--shadow-card);
   width: 100%;
   height: auto;
 }
 
 .manual-prose figcaption {
   margin-top: 0.5rem;
-  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: var(--t-muted);
   text-align: center;
 }
 
+/* Double-Bezel Data Tables */
 .manual-prose .table-scroll,
 .manual-prose figure.wp-block-table {
   overflow-x: auto;
-  border: 1px solid var(--t-mist);
-  border-radius: 14px;
-  background: var(--t-card);
+  margin: 2rem 0;
+  padding: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 88%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--t-card) 75%, transparent);
   box-shadow: var(--shadow-card);
+  -webkit-overflow-scrolling: touch;
 }
 
 .manual-prose table {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.94rem;
-  line-height: 1.48;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
   min-width: 520px;
   font-variant-numeric: tabular-nums;
+  background: var(--t-card);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .manual-prose thead th {
   background: var(--t-alt);
   color: var(--t-ink);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   text-align: left;
-  padding: 0.8rem 1rem;
+  padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--t-ridge);
 }
 
 .manual-prose tbody td {
-  padding: 0.72rem 1rem;
-  border-bottom: 1px solid var(--t-mist);
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--t-mist) 80%, transparent);
   vertical-align: top;
+  color: var(--t-slate);
+}
+
+.manual-prose tbody tr:hover td {
+  background: color-mix(in srgb, var(--t-alt) 52%, transparent);
 }
 
 .manual-prose tbody tr:last-child td {
   border-bottom: none;
 }
 
-.manual-prose [class*="glacial-"],
-.manual-prose [class*="booking-cta"],
-.manual-prose [class*="faq-"] {
-  font-family: var(--font-sans) !important;
+/* Reset heading dividers inside structured inner cards */
+.manual-prose :is(
+  .progress-card,
+  .glacial-dest-card,
+  .modern-callout-card,
+  .modern-safety-callout,
+  .factor-card,
+  .custom-premium-card,
+  .custom-mistakes-card,
+  .custom-safety-card,
+  .takeaway-item,
+  .timeline-takeaway-item,
+  .final-thoughts-box,
+  .glacial-profiler-plaque,
+  .dashboard-overview-box,
+  .interactive-timeline-box,
+  .glacial-intro-minimalist > div,
+  .glacial-takeaways-wrapper
+) :is(h2, h3, h4) {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
 }
 
-.manual-prose .booking-cta-btn {
+/* Explicit SVG icon sizing so stripped inline styles never blow up icons */
+.manual-prose svg {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.manual-prose :is(
+  .card-icon-container,
+  .callout-icon-container,
+  .factor-icon-container,
+  .safety-icon-box,
+  .timeline-marker,
+  .itinerary-marker,
+  .svg-container,
+  .benefit-icon,
+  .highlight-icon,
+  .blog-header-container
+) svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.manual-prose .takeaway-item > div:first-child {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0.65rem 1.3rem;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--t-accent), var(--t-accent-dark));
-  color: #FFFFFF !important;
-  text-decoration: none !important;
+  background: var(--t-accent-soft);
+  color: var(--t-accent);
+  margin-top: 0.1rem;
+}
+
+.manual-prose .takeaway-item > div:first-child svg {
+  width: 20px;
+  height: 20px;
+}
+
+.manual-prose .takeaway-item h2 {
+  font-size: 1.04rem;
+  line-height: 1.3;
+  margin-bottom: 0.2rem;
+}
+
+/* Outlier: Monthly Snow Cards (best-time-to-visit-gulmarg-for-skiing) */
+.manual-prose .gulmarg-months-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .manual-prose .gulmarg-months-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.manual-prose .gulmarg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.15rem;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  background: var(--t-card);
+  box-shadow: var(--shadow-card);
+}
+
+.manual-prose .gulmarg-card .card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--t-mist) 80%, transparent);
+}
+
+.manual-prose .gulmarg-card h3 {
+  margin: 0.25rem 0 0;
+  font-size: 1.18rem;
+}
+
+.manual-prose .card-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--t-alt);
+  color: var(--t-ink);
+}
+
+.manual-prose .card-badge.badge-highlight {
+  background: #e7f6ec;
+  color: #166534;
+}
+
+.manual-prose .card-sub-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.manual-prose .stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--t-mist) 85%, transparent);
+}
+
+.manual-prose .stat-row:last-child {
+  border-bottom: none;
+}
+
+.manual-prose .stat-label {
   font-weight: 600;
+  color: var(--t-muted);
+  white-space: nowrap;
+}
+
+.manual-prose .stat-value {
+  text-align: right;
+  color: var(--t-ink);
+}
+
+/* Outlier: Itinerary / Highlight / Benefit / Dilemma Cards */
+.manual-prose .itinerary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: var(--t-card);
+  border: 1px solid color-mix(in srgb, var(--t-mist) 80%, transparent);
+}
+
+.manual-prose .itinerary-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--t-accent-soft);
+  color: var(--t-accent);
+}
+
+.manual-prose .itinerary-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.manual-prose .benefit-card,
+.manual-prose .highlight-card,
+.manual-prose .dilemma-card {
+  padding: 1.15rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 88%, transparent);
+  background: var(--t-card);
+  margin-top: 0.85rem;
+}
+
+.manual-prose .benefit-icon,
+.manual-prose .highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 11px;
+  background: var(--t-accent-soft);
+  color: var(--t-accent);
+  margin-bottom: 0.5rem;
+}
+
+.manual-prose .card-chevron,
+.manual-prose .desktop-connector-line {
+  display: none;
+}
+
+/* --- Archetype A: Glacial Profiler Plaque & 3-Col Stat Cards --- */
+.manual-prose .glacial-hero-wrapper:empty {
+  display: none;
+}
+
+.manual-prose .glacial-profiler-plaque {
+  margin: 1.5rem 0 2rem;
+  padding: 0.45rem;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: color-mix(in srgb, var(--t-card) 72%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.manual-prose .profiler-columns,
+.manual-prose .stats-col {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.manual-prose .stats-col {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  padding: 0.5rem;
+  border-radius: 18px;
+  background: var(--t-card);
+}
+
+.manual-prose .contour-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 60%, var(--t-card));
+}
+
+.manual-prose .stat-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--t-card);
+  border: 1px solid var(--t-mist);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.manual-prose .stat-card-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.manual-prose .stat-card-label {
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-muted);
+}
+
+.manual-prose .stat-card-value {
+  font-family: var(--font-display);
   font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--t-ink);
+  line-height: 1.25;
+  margin-top: 0.15rem;
+}
+
+/* Highlight rule note inside intro (no border-left side accent) */
+.manual-prose .glacial-intro-minimalist > div {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--t-gold) 38%, var(--t-mist));
+  background: color-mix(in srgb, var(--t-gold) 12%, var(--t-card));
+}
+
+.manual-prose .glacial-intro-minimalist > div h4 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t-ink);
+  margin-bottom: 0.35rem;
+}
+
+.manual-prose .glacial-intro-minimalist > div p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Glacial Explorer 2-Column Slope / Hub Cards */
+.manual-prose .glacial-cards-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .manual-prose .glacial-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.manual-prose .glacial-dest-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.2rem;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  background: var(--t-card);
+  box-shadow: 0 1px 2px rgba(var(--t-shadow-rgb), 0.04);
+  transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.manual-prose .glacial-dest-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--t-accent) 36%, var(--t-mist));
+  box-shadow: var(--shadow-card);
+}
+
+.manual-prose .card-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.manual-prose .status-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--t-accent-soft);
+  color: var(--t-accent);
+}
+
+.manual-prose .glacial-dest-card.beginner .status-badge {
+  background: #e7f6ec;
+  color: #166534;
+}
+
+.manual-prose .coordinates-badge,
+.manual-prose .altitude-tag {
+  font-family: var(--font-data, var(--font-sans));
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--t-muted);
+}
+
+.manual-prose .destination-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--t-ink);
+  margin-top: 0.25rem;
+}
+
+.manual-prose .destination-summary {
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--t-slate);
+  margin: 0;
+}
+
+.manual-prose .card-footer-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--t-mist) 75%, transparent);
+}
+
+.manual-prose .altitude-gauge-wrapper {
+  flex: 1;
+  min-width: 100px;
+}
+
+.manual-prose .gauge-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--t-muted);
+  margin-bottom: 0.3rem;
+}
+
+.manual-prose .gauge-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--t-mist);
+  overflow: hidden;
+}
+
+.manual-prose .gauge-fill {
+  height: 100%;
+  width: 62%;
+  border-radius: 999px;
+  background: var(--t-accent);
+}
+
+.manual-prose .glacial-dest-card.expert .gauge-fill { width: 90%; }
+.manual-prose .glacial-dest-card.beginner .gauge-fill { width: 35%; background: #15803d; }
+
+.manual-prose .explore-arrow {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--t-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Glacial Transit Rail & Matrix Pills */
+.manual-prose .glacial-transit-section,
+.manual-prose .glacial-matrix-wrapper,
+.manual-prose .glacial-takeaways-wrapper {
+  margin-top: 2rem;
+}
+
+.manual-prose .glacial-timeline-container {
+  margin-top: 1rem;
+  padding: 0.45rem;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: color-mix(in srgb, var(--t-card) 72%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.manual-prose .glacial-timeline-container > ul,
+.manual-prose .waypoint-bullet-list {
+  list-style: none;
+  padding: 1rem 1.25rem;
+  margin: 0;
+  border-radius: 18px;
+  background: var(--t-card);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.manual-prose .waypoint-bullet-list li,
+.manual-prose .timeline-takeaway-item {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 80%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 52%, var(--t-card));
+}
+
+.manual-prose .timeline-marker {
+  display: none;
+}
+
+.manual-prose .matrix-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--t-alt);
+  border: 1px solid var(--t-mist);
+  color: var(--t-ink);
+  white-space: nowrap;
+}
+
+.manual-prose .matrix-pill.level-beginner { background: #e7f6ec; color: #166534; border-color: #bbf7d0; }
+.manual-prose .matrix-pill.level-advanced { background: var(--t-accent-soft); color: var(--t-accent); border-color: color-mix(in srgb, var(--t-accent) 25%, transparent); }
+
+.manual-prose .matrix-body {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.manual-prose .matrix-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--t-mist);
+  background: var(--t-card);
+}
+
+/* --- Archetype B: Dashboard / Stepped Timeline / Progress / Mistakes vs Safety --- */
+.manual-prose .dashboard-overview-box,
+.manual-prose .interactive-timeline-box {
+  margin: 1.5rem 0 2rem;
+  padding: 0.45rem;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: color-mix(in srgb, var(--t-card) 72%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.manual-prose .dashboard-overview-box > div,
+.manual-prose .interactive-timeline-box > div {
+  padding: 1.15rem;
+  border-radius: 18px;
+  background: var(--t-card);
+}
+
+.manual-prose .dashboard-header,
+.manual-prose .timeline-header {
+  margin-bottom: 0.85rem;
+}
+
+.manual-prose .dashboard-header-title,
+.manual-prose .timeline-header-title {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+}
+
+.manual-prose .widgets-grid,
+.manual-prose .timeline-track-container {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.manual-prose .metric-widget,
+.manual-prose .timeline-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 58%, var(--t-card));
+}
+
+.manual-prose .step-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.35rem;
+  border-radius: 999px;
+  background: var(--t-dark);
+  color: var(--t-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.manual-prose .widget-label,
+.manual-prose .step-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--t-muted);
+}
+
+.manual-prose .widget-value,
+.manual-prose .step-value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--t-ink);
+  line-height: 1.25;
+}
+
+.manual-prose .widget-subtext,
+.manual-prose .step-subtext {
+  font-size: 0.78rem;
+  color: var(--t-slate);
+}
+
+/* Progress Cards Grid */
+.manual-prose .progress-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 1.25rem;
+}
+
+.manual-prose .progress-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 88%, transparent);
+  background: var(--t-card);
+  box-shadow: 0 1px 2px rgba(var(--t-shadow-rgb), 0.04);
+}
+
+.manual-prose .card-watermark {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.95rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: color-mix(in srgb, var(--t-ink) 12%, transparent);
+  pointer-events: none;
+}
+
+.manual-prose .card-icon-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 12px;
+  background: var(--t-accent-soft);
+  color: var(--t-accent);
+}
+
+.manual-prose .card-category-label,
+.manual-prose .card-pre-title {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+}
+
+.manual-prose .progress-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--t-ink);
+  line-height: 1.28;
+  margin: 0;
+}
+
+.manual-prose .progress-desc {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--t-slate);
+  margin: 0;
+}
+
+/* Modern Callout Cards */
+.manual-prose .modern-callout-card,
+.manual-prose .modern-safety-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  margin: 1.65rem 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--t-accent) 22%, var(--t-mist));
+  background: color-mix(in srgb, var(--t-accent-soft) 55%, var(--t-card));
+}
+
+.manual-prose .modern-safety-callout {
+  border-color: rgba(21, 128, 61, 0.22);
+  background: color-mix(in srgb, #e7f6ec 70%, var(--t-card));
+}
+
+.manual-prose .callout-icon-container,
+.manual-prose .safety-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--t-card);
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  color: var(--t-accent);
+}
+
+.manual-prose .safety-icon-box {
+  color: #166534;
+}
+
+.manual-prose .callout-content-container,
+.manual-prose .safety-content-box {
+  min-width: 0;
+  flex: 1;
+}
+
+.manual-prose .callout-title,
+.manual-prose .safety-box-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--t-ink);
+  margin: 0 0 0.3rem;
+}
+
+.manual-prose .callout-desc,
+.manual-prose .safety-box-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--t-slate);
+  margin: 0;
+}
+
+/* Mistakes vs Safety Cards (Tonal Bento Pair matching Pros/Cons) */
+.manual-prose .custom-premium-card {
+  padding: 1.35rem;
+  border-radius: 22px;
+  border: 1px solid var(--t-mist);
+  background: var(--t-card);
+  box-shadow: 0 1px 2px rgba(var(--t-shadow-rgb), 0.04);
+  margin-top: 1.25rem;
+}
+
+.manual-prose .custom-mistakes-card {
+  border-color: rgba(185, 28, 28, 0.18);
+  background: #fdf2f2;
+}
+
+.manual-prose .custom-mistakes-card .card-icon-container,
+.manual-prose .custom-mistakes-card .mistakes-icon-bg {
+  background: rgba(185, 28, 28, 0.1);
+  color: #b91c1c;
+}
+
+.manual-prose .custom-mistakes-card .card-pre-title {
+  color: #b91c1c;
+}
+
+.manual-prose .custom-safety-card {
+  border-color: rgba(21, 128, 61, 0.2);
+  background: #f0fdf4;
+}
+
+.manual-prose .custom-safety-card .card-icon-container,
+.manual-prose .custom-safety-card .safety-icon-bg {
+  background: rgba(21, 128, 61, 0.12);
+  color: #166534;
+}
+
+.manual-prose .custom-safety-card .card-pre-title {
+  color: #166534;
+}
+
+.manual-prose .mistakes-list,
+.manual-prose .safety-list,
+.manual-prose .premium-bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.manual-prose .mistake-item,
+.manual-prose .safety-item {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.manual-prose .bullet-title,
+.manual-prose .list-title,
+.manual-prose .takeaway-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.manual-prose .bullet-desc,
+.manual-prose .list-desc,
+.manual-prose .takeaway-desc {
+  color: var(--t-slate);
+  font-size: 0.9rem;
+  line-height: 1.56;
+}
+
+/* Factors Grid */
+.manual-prose .factors-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-top: 1.25rem;
+}
+
+.manual-prose .factor-card {
+  padding: 1.15rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 88%, transparent);
+  background: var(--t-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.manual-prose .factor-icon-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 11px;
+  background: var(--t-alt);
+  color: var(--t-accent);
+}
+
+.manual-prose .factor-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.manual-prose .factor-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--t-slate);
+  margin: 0;
+}
+
+/* Takeaways Timeline & Closing Final Thoughts Card (Zero side accent!) */
+.manual-prose .takeaways-timeline-section {
+  margin-top: 2.25rem;
+}
+
+.manual-prose .itinerary-timeline {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding: 0.45rem;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 68%, var(--t-card));
+}
+
+.manual-prose .takeaway-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 16px;
+  background: var(--t-card);
+  border: 1px solid color-mix(in srgb, var(--t-mist) 78%, transparent);
+}
+
+.manual-prose .final-thoughts-box {
+  margin-top: 2rem;
+  padding: 1.35rem 1.45rem;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 62%, var(--t-card));
+}
+
+.manual-prose .final-thoughts-box h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.manual-prose .final-thoughts-box p {
+  font-size: 0.96rem;
+  line-height: 1.68;
+  margin: 0;
+}
+
+.manual-prose .final-thoughts-box p + p {
+  margin-top: 0.75rem;
 }
 
 .manual-prose details {
   border: 1px solid var(--t-mist);
-  border-radius: 12px;
-  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  padding: 0.9rem 1.15rem;
   background: var(--t-card);
 }
 

@@ -30,11 +30,15 @@ const rawBody = (entry.body || '')
   .trim();
 
 const tocHeadings: { slug: string; text: string }[] = [];
+const skipTocRe = /^(stay inspired|final thoughts|subscribe|newsletter|frequently asked questions)$/i;
 for (const m of rawBody.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)) {
   const text = m[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#038;/g, '&').replace(/\s+/g, ' ').trim();
-  if (text && !tocHeadings.some((h) => h.slug === m[1])) {
+  if (text && !skipTocRe.test(text) && !tocHeadings.some((h) => h.slug === m[1])) {
     tocHeadings.push({ slug: m[1], text });
   }
+}
+if (data.faqs.length > 0 && !tocHeadings.some((h) => h.slug === 'faq')) {
+  tocHeadings.push({ slug: 'faq', text: 'Frequently Asked Questions' });
 }
 const limitedToc = tocHeadings.slice(0, 12);
 
@@ -332,13 +336,13 @@ if (data.faqs.length > 0) {
 
         <!-- Structured FAQ Accordion -->
         {data.faqs.length > 0 && (
-          <section class="rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+          <section id="faq" class="scroll-mt-28 rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
             <div class="rounded-[22px] bg-paper p-5 sm:p-7">
               <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-cobalt">Common Questions</p>
               <h2 class="mt-1 font-display text-2xl font-bold text-pine">Frequently Asked Questions</h2>
               <div class="mt-4 divide-y divide-mist/75">
-                {data.faqs.map((faq) => (
-                  <details class="group py-4">
+                {data.faqs.map((faq, idx) => (
+                  <details class="group py-4" open={idx === 0}>
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[0.98rem] font-semibold text-pine sm:text-base">
                       <span>{faq.q}</span>
                       <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-mist bg-glacier font-data text-sm font-bold text-cobalt transition-transform duration-200 group-open:rotate-45 group-open:bg-cobalt group-open:text-white">
@@ -352,6 +356,76 @@ if (data.faqs.length > 0) {
             </div>
           </section>
         )}
+
+        <!-- Balanced Neutral Next-Steps & Booking Options (replaces invisible WP booking cards) -->
+        <section data-pagefind-ignore class="no-print rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+          <div class="rounded-[22px] bg-paper p-5 sm:p-7">
+            <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-moss">Planning Next Steps</p>
+            <h2 class="mt-1 font-display text-xl font-bold text-pine sm:text-2xl">
+              Compare official institutes before booking a private trip
+            </h2>
+            <p class="mt-1.5 max-w-[62ch] text-sm leading-relaxed text-slate-ink">
+              Government courses (IISM, GMVN, ABVIMAS) offer subsidized seats that sell out early. If batches are full or you prefer flexible dates, compare vetted private operators below.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href="/compare/"
+                class="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-pine py-1.5 pl-5 pr-1.5 text-xs font-semibold text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
+              >
+                <span>Compare Govt. &amp; Private</span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/14 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+              </a>
+              <a
+                href="https://olixoratravels.com/"
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                class="press-tactile inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist bg-glacier px-4 text-xs font-semibold text-pine hover:border-cobalt hover:text-cobalt"
+              >
+                <span>Guided Partner (Referral)</span>
+                <span class="text-muted-ink">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Working Winter Brief Signup (replaces 17 dead MC4WP "Stay Inspired" cards) -->
+        <section data-pagefind-ignore class="no-print rounded-[28px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
+          <div class="topo-dark rounded-[22px] p-5 text-white ring-1 ring-inset ring-white/12 sm:p-7">
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div class="max-w-md">
+                <p class="pill-chip inline-block border border-white/18 bg-white/10 text-[var(--t-gold)]">
+                  Winter Brief
+                </p>
+                <h2 class="mt-3 font-display text-xl font-bold text-white sm:text-2xl">
+                  Get snowpack &amp; course window alerts
+                </h2>
+                <p class="mt-1 text-xs leading-relaxed text-white/72">
+                  One short seasonal note covering Gondola rules, road delays, and IISM batch openings. Zero spam.
+                </p>
+              </div>
+              <form id="guide-brief-form" class="flex w-full flex-col gap-2 sm:w-auto sm:min-w-[290px]" novalidate>
+                <div class="flex items-center gap-2">
+                  <label for="guide-brief-email" class="sr-only">Email address</label>
+                  <input
+                    id="guide-brief-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    class="min-h-[42px] w-full flex-1 rounded-full border border-white/18 bg-white/10 px-4 text-xs text-white placeholder:text-white/50 focus:border-[var(--t-gold)] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    class="press-tactile min-h-[42px] shrink-0 cursor-pointer rounded-full bg-[var(--t-gold)] px-4 text-xs font-bold text-[var(--t-dark)] hover:opacity-92"
+                  >
+                    Notify Me
+                  </button>
+                </div>
+                <p id="guide-brief-status" class="min-h-[1rem] font-data text-[11px] text-white/75" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </section>
 
         <!-- Sources & Affiliate Transparency -->
         <section class="rounded-[26px] border border-mist/80 bg-paper/70 p-2 backdrop-blur-xl">
@@ -379,6 +453,9 @@ if (data.faqs.length > 0) {
             <p class="mt-3.5 leading-relaxed">
               <strong class="text-pine">Transparency note:</strong> Travinfo is an independent informational publication — not a tour operator. Some links to private agencies (such as Olixora Travels) are referral links labeled <code class="rounded bg-paper px-1 py-0.5 font-data text-[11px]">rel="sponsored"</code>. Read our <a href="/editorial-policy/" class="font-semibold text-cobalt underline">Editorial &amp; Affiliate Policy</a>.
             </p>
+            <p class="mt-1.5 text-[11px] text-muted-ink">
+              Visual note: Select editorial illustrations are blended or AI-assisted for clarity.
+            </p>
           </div>
         </section>
       </div>
@@ -389,13 +466,20 @@ if (data.faqs.length > 0) {
           {limitedToc.length > 2 && (
             <div class="rounded-[26px] border border-mist/80 bg-paper/70 p-2 shadow-card backdrop-blur-xl">
               <div class="rounded-[20px] bg-paper p-5">
-                <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-muted-ink">On This Page</p>
-                <ul class="mt-3 space-y-2 text-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-data text-[10px] font-bold uppercase tracking-[0.08em] text-muted-ink">On This Page</p>
+                  <span id="guide-read-pct" class="font-data text-[10px] font-bold text-cobalt">0%</span>
+                </div>
+                <div class="mt-2 h-1 w-full overflow-hidden rounded-full bg-mist/70">
+                  <div id="guide-read-bar" class="h-full w-0 rounded-full bg-cobalt transition-[width] duration-150"></div>
+                </div>
+                <ul class="mt-3 space-y-1 text-sm" data-guide-toc>
                   {limitedToc.map((h) => (
                     <li>
                       <a
                         href={`#${h.slug}`}
-                        class="block rounded-lg px-2 py-1 leading-snug text-slate-ink transition-colors hover:bg-glacier hover:text-pine"
+                        data-toc-link={h.slug}
+                        class="block rounded-lg px-2.5 py-1.5 leading-snug text-slate-ink transition-colors hover:bg-glacier hover:text-pine"
                       >
                         {h.text}
                       </a>
@@ -473,3 +557,81 @@ if (data.faqs.length > 0) {
     )}
   </article>
 </BaseLayout>
+
+<script>
+  // Sticky TOC scroll-spy + reading progress bar
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const readBar = document.getElementById('guide-read-bar');
+  const readPct = document.getElementById('guide-read-pct');
+  const prose = document.querySelector<HTMLElement>('article');
+
+  if (tocLinks.length > 0) {
+    const targets = tocLinks
+      .map((a) => ({ link: a, el: document.getElementById(a.dataset.tocLink || '') }))
+      .filter((x): x is { link: HTMLAnchorElement; el: HTMLElement } => Boolean(x.el));
+
+    const setActive = (id: string) => {
+      for (const a of tocLinks) {
+        const active = a.dataset.tocLink === id;
+        a.classList.toggle('bg-glacier', active);
+        a.classList.toggle('font-semibold', active);
+        a.classList.toggle('text-pine', active);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target?.id) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
+    );
+    targets.forEach((t) => observer.observe(t.el));
+    if (targets[0]) setActive(targets[0].el.id);
+  }
+
+  if (readBar && readPct && prose) {
+    const updateProgress = () => {
+      const rect = prose.getBoundingClientRect();
+      const total = Math.max(1, prose.offsetHeight - window.innerHeight * 0.7);
+      const pct = Math.max(0, Math.min(100, Math.round(((-rect.top) / total) * 100)));
+      readBar.style.width = `${pct}%`;
+      readPct.textContent = `${pct}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // Guide Winter Brief signup form (uses trailing-slash /api/subscribe/)
+  const briefForm = document.getElementById('guide-brief-form') as HTMLFormElement | null;
+  const briefStatus = document.getElementById('guide-brief-status');
+  const briefEmail = document.getElementById('guide-brief-email') as HTMLInputElement | null;
+
+  briefForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = briefEmail?.value.trim() || '';
+    if (!email || !email.includes('@')) {
+      if (briefStatus) briefStatus.textContent = 'Enter a valid email address.';
+      return;
+    }
+    if (briefStatus) briefStatus.textContent = 'Subscribing…';
+    try {
+      const res = await fetch('/api/subscribe/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'guide-brief' }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        if (briefStatus) briefStatus.textContent = data.message || 'Subscribed! Watch for the next snowpack brief.';
+        briefForm.reset();
+      } else {
+        if (briefStatus) briefStatus.textContent = data.error || 'Could not subscribe right now.';
+      }
+    } catch {
+      if (briefStatus) briefStatus.textContent = 'Network error — try again from /conditions/.';
+    }
+  });
+</script>
