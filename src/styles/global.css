@@ -2859,6 +2859,134 @@
   }
 }
 
+/* Fluid Architectural FAQ Accordion (CSS grid-template-rows + GPU morphing +/− icon) */
+.faq-item {
+  border-radius: 18px;
+  transition: background-color 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faq-item[data-open="true"] {
+  background-color: color-mix(in srgb, var(--t-alt) 58%, var(--t-card));
+  border-bottom-color: transparent;
+}
+
+.faq-trigger {
+  transition: background-color 220ms ease;
+}
+
+.faq-trigger:hover {
+  background-color: color-mix(in srgb, var(--t-alt) 48%, transparent);
+}
+
+.faq-item[data-open="true"] .faq-trigger:hover {
+  background-color: transparent;
+}
+
+.faq-num {
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  background-color: color-mix(in srgb, var(--t-alt) 75%, var(--t-card));
+  color: var(--t-muted);
+  transition:
+    background-color 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-color 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    color 320ms ease,
+    transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faq-item[data-open="true"] .faq-num {
+  background-color: var(--t-dark);
+  border-color: var(--t-dark);
+  color: var(--t-gold);
+  transform: scale(1.04);
+}
+
+.faq-icon {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  background-color: color-mix(in srgb, var(--t-alt) 72%, var(--t-card));
+  transition:
+    background-color 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-color 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 360ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faq-icon-h,
+.faq-icon-v {
+  position: absolute;
+  border-radius: 999px;
+  background-color: var(--t-ink);
+  transition:
+    transform 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 260ms ease,
+    background-color 260ms ease;
+}
+
+.faq-icon-h {
+  width: 12px;
+  height: 1.75px;
+}
+
+.faq-icon-v {
+  width: 1.75px;
+  height: 12px;
+}
+
+.faq-item[data-open="true"] .faq-icon {
+  background-color: var(--t-dark);
+  border-color: var(--t-dark);
+  transform: rotate(180deg);
+}
+
+.faq-item[data-open="true"] .faq-icon-h {
+  background-color: var(--t-gold);
+}
+
+.faq-item[data-open="true"] .faq-icon-v {
+  transform: rotate(90deg) scaleY(0);
+  opacity: 0;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 440ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faq-item[data-open="true"] .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-answer-wrap {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 280ms ease,
+    transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faq-item[data-open="true"] .faq-answer-wrap {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item,
+  .faq-num,
+  .faq-icon,
+  .faq-icon-h,
+  .faq-icon-v,
+  .faq-panel,
+  .faq-answer-wrap,
+  #faq-progress-bar {
+    transition: none !important;
+  }
+}
+
 @media print {
   header, footer, .no-print, .scroll-rail, .theme-toast {
     display: none !important;
