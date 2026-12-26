@@ -91,9 +91,9 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
                     type="button"
                     aria-pressed={active}
                     onClick={() => setDest(key)}
-                    class={`press-tactile min-h-[42px] rounded-[6px] border px-3 py-2 text-sm font-semibold cursor-pointer ${
+                    class={`press-tactile min-h-[42px] rounded-xl border px-3 py-2 text-sm font-semibold cursor-pointer ${
                       active
-                        ? 'border-flare bg-flare text-white'
+                        ? 'btn-glow border-transparent'
                         : 'border-mist bg-snow text-pine hover:border-ridge hover:bg-glacier'
                     }`}
                   >
@@ -206,7 +206,7 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
           )}
         </div>
 
-        <div class="flex flex-col justify-between rounded-[4px] border border-mist bg-glacier p-5 lg:col-span-5">
+        <div class="flex flex-col justify-between rounded-2xl border border-mist bg-glacier p-5 lg:col-span-5">
           <div>
             <p class="font-data text-[11px] font-semibold uppercase tracking-wider text-muted-ink">
               Estimated per person (excl. flights)
@@ -246,7 +246,7 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
               <button
                 type="button"
                 onClick={handleCopy}
-                class="press-tactile min-h-[42px] cursor-pointer rounded-[6px] bg-pine px-3 py-2 text-xs font-semibold text-white hover:bg-flare"
+                class="btn-glow press-tactile min-h-[42px] cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold"
               >
                 {copied ? 'Copied summary' : 'Copy breakdown'}
               </button>
@@ -256,7 +256,7 @@ export default function CostCalculator({ initialDest = 'gulmarg' }: { initialDes
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="press-tactile inline-flex min-h-[42px] items-center justify-center rounded-[6px] border border-ridge bg-paper px-3 py-2 text-xs font-semibold text-pine hover:border-pine"
+                class="press-tactile inline-flex min-h-[42px] items-center justify-center rounded-xl border border-moss/30 bg-moss-soft px-3 py-2 text-xs font-semibold text-moss hover:bg-moss hover:text-white"
               >
                 Share on WhatsApp
               </a>

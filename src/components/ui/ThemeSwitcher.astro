@@ -1,7 +1,14 @@
+---
+interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+---
+
 <div
-  class="mode-control select-none"
+  class:list={['mode-control select-none', dark && 'mode-control--dark']}
   role="group"
-  aria-label="Select travel edition and color theme"
+  aria-label="Switch travel world and color theme"
   data-theme-switcher
 >
   <span class="mode-control-thumb" aria-hidden="true"></span>
@@ -10,26 +17,38 @@
     type="button"
     data-theme-btn="trekking"
     aria-pressed="false"
-    class="press-tactile relative z-10 inline-flex min-h-[34px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[4px] px-2.5 text-xs font-medium text-muted-ink hover:text-pine sm:px-3"
+    class:list={[
+      'press-tactile relative z-10 inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium',
+      dark ? 'text-white/80 hover:text-white' : 'text-slate-ink hover:text-pine',
+    ]}
   >
-    Trekking
+    <span class="h-1.5 w-1.5 rounded-full bg-[#166534] ring-1 ring-white/40" aria-hidden="true"></span>
+    <span>Trekking</span>
   </button>
 
   <button
     type="button"
     data-theme-btn="ski"
     aria-pressed="true"
-    class="press-tactile relative z-10 inline-flex min-h-[34px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[4px] px-2.5 text-xs font-medium text-muted-ink hover:text-pine sm:px-3"
+    class:list={[
+      'press-tactile relative z-10 inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium',
+      dark ? 'text-white/80 hover:text-white' : 'text-slate-ink hover:text-pine',
+    ]}
   >
-    Ski
+    <span class="h-1.5 w-1.5 rounded-full bg-[#0262C4] ring-1 ring-white/40" aria-hidden="true"></span>
+    <span>Ski</span>
   </button>
 
   <button
     type="button"
     data-theme-btn="city"
     aria-pressed="false"
-    class="press-tactile relative z-10 inline-flex min-h-[34px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[4px] px-2.5 text-xs font-medium text-muted-ink hover:text-pine sm:px-3"
+    class:list={[
+      'press-tactile relative z-10 inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium',
+      dark ? 'text-white/80 hover:text-white' : 'text-slate-ink hover:text-pine',
+    ]}
   >
-    City
+    <span class="h-1.5 w-1.5 rounded-full bg-[#C23B22] ring-1 ring-white/40" aria-hidden="true"></span>
+    <span>City</span>
   </button>
 </div>

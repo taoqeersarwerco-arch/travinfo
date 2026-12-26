@@ -1,30 +1,35 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ThemeSwitcher from '@/components/ui/ThemeSwitcher.astro';
+import GuideCard from '@/components/ui/GuideCard.astro';
 import SeasonHeatmap from '@/components/diagrams/SeasonHeatmap.astro';
 import CostCalculator from '@/components/islands/CostCalculator';
+import PackingChecklist from '@/components/islands/PackingChecklist';
+import ResortQuiz from '@/components/islands/ResortQuiz';
 import { getCollection } from 'astro:content';
 
 const guides = await getCollection('guides');
 const destinations = (await getCollection('destinations')).sort(
-  (a, b) => b.data.snowReliability - a.data.snowReliability
+  (a, b) => b.data.elevationTopM - a.data.elevationTopM
 );
 const operators = await getCollection('operators');
+const conditions = await getCollection('conditions');
 
-const leadGuide = guides.find((g) => g.data.slug === 'gulmarg-skiing-guide') || guides[0];
-const indexGuides = guides
-  .filter((g) =>
-    [
-      'auli-skiing-guide',
-      'beginner-skiing-course-in-gulmarg',
-      'gulmarg-vs-auli-for-beginners',
-      'what-to-wear-for-skiing',
-      'skiing-cost-india',
-    ].includes(g.data.slug)
-  )
-  .slice(0, 5);
+const heroDest = destinations[0]; // Gulmarg (3,980 m)
+const sideDests = destinations.slice(1);
+const featuredGuides = guides.filter((g) => g.data.featured).slice(0, 6);
+const cautionCount = conditions.filter((c) => c.data.status === 'caution' || c.data.status === 'closed').length;
 
-const topThree = destinations.slice(0, 3);
-const fourthDest = destinations[3];
+const tickerItems = [
+  'Gulmarg · 2,650–3,980 m · J&K',
+  'Auli · 2,519–3,050 m · Uttarakhand',
+  'Solang Valley · 2,560–3,150 m · Himachal',
+  'Kufri · 2,510–2,720 m · Shimla Hills',
+  'IISM Gulmarg Subsidized Batches',
+  '3-Layer Zero-Cotton Protocol',
+  'Verified INR Baselines · Dec 2026',
+  'Switch Worlds: Trekking · Ski · City',
+];
 
 const websiteLd = {
   '@context': 'https://schema.org',
@@ -34,7 +39,7 @@ const websiteLd = {
       '@id': 'https://travinfo.fun/#website',
       url: 'https://travinfo.fun/',
       name: 'Travinfo',
-      description: 'Independent Himalayan travel journal and field manual for trekking, skiing, and mountain short trips in India.',
+      description: 'Interactive Himalayan travel atlas covering trekking, skiing, and mountain short trips in India.',
       inLanguage: 'en-IN',
       potentialAction: {
         '@type': 'SearchAction',
@@ -60,12 +65,14 @@ const websiteLd = {
 ---
 
 <BaseLayout
-  title="Travinfo — Independent Himalayan Travel Journal"
-  description="Clear, unhurried Himalayan guides for trekking, skiing, and hill-town short trips — backed by honest drawbacks, dated INR budgets, and planning tools."
+  title="Travinfo — Interactive Himalayan Travel Atlas"
+  description="Switch seamlessly between Trekking, Skiing & Snow, and Hill-Town Getaways — complete with live INR calculators, checklists, quizzes, elevation data, and honest guides."
   jsonLd={websiteLd}
 >
-  <!-- 1. Magazine Cover Hero (max 3 text elements, mode-reactive photo & scrim) -->
-  <section class="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-pine pb-14 pt-20 sm:items-center sm:pb-20 sm:pt-24">
+  <!-- =========================================================================
+       1. CINEMATIC PARALLAX HERO + FLOATING GLASS TELEMETRY CARD
+       ========================================================================= -->
+  <section class="relative isolate flex min-h-[86svh] flex-col justify-between overflow-hidden bg-pine text-white">
     <img
       src="/images/heroes/trekking-hero.webp"
       alt="Green and autumn ridge footpath in the Indian Himalayas"
@@ -76,7 +83,7 @@ const websiteLd = {
     />
     <img
       src="/images/migrated/gulmarg-gondola-lift-mountain-kashmir.webp"
-      alt="Gulmarg Gondola crossing snow-covered Himalayan slopes in Kashmir"
+      alt="Gulmarg Gondola crossing sunlit snow slopes in Kashmir"
       data-hero-layer="ski"
       class="hero-layer is-active absolute inset-0 -z-20 h-full w-full object-cover"
       loading="eager"
@@ -84,7 +91,7 @@ const websiteLd = {
     />
     <img
       src="/images/heroes/city-hero.webp"
-      alt="Late afternoon heritage lane in a Himalayan hill town"
+      alt="Golden-hour cobbled heritage lane in a Himalayan hill town"
       data-hero-layer="city"
       class="hero-layer absolute inset-0 -z-20 h-full w-full object-cover"
       loading="eager"
@@ -92,221 +99,452 @@ const websiteLd = {
     />
     <div class="absolute inset-0 -z-10" style="background: var(--t-hero-scrim);" aria-hidden="true"></div>
 
-    <div class="mx-auto w-full max-w-[1240px] px-4 sm:px-6">
-      <div class="max-w-xl">
-        <div class="hero-copy-panel" data-mode="trekking">
-          <h1 class="font-display text-white text-4xl sm:text-5xl lg:text-[4rem]">
-            Walk Indian trails with clear logistics
+    <!-- Main 2-column hero stage -->
+    <div class="mx-auto grid w-full max-w-[1280px] flex-1 items-center gap-10 px-4 pb-10 pt-14 sm:px-6 lg:grid-cols-12 lg:pt-18">
+      <!-- Left: World-synced headline & CTAs -->
+      <div class="lg:col-span-7">
+        <!-- Trekking -->
+        <div class="mode-panel" data-mode="trekking">
+          <span class="pill-chip mb-5 border border-white/20 bg-white/10 text-gold backdrop-blur-md">
+            <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
+            Forest &amp; Ridge Edition · High Trails
+          </span>
+          <h1 class="font-display text-4xl font-bold text-white sm:text-5xl lg:text-[4.25rem]">
+            Plan Himalayan trails with real depth.
           </h1>
-          <p class="mt-4 max-w-[44ch] text-base leading-relaxed text-white/85 sm:text-lg">
-            Dated route notes, honest drawbacks, and real ground costs across the Himalayas.
+          <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-white/82 sm:text-lg">
+            Calm route logistics, seasonal closures, honest drawbacks, and direct local baselines — crafted for confident first steps in the mountains.
           </p>
-          <a
-            href="/destinations/"
-            class="press-tactile mt-7 inline-flex min-h-[44px] items-center rounded-[6px] bg-flare px-5 text-sm font-semibold text-white hover:bg-flare-dark"
-          >
-            Explore destinations
-          </a>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="/destinations/" class="btn-glow press-tactile inline-flex min-h-[48px] items-center rounded-full px-6 text-sm font-semibold">
+              Explore Destinations →
+            </a>
+            <a href="#tool-deck" class="press-tactile inline-flex min-h-[48px] items-center rounded-full border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/20">
+              Try Planning Tools
+            </a>
+          </div>
         </div>
 
-        <div class="hero-copy-panel" data-mode="ski">
-          <h1 class="font-display text-white text-4xl sm:text-5xl lg:text-[4rem]">
-            Ski India without guesswork or hype
+        <!-- Ski & Snow -->
+        <div class="mode-panel" data-mode="ski">
+          <span class="pill-chip mb-5 border border-white/20 bg-white/10 text-gold backdrop-blur-md">
+            <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
+            Winter 2026–27 · Alpine Snow Edition
+          </span>
+          <h1 class="font-display text-4xl font-bold text-white sm:text-5xl lg:text-[4.25rem]">
+            Hit Indian powder without the guesswork.
           </h1>
-          <p class="mt-4 max-w-[44ch] text-base leading-relaxed text-white/85 sm:text-lg">
-            Compare Gulmarg, Auli, Solang, and Kufri with live budgets and straight answers.
+          <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-white/82 sm:text-lg">
+            Compare Gulmarg, Auli, Solang, and Kufri with live INR budgets, 3-layer packing lists, elevation profiles, and straight talk on crowds.
           </p>
-          <a
-            href="/tools/ski-cost-calculator/"
-            class="press-tactile mt-7 inline-flex min-h-[44px] items-center rounded-[6px] bg-flare px-5 text-sm font-semibold text-white hover:bg-flare-dark"
-          >
-            Estimate trip cost
-          </a>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#tool-deck" class="btn-glow press-tactile inline-flex min-h-[48px] items-center rounded-full px-6 text-sm font-semibold">
+              Calculate Trip Budget →
+            </a>
+            <a href="/compare/" class="press-tactile inline-flex min-h-[48px] items-center rounded-full border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/20">
+              Compare 4 Resorts
+            </a>
+          </div>
         </div>
 
-        <div class="hero-copy-panel" data-mode="city">
-          <h1 class="font-display text-white text-4xl sm:text-5xl lg:text-[4rem]">
-            Short mountain trips, plainly mapped
+        <!-- City & Short Trips -->
+        <div class="mode-panel" data-mode="city">
+          <span class="pill-chip mb-5 border border-white/20 bg-white/10 text-gold backdrop-blur-md">
+            <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
+            Weekend Escapes · Heritage &amp; Valleys
+          </span>
+          <h1 class="font-display text-4xl font-bold text-white sm:text-5xl lg:text-[4.25rem]">
+            Short mountain trips, beautifully mapped.
           </h1>
-          <p class="mt-4 max-w-[44ch] text-base leading-relaxed text-white/85 sm:text-lg">
-            Hill-town access, road advisories, and practical plans for unhurried weekends.
+          <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-white/82 sm:text-lg">
+            Effortless hill-town access, road congestion alerts, café bases, and quick budget splits across Shimla, Manali, and valley hubs.
           </p>
-          <a
-            href="/tools/resort-finder/"
-            class="press-tactile mt-7 inline-flex min-h-[44px] items-center rounded-[6px] bg-flare px-5 text-sm font-semibold text-white hover:bg-flare-dark"
-          >
-            Find a getaway
-          </a>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="/tools/resort-finder/" class="btn-glow press-tactile inline-flex min-h-[48px] items-center rounded-full px-6 text-sm font-semibold">
+              Match Your Getaway →
+            </a>
+            <a href="/conditions/" class="press-tactile inline-flex min-h-[48px] items-center rounded-full border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/20">
+              {cautionCount} Live Advisories
+            </a>
+          </div>
         </div>
+      </div>
+
+      <!-- Right: Floating Frosted Glass Telemetry Card (morphs with active world!) -->
+      <div class="lg:col-span-5">
+        <div class="glass-dark-card rounded-[22px] p-6">
+          <div class="mode-panel" data-mode="trekking">
+            <div class="flex items-center justify-between border-b border-white/12 pb-3.5">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-gold">Field Snapshot</span>
+              <span class="font-data text-xs text-white/70">Himalayan Atlas</span>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs text-white/60">Active Manuals</p>
+                <p class="mt-0.5 font-display text-2xl font-bold text-white font-data">{guides.length}</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/60">Mapped Valleys</p>
+                <p class="mt-0.5 font-display text-2xl font-bold text-white font-data">{destinations.length}</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/60">Peak Elevation</p>
+                <p class="mt-0.5 font-display text-2xl font-bold text-gold font-data">3,980 m</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/60">Core Rule</p>
+                <p class="mt-0.5 text-sm font-semibold text-white">Zero Cotton · Pros/Cons</p>
+              </div>
+            </div>
+            <a href="/guides/" class="mt-5 flex min-h-[42px] items-center justify-between rounded-xl border border-white/15 bg-white/8 px-4 text-xs font-semibold text-white hover:bg-white/15 transition-colors">
+              <span>Browse trail &amp; winter library</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="mode-panel" data-mode="ski">
+            <div class="flex items-center justify-between border-b border-white/12 pb-3.5">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-gold">Winter Ski Pulse</span>
+              <span class="font-data text-xs text-white/70">Dec 2026</span>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs text-white/60">Golden Window</p>
+                <p class="mt-0.5 font-display text-xl font-bold text-white">Mid-Jan – Feb</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/60">6-Day Baseline</p>
+                <p class="mt-0.5 font-display text-xl font-bold text-gold font-data">₹16k – ₹36k</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/60">Govt. Institutes</p>
+                <p class="mt-0.5 text-sm font-semibold text-white">IISM · ABVIMAS · GMVN</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/60">Live Alerts</p>
+                <p class="mt-0.5 text-sm font-semibold text-white">{cautionCount} caution notes</p>
+              </div>
+            </div>
+            <a href="/conditions/" class="mt-5 flex min-h-[42px] items-center justify-between rounded-xl border border-white/15 bg-white/8 px-4 text-xs font-semibold text-white hover:bg-white/15 transition-colors">
+              <span>Check snowpack &amp; Gondola advisories</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="mode-panel" data-mode="city">
+            <div class="flex items-center justify-between border-b border-white/12 pb-3.5">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-gold">Weekend Quick View</span>
+              <span class="font-data text-xs text-white/70">Short Trips</span>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs text-white/60">Easiest Access</p>
+                <p class="mt-0.5 font-display text-xl font-bold text-white">Shimla / Manali</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/60">Shortest Transfer</p>
+                <p class="mt-0.5 font-display text-xl font-bold text-gold font-data">~2.5 hrs (SXR)</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/60">Crowd Tip</p>
+                <p class="mt-0.5 text-sm font-semibold text-white">Depart before 7:00 AM</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/60">Quick Taster</p>
+                <p class="mt-0.5 text-sm font-semibold text-white">Kufri ~₹16k</p>
+              </div>
+            </div>
+            <a href="/solang-valley-skiing-guide/" class="mt-5 flex min-h-[42px] items-center justify-between rounded-xl border border-white/15 bg-white/8 px-4 text-xs font-semibold text-white hover:bg-white/15 transition-colors">
+              <span>Read Solang Valley access guide</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom interactive theme dock right inside hero -->
+    <div class="border-t border-white/12 bg-black/22 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1280px] flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p class="text-xs font-medium text-white/80">
+          Switch the entire atlas palette &amp; atmosphere live:
+        </p>
+        <ThemeSwitcher dark={true} />
       </div>
     </div>
   </section>
 
-  <!-- 2. Lead Feature + Open Hairline Story Index (zero card boxes) -->
-  <section class="bg-snow py-20 sm:py-24">
-    <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
-      <div class="grid gap-12 lg:grid-cols-12">
-        {leadGuide && (
-          <a href={`/${leadGuide.data.slug}/`} class="photo-zoom group lg:col-span-7">
-            <div class="aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-glacier">
+  <!-- =========================================================================
+       2. KINETIC MARQUEE RIBBON (single subtle marquee on page, pauses on hover)
+       ========================================================================= -->
+  <div class="border-b border-mist bg-paper py-3.5 text-xs font-semibold text-slate-ink" aria-label="Atlas highlights">
+    <div class="ticker-wrap">
+      <div class="ticker-track font-data">
+        {[...tickerItems, ...tickerItems].map((item) => (
+          <span class="inline-flex items-center gap-3 whitespace-nowrap">
+            <span class="h-1.5 w-1.5 rounded-full bg-cobalt" aria-hidden="true"></span>
+            <span>{item}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       3. DIMENSIONAL DESTINATION ATLAS (Spotlight borders + animated altitude bars)
+       ========================================================================= -->
+  <section class="aura-band py-20 sm:py-26">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <div class="reveal mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="pill-chip bg-cobalt-soft text-cobalt">Destination Atlas</span>
+          <h2 class="mt-3 font-display text-3xl font-bold text-pine sm:text-4xl">
+            Four Himalayan hubs, mapped with trade-offs
+          </h2>
+        </div>
+        <a href="/destinations/" class="text-sm font-semibold text-cobalt hover:underline whitespace-nowrap">
+          Compare all elevation profiles →
+        </a>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Lead Feature Destination (Gulmarg) -->
+        {heroDest && (
+          <a href={`/${heroDest.data.guideSlug}/`} class="spot-card photo-zoom reveal group flex flex-col lg:col-span-7">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-glacier">
               <img
-                src="/images/migrated/gulmarg-gondola-lift-mountain-kashmir.webp"
-                alt={leadGuide.data.title}
+                src={heroDest.data.heroImage}
+                alt={`${heroDest.data.name} winter ski slopes`}
                 loading="lazy"
                 decoding="async"
                 class="h-full w-full object-cover"
               />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" aria-hidden="true"></div>
+              <div class="absolute left-4 top-4 flex flex-wrap gap-2">
+                <span class="pill-chip border border-white/25 bg-black/45 text-white backdrop-blur-md">
+                  Highest Vertical · {heroDest.data.elevationTopM.toLocaleString('en-IN')} m
+                </span>
+              </div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
+                <div>
+                  <p class="text-xs font-medium text-white/80">{heroDest.data.state} · {heroDest.data.bestWindow}</p>
+                  <h3 class="mt-0.5 font-display text-3xl font-bold text-white">{heroDest.data.name}</h3>
+                </div>
+                <span class="rounded-full bg-white/18 px-3.5 py-1.5 font-data text-sm font-bold text-white backdrop-blur-md">
+                  ~₹{(heroDest.data.avgBudget6DayInr / 1000).toFixed(0)}k / 6d
+                </span>
+              </div>
             </div>
-            <p class="label-meta mt-4">
-              Lead manual · {leadGuide.data.readingMinutes} min read · Checked {leadGuide.data.lastFieldVerified}
-            </p>
-            <h2 class="mt-2 font-display text-3xl text-pine transition-colors group-hover:text-flare sm:text-4xl">
-              {leadGuide.data.title}
-            </h2>
-            <p class="mt-3 max-w-[60ch] text-base leading-relaxed text-slate-ink">
-              {leadGuide.data.quickAnswer.summary}
-            </p>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <p class="text-sm leading-relaxed text-slate-ink sm:text-base">{heroDest.data.tagline}</p>
+              <div class="mt-5 space-y-2">
+                <div class="flex items-center justify-between text-xs font-data">
+                  <span class="font-medium text-muted-ink">Elevation scale vs 4,000 m peak</span>
+                  <span class="font-bold text-cobalt">{heroDest.data.elevationBaseM.toLocaleString('en-IN')}–{heroDest.data.elevationTopM.toLocaleString('en-IN')} m</span>
+                </div>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-glacier">
+                  <div class="alt-bar-fill h-full rounded-full bg-cobalt" style={`width: ${Math.round((heroDest.data.elevationTopM / 4000) * 100)}%`} />
+                </div>
+              </div>
+              <p class="mt-4 rounded-xl bg-flare-soft px-3.5 py-2.5 text-xs leading-relaxed text-slate-ink">
+                <strong class="font-semibold text-flare-dark">Skip if:</strong> {heroDest.data.skipIf}
+              </p>
+            </div>
           </a>
         )}
 
-        <div class="lg:col-span-5">
-          <div class="flex items-baseline justify-between border-b border-pine pb-3">
-            <h2 class="font-display text-lg font-semibold text-pine">Essential reading</h2>
-            <a href="/guides/" class="text-sm font-medium text-flare hover:underline">All {guides.length} guides →</a>
-          </div>
-          <ul class="divide-y divide-mist border-b border-mist">
-            {indexGuides.map((g) => (
-              <li>
-                <a href={`/${g.data.slug}/`} class="group block py-4">
-                  <p class="label-meta capitalize">
-                    {g.data.pillar} · {g.data.readingMinutes} min
-                  </p>
-                  <h3 class="mt-1 font-display text-lg font-semibold leading-snug text-pine transition-colors group-hover:text-flare">
-                    {g.data.title}
-                  </h3>
-                </a>
-              </li>
-            ))}
-          </ul>
+        <!-- Stacked Side Destinations -->
+        <div class="flex flex-col gap-4 lg:col-span-5">
+          {sideDests.map(({ data }, idx) => (
+            <a href={`/${data.guideSlug}/`} class={`spot-card photo-zoom reveal reveal-delay-${idx + 1} group flex flex-1 gap-4 p-4`}>
+              {data.heroImage && (
+                <div class="aspect-square w-24 shrink-0 overflow-hidden rounded-xl bg-glacier sm:w-28">
+                  <img
+                    src={data.heroImage}
+                    alt={`${data.name} terrain`}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+              )}
+              <div class="flex min-w-0 flex-1 flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 class="font-display text-lg font-bold text-pine group-hover:text-cobalt">{data.name}</h3>
+                    <span class="font-data text-xs font-bold text-cobalt">~₹{(data.avgBudget6DayInr / 1000).toFixed(0)}k</span>
+                  </div>
+                  <p class="text-xs text-muted-ink">{data.state} · {data.elevationTopM.toLocaleString('en-IN')} m</p>
+                  <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-ink">{data.cons[0]}</p>
+                </div>
+                <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-glacier">
+                  <div class="alt-bar-fill h-full rounded-full bg-cobalt" style={`width: ${Math.round((data.elevationTopM / 4000) * 100)}%`} />
+                </div>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Bare 3-Up Photography Strip — Destinations (Cereal Magazine style) -->
-  <section class="border-y border-mist bg-glacier py-20 sm:py-24">
-    <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
-      <div class="max-w-lg">
-        <h2 class="font-display text-3xl text-pine sm:text-4xl">Four Indian ski hubs, honestly compared</h2>
-        <p class="mt-2.5 text-base leading-relaxed text-slate-ink">
-          Every destination lists its vertical span, 6-day ground budget, and the real drawback to weigh before booking.
-        </p>
+  <!-- =========================================================================
+       4. INTERACTIVE TOOL DECK (3 live tools inside 1 animated tab switcher!)
+       ========================================================================= -->
+  <section id="tool-deck" class="alt-aura-band scroll-mt-20 border-y border-mist py-20 sm:py-26">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <div class="reveal mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-xl">
+          <span class="pill-chip bg-flare-soft text-flare-dark">Interactive Planning Deck</span>
+          <h2 class="mt-3 font-display text-3xl font-bold text-pine sm:text-4xl">
+            Estimate, pack, or decide right here
+          </h2>
+          <p class="mt-2 text-base text-slate-ink">
+            All three utilities run instantly in your browser — copy results straight to WhatsApp.
+          </p>
+        </div>
+
+        <div class="deck-tab-bar w-full max-w-md" role="tablist" aria-label="Planning tool tabs">
+          <span id="deck-tab-thumb" class="deck-tab-thumb" aria-hidden="true"></span>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-deck-tab="budget"
+            data-deck-index="0"
+            class="press-tactile relative z-10 min-h-[40px] cursor-pointer rounded-[10px] px-3 text-xs font-semibold text-pine sm:text-sm"
+          >
+            Budget
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-deck-tab="pack"
+            data-deck-index="1"
+            class="press-tactile relative z-10 min-h-[40px] cursor-pointer rounded-[10px] px-3 text-xs font-medium text-muted-ink sm:text-sm"
+          >
+            Packing
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-deck-tab="quiz"
+            data-deck-index="2"
+            class="press-tactile relative z-10 min-h-[40px] cursor-pointer rounded-[10px] px-3 text-xs font-medium text-muted-ink sm:text-sm"
+          >
+            Quiz
+          </button>
+        </div>
       </div>
 
-      <div class="mt-10 grid gap-8 md:grid-cols-3">
-        {topThree.map(({ data }) => (
-          <a href={`/${data.guideSlug}/`} class="photo-zoom group flex flex-col">
-            {data.heroImage && (
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-mist">
-                <img
-                  src={data.heroImage}
-                  alt={`${data.name} terrain in ${data.state}`}
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover"
-                />
-              </div>
-            )}
-            <div class="mt-3.5 flex items-baseline justify-between gap-2">
-              <h3 class="font-display text-xl font-semibold text-pine transition-colors group-hover:text-flare">
-                {data.name}
-              </h3>
-              <span class="font-data text-sm font-medium text-muted-ink">
-                ~₹{(data.avgBudget6DayInr / 1000).toFixed(0)}k / 6d
-              </span>
-            </div>
-            <p class="label-meta mt-0.5">
-              {data.state} · {data.elevationBaseM.toLocaleString('en-IN')}–{data.elevationTopM.toLocaleString('en-IN')} m
-            </p>
-            <p class="mt-2 text-sm leading-relaxed text-slate-ink">
-              {data.cons[0]}
-            </p>
-          </a>
+      <div class="deck-panel is-active" data-deck-panel="budget">
+        <CostCalculator client:visible />
+      </div>
+      <div class="deck-panel" data-deck-panel="pack">
+        <PackingChecklist client:visible />
+      </div>
+      <div class="deck-panel" data-deck-panel="quiz">
+        <ResortQuiz client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. FEATURED FIELD MANUALS (Spotlight Photo Cards)
+       ========================================================================= -->
+  <section class="aura-band py-20 sm:py-26">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <div class="reveal mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="pill-chip bg-cobalt-soft text-cobalt">Library</span>
+          <h2 class="mt-3 font-display text-3xl font-bold text-pine sm:text-4xl">
+            Essential field manuals
+          </h2>
+        </div>
+        <a href="/guides/" class="text-sm font-semibold text-cobalt hover:underline whitespace-nowrap">
+          View all {guides.length} guides →
+        </a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {featuredGuides.map((g, idx) => (
+          <div class={`reveal reveal-delay-${(idx % 3) + 1}`}>
+            <GuideCard
+              slug={g.data.slug}
+              title={g.data.title}
+              description={g.data.description}
+              pillar={g.data.pillar}
+              readingMinutes={g.data.readingMinutes}
+              lastFieldVerified={g.data.lastFieldVerified}
+              heroImage={g.data.heroImage}
+            />
+          </div>
         ))}
       </div>
-
-      {fourthDest && (
-        <div class="mt-10 flex flex-col gap-3 border-t border-ridge pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p class="text-sm text-slate-ink">
-            <strong class="font-display text-base font-semibold text-pine">{fourthDest.data.name}</strong> · {fourthDest.data.state} — {fourthDest.data.tagline}
-          </p>
-          <a href={`/${fourthDest.data.guideSlug}/`} class="whitespace-nowrap text-sm font-semibold text-flare hover:underline">
-            Read {fourthDest.data.name} guide →
-          </a>
-        </div>
-      )}
     </div>
   </section>
 
-  <!-- 4. Live Interactive Workbench (real embedded Cost Calculator, not fake cards) -->
-  <section class="bg-snow py-20 sm:py-24">
-    <div class="mx-auto max-w-[1240px] px-4 sm:px-6 space-y-8">
-      <div class="max-w-xl">
-        <h2 class="font-display text-3xl text-pine sm:text-4xl">Plan your ground budget in one place</h2>
-        <p class="mt-2.5 text-base leading-relaxed text-slate-ink">
-          Toggle resorts, days, group cab splits, and govt. vs private coaching. Or jump straight to the{' '}
-          <a href="/tools/packing-checklist/" class="font-medium text-flare underline underline-offset-4">packing checklist</a>{' '}
-          and{' '}
-          <a href="/tools/resort-finder/" class="font-medium text-flare underline underline-offset-4">resort finder quiz</a>.
+  <!-- =========================================================================
+       6. ATMOSPHERIC DARK TOPO BAND — SEASONAL SNOW WINDOW MATRIX
+       ========================================================================= -->
+  <section class="topo-dark py-20 text-white sm:py-26">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <div class="reveal mb-8 max-w-xl">
+        <span class="pill-chip border border-white/20 bg-white/10 text-gold">Seasonal Window</span>
+        <h2 class="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
+          When Indian slopes hold real snow
+        </h2>
+        <p class="mt-2.5 text-base text-white/78">
+          Pair historical snowpack timing with our live <a href="/conditions/" class="underline text-gold hover:text-white">Conditions Board</a> before booking flights.
         </p>
       </div>
 
-      <CostCalculator client:visible />
-    </div>
-  </section>
-
-  <!-- 5. Swiss-Timetable Season Matrix -->
-  <section class="border-y border-mist bg-glacier py-20 sm:py-24">
-    <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
-      <div class="mb-8 max-w-xl">
-        <h2 class="font-display text-3xl text-pine sm:text-4xl">Seasonal snow calendar</h2>
-        <p class="mt-2.5 text-base leading-relaxed text-slate-ink">
-          Historical month-by-month conditions to help time your trip before comparing lift and lodging prices.
-        </p>
+      <div class="reveal rounded-[20px] border border-white/15 bg-paper p-5 shadow-2xl sm:p-7">
+        <SeasonHeatmap />
       </div>
-      <SeasonHeatmap />
     </div>
   </section>
 
-  <!-- 6. Calm Masthead & Standards Statement -->
-  <section class="bg-snow py-20 sm:py-24">
-    <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
-      <div class="grid gap-10 border-t border-pine pt-10 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <h2 class="font-display text-2xl text-pine sm:text-3xl">Independent publisher, zero hidden markups</h2>
-          <p class="mt-3 max-w-[60ch] text-base leading-relaxed text-slate-ink">
-            Every guide lists subsidized government institutes (<strong>IISM Gulmarg</strong>, <strong>ABVIMAS Manali</strong>) alongside official tourism boards and disclosed referral partners. Read our full methodology before trusting any number.
+  <!-- =========================================================================
+       7. ANIMATED TRUST STATS & STANDARDS BAND
+       ========================================================================= -->
+  <section class="alt-aura-band border-t border-mist py-20 sm:py-24">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="reveal lg:col-span-6">
+          <span class="pill-chip bg-moss-soft text-moss">Editorial Independence</span>
+          <h2 class="mt-3 font-display text-3xl font-bold text-pine sm:text-4xl">
+            Built to inform, never to disguise a sales pitch
+          </h2>
+          <p class="mt-3 max-w-[56ch] text-base leading-relaxed text-slate-ink">
+            Every destination lists subsidized government institutes (<strong>IISM Gulmarg</strong>, <strong>ABVIMAS Manali</strong>) alongside official tourism boards and disclosed referral partners. Every manual includes dated baselines and an honest <em>“Skip this if…”</em> note.
           </p>
-          <div class="mt-6 flex flex-wrap items-center gap-5 text-sm font-semibold">
-            <a href="/editorial-policy/" class="text-flare underline underline-offset-4 hover:text-flare-dark">Editorial policy</a>
-            <a href="/about/" class="text-pine underline underline-offset-4 hover:text-flare">About the desk</a>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/editorial-policy/" class="btn-glow press-tactile inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-semibold">
+              Editorial Policy
+            </a>
+            <a href="/about/" class="press-tactile inline-flex min-h-[44px] items-center rounded-full border border-mist bg-paper px-5 text-sm font-semibold text-pine hover:border-ridge">
+              About the Desk
+            </a>
           </div>
         </div>
 
-        <dl class="grid grid-cols-3 gap-6 self-start lg:col-span-5">
-          <div>
-            <dt class="label-meta">Manuals</dt>
-            <dd class="mt-1 font-display text-3xl font-bold text-pine font-data">{guides.length}</dd>
+        <div class="reveal grid gap-4 sm:grid-cols-3 lg:col-span-6">
+          <div class="spot-card p-6 text-center">
+            <p class="font-display text-4xl font-bold text-cobalt font-data" data-count-target={guides.length}>{guides.length}</p>
+            <p class="mt-1.5 text-xs font-medium text-muted-ink">Consolidated Guides</p>
           </div>
-          <div>
-            <dt class="label-meta">Hubs</dt>
-            <dd class="mt-1 font-display text-3xl font-bold text-pine font-data">{destinations.length}</dd>
+          <div class="spot-card p-6 text-center">
+            <p class="font-display text-4xl font-bold text-cobalt font-data" data-count-target={operators.length}>{operators.length}</p>
+            <p class="mt-1.5 text-xs font-medium text-muted-ink">Neutral Directory Entries</p>
           </div>
-          <div>
-            <dt class="label-meta">Directory</dt>
-            <dd class="mt-1 font-display text-3xl font-bold text-pine font-data">{operators.length}</dd>
+          <div class="spot-card p-6 text-center">
+            <p class="font-display text-4xl font-bold text-flare font-data" data-count-target={cautionCount}>{cautionCount}</p>
+            <p class="mt-1.5 text-xs font-medium text-muted-ink">Active Advisories</p>
           </div>
-        </dl>
+        </div>
       </div>
     </div>
   </section>
