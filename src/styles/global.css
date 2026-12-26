@@ -1436,12 +1436,12 @@
   margin: 0;
 }
 
-/* Glacial Explorer 2-Column Slope / Hub Cards */
+/* Glacial Explorer 2-Column Balanced Bento (Slope / Hub Cards + Integrated Photo Slot) */
 .manual-prose .glacial-cards-grid {
   display: grid;
-  gap: 0.9rem;
+  gap: 1rem;
   grid-template-columns: 1fr;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
 }
 
 @media (min-width: 640px) {
@@ -1454,19 +1454,45 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding: 1.2rem;
-  border-radius: 20px;
+  gap: 1rem;
+  padding: 1.45rem;
+  border-radius: 24px;
   border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
   background: var(--t-card);
-  box-shadow: 0 1px 2px rgba(var(--t-shadow-rgb), 0.04);
-  transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 240ms ease, border-color 240ms ease;
+  box-shadow: var(--shadow-card);
+  transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 280ms ease, border-color 280ms ease;
 }
 
 .manual-prose .glacial-dest-card:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--t-accent) 36%, var(--t-mist));
+  box-shadow: var(--shadow-float);
+}
+
+.manual-prose .glacial-zone-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 85%, transparent);
+  background: var(--t-dark);
+  padding: 0.35rem;
   box-shadow: var(--shadow-card);
+  min-height: 248px;
+}
+
+.manual-prose .glacial-zone-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 19px;
+  border: none;
+  display: block;
+  transition: transform 650ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.manual-prose .glacial-zone-photo:hover img {
+  transform: scale(1.04);
 }
 
 .manual-prose .card-header-row {
@@ -1481,13 +1507,23 @@
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  padding: 0.22rem 0.65rem;
+  padding: 0.26rem 0.72rem;
   font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   background: var(--t-accent-soft);
   color: var(--t-accent);
+}
+
+.manual-prose .glacial-dest-card.expert .status-badge {
+  background: #fdecec;
+  color: #9f1239;
+}
+
+.manual-prose .glacial-dest-card.intermediate .status-badge {
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .manual-prose .glacial-dest-card.beginner .status-badge {
@@ -1498,22 +1534,24 @@
 .manual-prose .coordinates-badge,
 .manual-prose .altitude-tag {
   font-family: var(--font-data, var(--font-sans));
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--t-muted);
 }
 
 .manual-prose .destination-name {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.24rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--t-ink);
-  margin-top: 0.25rem;
+  margin-top: 0.28rem;
 }
 
 .manual-prose .destination-summary {
-  font-size: 0.9rem;
-  line-height: 1.56;
+  font-size: 0.93rem;
+  line-height: 1.62;
   color: var(--t-slate);
   margin: 0;
 }
@@ -1522,14 +1560,14 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid color-mix(in srgb, var(--t-mist) 75%, transparent);
+  gap: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--t-mist) 80%, transparent);
 }
 
 .manual-prose .altitude-gauge-wrapper {
   flex: 1;
-  min-width: 100px;
+  min-width: 110px;
 }
 
 .manual-prose .gauge-label {
@@ -1538,13 +1576,13 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--t-muted);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 
 .manual-prose .gauge-track {
-  height: 5px;
+  height: 6px;
   border-radius: 999px;
-  background: var(--t-mist);
+  background: color-mix(in srgb, var(--t-mist) 85%, transparent);
   overflow: hidden;
 }
 
@@ -1555,18 +1593,30 @@
   background: var(--t-accent);
 }
 
-.manual-prose .glacial-dest-card.expert .gauge-fill { width: 90%; }
-.manual-prose .glacial-dest-card.beginner .gauge-fill { width: 35%; background: #15803d; }
+.manual-prose .glacial-dest-card.expert .gauge-fill { width: 92%; background: #be123c; }
+.manual-prose .glacial-dest-card.intermediate .gauge-fill { width: 58%; background: #d97706; }
+.manual-prose .glacial-dest-card.beginner .gauge-fill { width: 32%; background: #15803d; }
 
 .manual-prose .explore-arrow {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  font-size: 0.78rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--t-mist) 90%, transparent);
+  background: color-mix(in srgb, var(--t-alt) 65%, var(--t-card));
+  padding: 0.38rem 0.85rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: var(--t-accent);
+  color: var(--t-ink);
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.manual-prose .explore-arrow:hover {
+  background: var(--t-dark);
+  border-color: var(--t-dark);
+  color: var(--t-gold);
 }
 
 /* Glacial Transit Rail & Matrix Pills */

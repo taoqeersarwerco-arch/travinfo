@@ -115,14 +115,14 @@ Never venture past the Phase 1 tree line without proper avalanche safety equipme
 
 <!-- Dynamic Filter Row -->
 
-<!-- Enforced 2-Column Grid -->
+<!-- Balanced 2x2 Bento Grid (3 terrain cards + integrated Kongdoori glade photo, zero orphan!) -->
 <div class="glacial-cards-grid">
 
 <!-- Zone 1: Phase 2 (Expert) -->
 <div class="glacial-dest-card expert" data-level="expert">
 
 <div class="card-header-row">
-<span class="status-badge">Advanced/Expert</span>
+<span class="status-badge">Advanced / Expert</span>
 <span class="coordinates-badge">34.03° N, 74.37° E</span>
 </div>
 
@@ -132,7 +132,7 @@ Never venture past the Phase 1 tree line without proper avalanche safety equipme
 </div>
 
 <p class="destination-summary">
-High-altitude alpine terrain. Accesses legendary backcountry bowls, steep chutes, and deep powder snow fields, recommended strictly for advanced riders.
+High-altitude alpine terrain accessing backcountry bowls, steep chutes, and deep dry powder — strictly for advanced riders with avalanche gear and a certified guide.
 </p>
 
 <div class="card-footer-row">
@@ -142,25 +142,25 @@ High-altitude alpine terrain. Accesses legendary backcountry bowls, steep chutes
 <div class="gauge-fill"></div>
 </div>
 </div>
-<a href="/best-ski-resorts-in-india/" class="explore-arrow">Explore Slopes ➔</a>
+<a href="/best-time-to-visit-gulmarg-for-skiing/" class="explore-arrow">Snow Window →</a>
 </div>
 </div>
 
 <!-- Zone 2: Phase 1 (Intermediate) -->
-<div class="glacial-dest-card expert" data-level="expert">
+<div class="glacial-dest-card intermediate" data-level="intermediate">
 
 <div class="card-header-row">
 <span class="status-badge">Intermediate</span>
-<span class="coordinates-badge">30.04° N, 74.39° E</span>
+<span class="coordinates-badge">34.04° N, 74.39° E</span>
 </div>
 
 <div class="destination-title-block">
-<span class="altitude-tag">Elevation: 3,050m</span>
+<span class="altitude-tag">Elevation: 3,080 m (10,105 ft)</span>
 <h3 class="destination-name" id="phase-1-kongdoori">Phase 1: Kongdoori</h3>
 </div>
 
 <p class="destination-summary">
-Groomed intermediate runs and glade pine forest trails. Features a new chairlift that accesses comfortable blue slopes, ideal for intermediate stance practice.
+Groomed intermediate cruisers and pine forest glade trails, paired with the Kongdoori Chairlift for comfortable blue-run progression and stance practice.
 </p>
 
 <div class="card-footer-row">
@@ -170,7 +170,7 @@ Groomed intermediate runs and glade pine forest trails. Features a new chairlift
 <div class="gauge-fill"></div>
 </div>
 </div>
-<a href="/best-ski-resorts-in-india/" class="explore-arrow">Explore Slopes ➔</a>
+<a href="/best-ski-resorts-in-india/" class="explore-arrow">Compare Hubs →</a>
 </div>
 </div>
 
@@ -183,12 +183,12 @@ Groomed intermediate runs and glade pine forest trails. Features a new chairlift
 </div>
 
 <div class="destination-title-block">
-<span class="altitude-tag">Elevation: 2,600m</span>
+<span class="altitude-tag">Elevation: 2,650 m (8,694 ft)</span>
 <h3 class="destination-name" id="resort-base-nursery">Resort Base Nursery</h3>
 </div>
 
 <p class="destination-summary">
-Gentle slopes based near the resort hotels. Features slow T-bars and baby lifts, creating a comfortable and safe zone for absolute first-timers to practice basic snowplough.
+Gentle base meadows steps from resort hotels with slow Poma and baby lifts — a safe, controlled zone for first snowplough stops and linking early turns.
 </p>
 
 <div class="card-footer-row">
@@ -198,19 +198,18 @@ Gentle slopes based near the resort hotels. Features slow T-bars and baby lifts,
 <div class="gauge-fill"></div>
 </div>
 </div>
-<a href="/best-ski-resorts-in-india/" class="explore-arrow">Explore Slopes ➔</a>
+<a href="/beginner-skiing-course-in-gulmarg/" class="explore-arrow">Beginner Course →</a>
 </div>
 </div>
 
+<!-- Zone 4 Slot: Integrated Captionless Kongdoori Glade Photograph -->
+<div class="glacial-zone-photo">
+<img loading="lazy" decoding="async" width="1024" height="576" src="/images/migrated/skiing-through-kongdoori-pine-forests-1024x576.webp" alt="Intermediate skier riding through Kongdoori pine forest glades in Gulmarg" class="wp-image-364" />
 </div>
 
 </div>
 
-<!-- Styles for Destination Grid & Filters -->
-
-<!-- JavaScript Filter Logic -->
-
-<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" decoding="async" width="1024" height="576" src="/images/migrated/skiing-through-kongdoori-pine-forests-1024x576.webp" alt="An intermediate skier riding through pine forest glades in Gulmarg" class="wp-image-364"   /><figcaption class="wp-element-caption"><em><mark class="has-inline-color">An intermediate skier riding through pine forest glades in Gulmarg</mark></em></figcaption></figure>
+</div>
 
 <div class="glacial-matrix-wrapper">
 
